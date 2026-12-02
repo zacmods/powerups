@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "pipesandpowerups:warp_pipe_opening"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

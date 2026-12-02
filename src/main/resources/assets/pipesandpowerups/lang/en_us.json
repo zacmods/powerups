@@ -1,0 +1,22 @@
+{
+  "block.pipesandpowerups.question_block": "Question Block",
+  "block.pipesandpowerups.empty_block": "Empty Block",
+  "block.pipesandpowerups.warp_pipe": "Warp Pipe",
+  "block.pipesandpowerups.warp_pipe_opening": "Warp Pipe Opening",
+  "item.pipesandpowerups.power_shroom": "Power Shroom",
+  "effect.pipesandpowerups.power_up": "Power Up",
+  "itemGroup.pipesandpowerups": "Pipes & Power-Ups",
+  "message.pipesandpowerups.dead_end": "This pipe doesn't lead anywhere yet!",
+  "block.pipesandpowerups.bonk_bricks": "Bonk Bricks",
+  "block.pipesandpowerups.coin_block": "Coin Block",
+  "item.pipesandpowerups.fire_flower": "Fire Flower",
+  "item.pipesandpowerups.star": "Star",
+  "effect.pipesandpowerups.star_power": "Star Power",
+  "entity.pipesandpowerups.fireball": "Fireball",
+  "block.pipesandpowerups.hidden_block": "Hidden Block",
+  "block.pipesandpowerups.springboard": "Springboard",
+  "item.pipesandpowerups.one_up": "1-Up Shroom",
+  "item.pipesandpowerups.mega_mushroom": "Mega Mushroom",
+  "effect.pipesandpowerups.mega": "Mega",
+  "message.pipesandpowerups.one_up_used": "1-Up! You got another chance!"
+}

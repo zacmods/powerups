@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "pipesandpowerups:block/bonk_bricks"
+    },
+    "age=1": {
+      "model": "pipesandpowerups:block/bonk_bricks"
+    },
+    "age=2": {
+      "model": "pipesandpowerups:block/bonk_bricks"
+    },
+    "age=3": {
+      "model": "pipesandpowerups:block/bonk_bricks"
+    },
+    "age=4": {
+      "model": "pipesandpowerups:block/bonk_bricks"
+    },
+    "age=5": {
+      "model": "pipesandpowerups:block/bonk_bricks"
+    },
+    "age=6": {
+      "model": "pipesandpowerups:block/bonk_bricks"
+    },
+    "age=7": {
+      "model": "pipesandpowerups:block/bonk_bricks"
+    }
+  }
+}

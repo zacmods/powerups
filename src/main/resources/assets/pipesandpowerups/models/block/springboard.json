@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "pipesandpowerups:block/springboard_top",
+    "bottom": "pipesandpowerups:block/springboard_bottom",
+    "side": "pipesandpowerups:block/springboard_side"
+  }
+}

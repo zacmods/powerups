@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "pipesandpowerups:block/warp_pipe_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "pipesandpowerups:block/warp_pipe"
+    },
+    "axis=z": {
+      "model": "pipesandpowerups:block/warp_pipe_horizontal",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "pipesandpowerups:block/warp_pipe_end",
+    "side": "pipesandpowerups:block/warp_pipe_side"
+  }
+}

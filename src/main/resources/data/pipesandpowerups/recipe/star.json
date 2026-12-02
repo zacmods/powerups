@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Y": "minecraft:glowstone_dust",
+    "G": "minecraft:gold_ingot",
+    "D": "minecraft:diamond"
+  },
+  "pattern": [
+    "YGY",
+    "GDG",
+    "YGY"
+  ],
+  "result": {
+    "id": "pipesandpowerups:star"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "pipesandpowerups:block/warp_pipe_opening"
+    },
+    "facing=down": {
+      "model": "pipesandpowerups:block/warp_pipe_opening",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "pipesandpowerups:block/warp_pipe_opening",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "pipesandpowerups:block/warp_pipe_opening",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "pipesandpowerups:block/warp_pipe_opening",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "pipesandpowerups:block/warp_pipe_opening",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

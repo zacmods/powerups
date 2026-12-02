@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "C": "minecraft:coal",
+    "P": "minecraft:poppy"
+  },
+  "pattern": [
+    "GCG",
+    "CPC",
+    "GCG"
+  ],
+  "result": {
+    "id": "pipesandpowerups:fire_flower"
+  }
+}

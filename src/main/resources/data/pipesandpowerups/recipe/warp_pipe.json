@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:green_dye"
+  },
+  "pattern": [
+    "C C",
+    "CGC",
+    "C C"
+  ],
+  "result": {
+    "count": 8,
+    "id": "pipesandpowerups:warp_pipe"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": "minecraft:emerald",
+    "M": "minecraft:brown_mushroom"
+  },
+  "pattern": [
+    "EEE",
+    "EME",
+    "EEE"
+  ],
+  "result": {
+    "id": "pipesandpowerups:one_up"
+  }
+}
