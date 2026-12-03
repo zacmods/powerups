@@ -14,7 +14,11 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
+import com.pipesandpowerups.block.BeanstalkBlock;
+import com.pipesandpowerups.block.BeanstalkPlantBlock;
 import com.pipesandpowerups.block.CoinBlock;
+import com.pipesandpowerups.block.FlagBlock;
+import com.pipesandpowerups.block.FlagpoleBlock;
 import com.pipesandpowerups.block.HiddenBlock;
 import com.pipesandpowerups.block.SpringboardBlock;
 import com.pipesandpowerups.block.QuestionBlock;
@@ -79,6 +83,73 @@ public final class ModBlocks {
 					.mapColor(MapColor.COLOR_RED)
 					.strength(1.5F)
 					.sound(SoundType.METAL)
+	);
+
+	/** Looks exactly like a question block, but grows a beanstalk up to a cloud island when hit. */
+	public static final Block BEANSTALK_BLOCK = register(
+			"beanstalk_block",
+			BeanstalkBlock::new,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.GOLD)
+					.strength(1.5F)
+					.sound(SoundType.METAL)
+					.lightLevel(state -> 6)
+	);
+
+	/** A climbable beanstalk you can walk through, like a ladder in the middle of the air. */
+	public static final Block BEANSTALK = register(
+			"beanstalk",
+			BeanstalkPlantBlock::new,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.PLANT)
+					.strength(0.2F)
+					.noCollision()
+					.noOcclusion()
+					.sound(SoundType.GRASS)
+	);
+
+	/** Soft white cloud you can walk on. */
+	public static final Block CLOUD = register(
+			"cloud",
+			Block::new,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.SNOW)
+					.strength(0.3F)
+					.sound(SoundType.WOOL)
+	);
+
+	/** A thin flagpole. Jump onto it to win emeralds (if it has a flag that's not at the bottom yet). */
+	public static final Block FLAGPOLE = register(
+			"flagpole",
+			FlagpoleBlock::pole,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.METAL)
+					.strength(2.0F)
+					.noOcclusion()
+					.sound(SoundType.METAL)
+	);
+
+	/** The gold ball on top of a flagpole. Grabbing it is worth a 1-Up! */
+	public static final Block FLAGPOLE_TOP = register(
+			"flagpole_top",
+			FlagpoleBlock::ball,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.GOLD)
+					.strength(2.0F)
+					.noOcclusion()
+					.sound(SoundType.METAL)
+	);
+
+	/** The flag. Place it by clicking the side of a flagpole. */
+	public static final Block FLAG = register(
+			"flag",
+			FlagBlock::new,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.COLOR_GREEN)
+					.strength(0.5F)
+					.noCollision()
+					.noOcclusion()
+					.sound(SoundType.WOOL)
 	);
 
 	/** The green body of a warp pipe. Works vertically and sideways, like logs. */

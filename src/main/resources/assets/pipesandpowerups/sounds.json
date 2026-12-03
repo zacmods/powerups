@@ -1,0 +1,122 @@
+{
+  "coin": {
+    "subtitle": "subtitles.pipesandpowerups.coin",
+    "sounds": [
+      "pipesandpowerups:coin"
+    ]
+  },
+  "prize": {
+    "subtitle": "subtitles.pipesandpowerups.prize",
+    "sounds": [
+      "pipesandpowerups:prize"
+    ]
+  },
+  "power_up": {
+    "subtitle": "subtitles.pipesandpowerups.power_up",
+    "sounds": [
+      "pipesandpowerups:power_up"
+    ]
+  },
+  "shrink": {
+    "subtitle": "subtitles.pipesandpowerups.shrink",
+    "sounds": [
+      "pipesandpowerups:shrink"
+    ]
+  },
+  "warp": {
+    "subtitle": "subtitles.pipesandpowerups.warp",
+    "sounds": [
+      "pipesandpowerups:warp"
+    ]
+  },
+  "bump": {
+    "subtitle": "subtitles.pipesandpowerups.bump",
+    "sounds": [
+      "pipesandpowerups:bump"
+    ]
+  },
+  "brick_break": {
+    "subtitle": "subtitles.pipesandpowerups.brick_break",
+    "sounds": [
+      "pipesandpowerups:brick_break"
+    ]
+  },
+  "stomp": {
+    "subtitle": "subtitles.pipesandpowerups.stomp",
+    "sounds": [
+      "pipesandpowerups:stomp"
+    ]
+  },
+  "fireball": {
+    "subtitle": "subtitles.pipesandpowerups.fireball",
+    "sounds": [
+      "pipesandpowerups:fireball"
+    ]
+  },
+  "spring": {
+    "subtitle": "subtitles.pipesandpowerups.spring",
+    "sounds": [
+      "pipesandpowerups:spring"
+    ]
+  },
+  "pound_spin": {
+    "subtitle": "subtitles.pipesandpowerups.pound_spin",
+    "sounds": [
+      "pipesandpowerups:pound_spin"
+    ]
+  },
+  "ground_pound": {
+    "subtitle": "subtitles.pipesandpowerups.ground_pound",
+    "sounds": [
+      "pipesandpowerups:ground_pound"
+    ]
+  },
+  "one_up": {
+    "subtitle": "subtitles.pipesandpowerups.one_up",
+    "sounds": [
+      "pipesandpowerups:one_up"
+    ]
+  },
+  "reveal": {
+    "subtitle": "subtitles.pipesandpowerups.reveal",
+    "sounds": [
+      "pipesandpowerups:reveal"
+    ]
+  },
+  "mega": {
+    "subtitle": "subtitles.pipesandpowerups.mega",
+    "sounds": [
+      "pipesandpowerups:mega"
+    ]
+  },
+  "mega_end": {
+    "subtitle": "subtitles.pipesandpowerups.mega_end",
+    "sounds": [
+      "pipesandpowerups:mega_end"
+    ]
+  },
+  "beanstalk": {
+    "subtitle": "subtitles.pipesandpowerups.beanstalk",
+    "sounds": [
+      "pipesandpowerups:beanstalk"
+    ]
+  },
+  "flagpole": {
+    "subtitle": "subtitles.pipesandpowerups.flagpole",
+    "sounds": [
+      "pipesandpowerups:flagpole"
+    ]
+  },
+  "propeller": {
+    "subtitle": "subtitles.pipesandpowerups.propeller",
+    "sounds": [
+      "pipesandpowerups:propeller"
+    ]
+  },
+  "star_theme": {
+    "subtitle": "subtitles.pipesandpowerups.star_theme",
+    "sounds": [
+      "pipesandpowerups:star_theme"
+    ]
+  }
+}

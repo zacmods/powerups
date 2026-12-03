@@ -5,7 +5,6 @@ import java.util.Map;
 import java.util.UUID;
 
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -16,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
+import com.pipesandpowerups.ModSounds;
 import com.pipesandpowerups.entity.FireballEntity;
 
 /** Right-click to throw a bouncing fireball. Wears out after a number of throws. */
@@ -51,7 +51,7 @@ public class FireFlowerItem extends Item {
 					1.1F,
 					0.5F);
 
-			level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SNOWBALL_THROW, SoundSource.PLAYERS, 0.6F, 1.6F);
+			level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.FIREBALL, SoundSource.PLAYERS, 0.8F, 1.0F);
 			stack.hurtAndBreak(1, player, hand.asEquipmentSlot());
 		}
 

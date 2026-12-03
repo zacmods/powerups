@@ -7,10 +7,11 @@ import net.fabricmc.api.ClientModInitializer;
 
 import com.pipesandpowerups.ModEntities;
 
-/** Client-only setup: draw fireballs as a flying fire charge. */
+/** Client-only setup: draw fireballs as a flying fire charge, and add the on-screen counter. */
 public class PipesAndPowerUpsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		EntityRenderers.register(ModEntities.FIREBALL, ThrownItemRenderer::new);
+		PowerUpHud.register();
 	}
 }

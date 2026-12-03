@@ -3,7 +3,6 @@ package com.pipesandpowerups.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -20,6 +19,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
+import com.pipesandpowerups.ModSounds;
 import com.pipesandpowerups.ModBlocks;
 
 /**
@@ -75,7 +75,7 @@ public class CoinBlock extends Block {
 		emerald.setDefaultPickUpDelay();
 		level.addFreshEntity(emerald);
 
-		level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 1.0F, 1.8F);
+		level.playSound(null, pos, ModSounds.COIN, SoundSource.BLOCKS, 1.0F, 1.0F);
 		level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, pos.getY() + 1.1, z, 4, 0.2, 0.1, 0.2, 0.0);
 	}
 }

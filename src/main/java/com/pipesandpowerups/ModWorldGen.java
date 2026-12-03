@@ -10,6 +10,7 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 
+import com.pipesandpowerups.world.FlagpoleFeature;
 import com.pipesandpowerups.world.QuestionBlockFeature;
 import com.pipesandpowerups.world.WarpPipeFeature;
 
@@ -27,14 +28,20 @@ public final class ModWorldGen {
 			Registries.PLACED_FEATURE, PipesAndPowerUps.id("warp_pipe")
 	);
 
+	public static final ResourceKey<PlacedFeature> FLAGPOLE = ResourceKey.create(
+			Registries.PLACED_FEATURE, PipesAndPowerUps.id("flagpole")
+	);
+
 	private ModWorldGen() {
 	}
 
 	public static void initialize() {
 		Registry.register(BuiltInRegistries.FEATURE_TYPE, PipesAndPowerUps.id("question_blocks"), QuestionBlockFeature.CODEC);
 		Registry.register(BuiltInRegistries.FEATURE_TYPE, PipesAndPowerUps.id("warp_pipe"), WarpPipeFeature.CODEC);
+		Registry.register(BuiltInRegistries.FEATURE_TYPE, PipesAndPowerUps.id("flagpole"), FlagpoleFeature.CODEC);
 
 		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.SURFACE_STRUCTURES, QUESTION_BLOCKS);
 		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.SURFACE_STRUCTURES, WARP_PIPE);
+		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.SURFACE_STRUCTURES, FLAGPOLE);
 	}
 }

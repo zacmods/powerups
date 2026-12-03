@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "flag": "pipesandpowerups:block/flag",
+    "particle": "pipesandpowerups:block/flag"
+  },
+  "elements": [
+    {
+      "from": [
+        7.5,
+        3,
+        2
+      ],
+      "to": [
+        8.5,
+        13,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            3,
+            14,
+            13
+          ],
+          "texture": "#flag"
+        },
+        "west": {
+          "uv": [
+            14,
+            3,
+            0,
+            13
+          ],
+          "texture": "#flag"
+        },
+        "north": {
+          "uv": [
+            0,
+            3,
+            1,
+            13
+          ],
+          "texture": "#flag"
+        },
+        "south": {
+          "uv": [
+            0,
+            3,
+            1,
+            13
+          ],
+          "texture": "#flag"
+        },
+        "up": {
+          "uv": [
+            0,
+            3,
+            14,
+            4
+          ],
+          "texture": "#flag"
+        },
+        "down": {
+          "uv": [
+            0,
+            12,
+            14,
+            13
+          ],
+          "texture": "#flag"
+        }
+      }
+    }
+  ]
+}

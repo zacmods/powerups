@@ -1,6 +1,5 @@
 package com.pipesandpowerups.item;
 
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -11,6 +10,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+import com.pipesandpowerups.ModSounds;
 import com.pipesandpowerups.ModEffects;
 
 /** Right-click to become invincible and fast for 10 seconds. Enemies you touch get knocked out. */
@@ -28,7 +28,7 @@ public class StarItem extends Item {
 		if (!level.isClientSide()) {
 			player.addEffect(new MobEffectInstance(ModEffects.STAR_POWER, DURATION_TICKS, 0));
 			player.addEffect(new MobEffectInstance(MobEffects.SPEED, DURATION_TICKS, 1));
-			level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 1.0F, 2.0F);
+			level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.STAR_THEME, SoundSource.PLAYERS, 1.0F, 1.0F);
 		}
 
 		stack.consume(1, player);

@@ -4,7 +4,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -81,7 +80,7 @@ public final class PowerUpHandler {
 		scale.addPermanentModifier(new AttributeModifier(SMALL_MODIFIER_ID, SMALL_SIZE - 1.0, AttributeModifier.Operation.ADD_VALUE));
 
 		ServerLevel level = (ServerLevel) player.level();
-		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PISTON_CONTRACT, SoundSource.PLAYERS, 1.0F, 1.8F);
+		level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.SHRINK, SoundSource.PLAYERS, 1.0F, 1.0F);
 		level.sendParticles(ParticleTypes.POOF, player.getX(), player.getY() + 0.5, player.getZ(), 12, 0.3, 0.4, 0.3, 0.02);
 	}
 
@@ -96,7 +95,7 @@ public final class PowerUpHandler {
 			scale.removeModifier(SMALL_MODIFIER_ID);
 			player.setHealth(player.getMaxHealth());
 
-			level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8F, 1.5F);
+			level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.POWER_UP, SoundSource.PLAYERS, 1.0F, 1.0F);
 			level.sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1.0, player.getZ(), 20, 0.4, 0.8, 0.4, 0.0);
 		} else if (player.getHealth() < player.getMaxHealth()) {
 			// 20 ticks x 0.3 = 6 health (3 hearts)

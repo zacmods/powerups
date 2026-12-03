@@ -2,7 +2,6 @@ package com.pipesandpowerups.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
@@ -10,6 +9,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
+import com.pipesandpowerups.ModSounds;
 import com.pipesandpowerups.FallDamageGuard;
 
 /**
@@ -37,7 +37,7 @@ public class SpringboardBlock extends Block {
 					FallDamageGuard.protect(player, 100);
 				}
 
-				level.playSound(null, pos, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 0.6F, 1.8F);
+				level.playSound(null, pos, ModSounds.SPRING, SoundSource.BLOCKS, 1.0F, 1.0F);
 			}
 		}
 

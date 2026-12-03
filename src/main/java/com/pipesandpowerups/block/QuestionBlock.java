@@ -3,19 +3,20 @@ package com.pipesandpowerups.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
+import com.pipesandpowerups.ModSounds;
 import com.pipesandpowerups.ModBlocks;
 import com.pipesandpowerups.QuestionBlockRewards;
 
@@ -71,7 +72,7 @@ public class QuestionBlock extends Block {
 		itemEntity.setDefaultPickUpDelay();
 		level.addFreshEntity(itemEntity);
 
-		level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 1.0F, 1.6F);
+		level.playSound(null, pos, prize.is(Items.EMERALD) ? ModSounds.COIN : ModSounds.PRIZE, SoundSource.BLOCKS, 1.0F, 1.0F);
 		level.sendParticles(ParticleTypes.HAPPY_VILLAGER, centerX, pos.getY() + 1.1, centerZ, 8, 0.3, 0.2, 0.3, 0.0);
 	}
 }

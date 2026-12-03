@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "pipesandpowerups:block/flag"
+    },
+    "facing=east": {
+      "model": "pipesandpowerups:block/flag",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "pipesandpowerups:block/flag",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "pipesandpowerups:block/flag",
+      "y": 270
+    }
+  }
+}

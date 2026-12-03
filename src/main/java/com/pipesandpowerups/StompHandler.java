@@ -7,7 +7,6 @@ import java.util.UUID;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.LivingEntity;
@@ -79,7 +78,7 @@ public final class StompHandler {
 			player.resetFallDistance();
 			LAST_FEET_Y.put(player.getUUID(), headTop);
 
-			level.playSound(null, enemy.getX(), headTop, enemy.getZ(), SoundEvents.SLIME_SQUISH, SoundSource.PLAYERS, 1.0F, 1.2F);
+			level.playSound(null, enemy.getX(), headTop, enemy.getZ(), ModSounds.STOMP, SoundSource.PLAYERS, 1.0F, 1.0F);
 			level.sendParticles(ParticleTypes.POOF, enemy.getX(), headTop, enemy.getZ(), 6, 0.3, 0.1, 0.3, 0.02);
 			return;
 		}

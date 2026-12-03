@@ -3,6 +3,7 @@ package com.pipesandpowerups.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
@@ -13,6 +14,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import com.pipesandpowerups.ModSounds;
 import com.pipesandpowerups.ModBlocks;
 import com.pipesandpowerups.QuestionBlockRewards;
 
@@ -52,6 +54,7 @@ public class HiddenBlock extends Block {
 		}
 
 		level.setBlock(pos, ModBlocks.EMPTY_BLOCK.defaultBlockState(), Block.UPDATE_ALL);
+		level.playSound(null, pos, ModSounds.REVEAL, SoundSource.BLOCKS, 1.0F, 1.0F);
 		QuestionBlock.popPrize(level, pos, hitter, QuestionBlockRewards.rollHidden(level.getRandom()));
 	}
 }

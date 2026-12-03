@@ -7,7 +7,6 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.InteractionResult;
@@ -17,9 +16,6 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 
-import com.pipesandpowerups.block.CoinBlock;
-import com.pipesandpowerups.block.HiddenBlock;
-import com.pipesandpowerups.block.QuestionBlock;
 
 /**
  * Lets players hit blocks from below by jumping into them:
@@ -28,7 +24,7 @@ import com.pipesandpowerups.block.QuestionBlock;
  *  - hidden blocks appear and pop out a (good) prize,
  *  - bonk bricks break, but only while the player is full size (small players just bump).
  *
- * Question blocks and coin blocks can also be punched (left-click) or right-clicked.
+ * Question blocks, coin blocks and beanstalk blocks can also be punched (left-click) or right-clicked.
  */
 public final class HeadBonkHandler {
 	/** Each player's height last tick, so we can tell when they are moving upward. */
@@ -42,16 +38,12 @@ public final class HeadBonkHandler {
 		AttackBlockCallback.EVENT.register((player, level, hand, pos, direction) -> {
 			BlockState state = level.getBlockState(pos);
 
-			if (player.isSpectator() || !(state.is(ModBlocks.QUESTION_BLOCK) || state.is(ModBlocks.COIN_BLOCK))) {
+			if (player.isSpectator() || !BlockHits.isPunchable(state)) {
 				return InteractionResult.PASS;
 			}
 
 			if (level instanceof ServerLevel serverLevel) {
-				if (state.is(ModBlocks.QUESTION_BLOCK)) {
-					QuestionBlock.hit(serverLevel, pos, player);
-				} else {
-					CoinBlock.hit(serverLevel, pos, player);
-				}
+				BlockHits.hit(serverLevel, pos, player);
 			}
 
 			return InteractionResult.SUCCESS;
@@ -96,26 +88,16 @@ public final class HeadBonkHandler {
 
 			BlockState state = level.getBlockState(above);
 
-			if (state.is(ModBlocks.QUESTION_BLOCK)) {
-				QuestionBlock.hit(level, above, player);
-				return;
-			}
-
-			if (state.is(ModBlocks.COIN_BLOCK)) {
-				CoinBlock.hit(level, above, player);
-				return;
-			}
-
-			if (state.is(ModBlocks.HIDDEN_BLOCK)) {
-				HiddenBlock.hit(level, above, player);
+			if (BlockHits.hit(level, above, player)) {
 				return;
 			}
 
 			if (state.is(ModBlocks.BONK_BRICKS)) {
 				if (PowerUpHandler.isSmall(player)) {
-					level.playSound(null, above, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 1.0F, 0.8F);
+					level.playSound(null, above, ModSounds.BUMP, SoundSource.BLOCKS, 1.0F, 1.0F);
 				} else {
 					level.destroyBlock(above, true);
+					level.playSound(null, above, ModSounds.BRICK_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
 				}
 
 				return;

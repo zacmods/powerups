@@ -10,7 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
@@ -21,8 +20,6 @@ import net.minecraft.world.phys.Vec3;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 
-import com.pipesandpowerups.block.CoinBlock;
-import com.pipesandpowerups.block.QuestionBlock;
 
 /**
  * Ground pound: press crouch while in the air (at least a block above the ground) to slam straight down.
@@ -87,7 +84,7 @@ public final class GroundPoundHandler {
 			player.needsSync = true; // send the slam to the player's game
 
 			ServerLevel level = (ServerLevel) player.level();
-			level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PISTON_CONTRACT, SoundSource.PLAYERS, 0.7F, 0.5F);
+			level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.POUND_SPIN, SoundSource.PLAYERS, 1.0F, 1.0F);
 		}
 	}
 
@@ -122,12 +119,13 @@ public final class GroundPoundHandler {
 		for (BlockPos pos : under) {
 			BlockState state = level.getBlockState(pos);
 
-			if (state.is(ModBlocks.QUESTION_BLOCK)) {
-				QuestionBlock.hit(level, pos, player);
-			} else if (state.is(ModBlocks.COIN_BLOCK)) {
-				CoinBlock.hit(level, pos, player);
-			} else if (state.is(ModBlocks.BONK_BRICKS) && !small) {
+			if (BlockHits.hit(level, pos, player)) {
+				continue;
+			}
+
+			if (state.is(ModBlocks.BONK_BRICKS) && !small) {
 				level.destroyBlock(pos, true);
+				level.playSound(null, pos, ModSounds.BRICK_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
 			}
 		}
 
@@ -141,7 +139,7 @@ public final class GroundPoundHandler {
 			enemy.hurtServer(level, level.damageSources().playerAttack(player), LANDING_DAMAGE);
 		}
 
-		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.STONE_BREAK, SoundSource.PLAYERS, 1.0F, 0.6F);
+		level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.GROUND_POUND, SoundSource.PLAYERS, 1.0F, 1.0F);
 		level.sendParticles(ParticleTypes.POOF, player.getX(), player.getY() + 0.1, player.getZ(), 16, 0.8, 0.1, 0.8, 0.05);
 	}
 }

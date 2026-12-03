@@ -24,6 +24,12 @@ import net.fabricmc.api.ModInitializer;
  *  - HiddenBlock                       : invisible prize blocks
  *  - OneUpHandler                      : a 1-Up in your inventory saves you once from dying
  *  - MegaEffect                        : giant size from a Mega Mushroom
+ *  - BeanstalkBlock / BeanstalkGrower  : beanstalks that grow up to cloud islands
+ *  - FlagpoleHandler                   : grabbing flagpoles for prizes
+ *  - PropellerItem                     : spin-jump up and float down
+ *  - PipeColor / PipeNetwork           : dyed pipes link to the nearest pipe of the same color
+ *  - ModSounds                         : the mod's own 8-bit sounds
+ *  - client/PowerUpHud                 : emerald and 1-Up counter in the corner of the screen
  *  - ModWorldGen                       : question blocks in the sky and warp pipes down into big caves
  */
 public class PipesAndPowerUps implements ModInitializer {
@@ -36,6 +42,7 @@ public class PipesAndPowerUps implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ModSounds.initialize();
 		ModBlocks.initialize();
 		ModItems.initialize();
 		ModEffects.initialize();
@@ -50,6 +57,9 @@ public class PipesAndPowerUps implements ModInitializer {
 		GroundPoundHandler.register();
 		FallDamageGuard.register();
 		OneUpHandler.register();
+		MegaEffect.register();
+		BeanstalkGrower.register();
+		FlagpoleHandler.register();
 
 		LOGGER.info("Pipes & Power-Ups loaded!");
 	}

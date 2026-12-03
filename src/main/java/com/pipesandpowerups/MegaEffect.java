@@ -1,10 +1,15 @@
 package com.pipesandpowerups;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.UUID;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -16,6 +21,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+
 /**
  * Mega (from a Mega Mushroom): double size, can't be hurt, crashes through leaves and
  * Bonk Bricks, and knocks out monsters you walk into. Size goes back to normal when it ends.
@@ -23,6 +31,25 @@ import net.minecraft.world.phys.AABB;
 public class MegaEffect extends MobEffect {
 	private static final float TOUCH_DAMAGE = 20.0F;
 	private static final int MAX_BLOCKS_PER_TICK = 24;
+
+	/** Players who are Mega right now, so we can play a sound when it starts and ends. */
+	private static final Set<UUID> MEGA_PLAYERS = new HashSet<>();
+
+	public static void register() {
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+				boolean mega = player.hasEffect(ModEffects.MEGA);
+
+				if (mega && MEGA_PLAYERS.add(player.getUUID())) {
+					player.level().playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.MEGA, SoundSource.PLAYERS, 1.0F, 1.0F);
+				} else if (!mega && MEGA_PLAYERS.remove(player.getUUID())) {
+					player.level().playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.MEGA_END, SoundSource.PLAYERS, 1.0F, 1.0F);
+				}
+			}
+		});
+
+		ServerPlayerEvents.LEAVE.register(player -> MEGA_PLAYERS.remove(player.getUUID()));
+	}
 
 	protected MegaEffect() {
 		super(MobEffectCategory.BENEFICIAL, 0xFF7A1A);

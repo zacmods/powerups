@@ -15,7 +15,9 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.portal.TeleportTransition;
@@ -24,6 +26,7 @@ import net.minecraft.world.phys.Vec3;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 
 import com.pipesandpowerups.block.WarpPipeOpeningBlock;
 
@@ -31,9 +34,12 @@ import com.pipesandpowerups.block.WarpPipeOpeningBlock;
  * Warp pipes. Crouch (hold sneak) for a moment while standing on top of an upward pipe opening,
  * or while standing right in front of a sideways one, and you come out of the other end of the pipe.
  *
- * There is no hidden link between the two ends: the mod simply follows the connected
+ * A normal (green) opening has no hidden link: the mod simply follows the connected
  * warp pipe blocks to find the opening farthest away. That means pipes you build yourself
  * work too, in any shape, as long as the pipe blocks touch each other.
+ *
+ * Right-click an opening with a dye to color it. A colored opening instead takes you to the
+ * nearest other opening of the same color, however far away (in the same world).
  */
 public final class WarpPipeHandler {
 	/** How many ticks you need to crouch before warping (20 ticks = 1 second). */
@@ -55,6 +61,33 @@ public final class WarpPipeHandler {
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 				tickPlayer(player);
 			}
+		});
+
+		// Dyeing a pipe opening colors the whole mouth and adds it to the color network.
+		UseBlockCallback.EVENT.register((player, level, hand, hitResult) -> {
+			BlockPos pos = hitResult.getBlockPos();
+			BlockState state = level.getBlockState(pos);
+			ItemStack held = player.getItemInHand(hand);
+			PipeColor color = PipeColor.fromDye(held);
+
+			if (color == null || player.isSpectator() || !state.is(ModBlocks.WARP_PIPE_OPENING)) {
+				return InteractionResult.PASS;
+			}
+
+			if (level instanceof ServerLevel serverLevel) {
+				Direction facing = state.getValue(WarpPipeOpeningBlock.FACING);
+
+				for (BlockPos part : mouthOf(serverLevel, pos, facing)) {
+					BlockState partState = serverLevel.getBlockState(part);
+					serverLevel.setBlock(part, partState.setValue(WarpPipeOpeningBlock.COLOR, color), Block.UPDATE_ALL);
+				}
+
+				PipeNetwork.get(serverLevel).add(color, pos);
+				held.consume(1, player);
+				serverLevel.playSound(null, pos, ModSounds.REVEAL, SoundSource.BLOCKS, 1.0F, 1.0F);
+			}
+
+			return InteractionResult.SUCCESS;
 		});
 
 		ServerPlayerEvents.LEAVE.register(player -> {
@@ -131,6 +164,12 @@ public final class WarpPipeHandler {
 
 	private static void warp(ServerLevel level, ServerPlayer player, BlockPos start) {
 		Direction startFacing = level.getBlockState(start).getValue(WarpPipeOpeningBlock.FACING);
+		PipeColor startColor = level.getBlockState(start).getValue(WarpPipeOpeningBlock.COLOR);
+
+		if (startColor != PipeColor.NONE) {
+			warpByColor(level, player, start, startFacing, startColor);
+			return;
+		}
 
 		// 1. Walk through every pipe block connected to this opening, remembering how far each one is.
 		Map<BlockPos, Integer> distance = new HashMap<>();
@@ -173,19 +212,51 @@ public final class WarpPipeHandler {
 			return;
 		}
 
+		travel(level, player, exit);
+	}
+
+	/** Colored pipes: go to the nearest other opening of the same color. */
+	private static void warpByColor(ServerLevel level, ServerPlayer player, BlockPos start, Direction startFacing, PipeColor color) {
+		PipeNetwork network = PipeNetwork.get(level);
+		Set<BlockPos> startMouth = new HashSet<>(mouthOf(level, start, startFacing));
+
+		// Make sure this pipe is remembered too, so others can find it.
+		network.add(color, start);
+
+		List<BlockPos> candidates = network.positions(color);
+		candidates.removeIf(startMouth::contains);
+		candidates.sort((a, b) -> Double.compare(a.distSqr(start), b.distSqr(start)));
+
+		for (BlockPos candidate : candidates) {
+			BlockState state = level.getBlockState(candidate);
+
+			if (state.is(ModBlocks.WARP_PIPE_OPENING) && state.getValue(WarpPipeOpeningBlock.COLOR) == color) {
+				travel(level, player, candidate);
+				return;
+			}
+
+			network.remove(color, candidate); // broken or recolored since
+		}
+
+		player.sendOverlayMessage(Component.translatable("message.pipesandpowerups.no_color_partner",
+				Component.translatable("pipe_color.pipesandpowerups." + color.getSerializedName())));
+	}
+
+	/** Moves the player out of the pipe mouth that {@code exit} belongs to. */
+	private static void travel(ServerLevel level, ServerPlayer player, BlockPos exit) {
 		Direction exitFacing = level.getBlockState(exit).getValue(WarpPipeOpeningBlock.FACING);
 		List<BlockPos> exitMouth = mouthOf(level, exit, exitFacing);
 		Vec3 destination = exitPoint(level, exitMouth, exitFacing);
 
 		float yaw = exitFacing.getAxis().isHorizontal() ? exitFacing.toYRot() : player.getYRot();
 
-		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PISTON_CONTRACT, SoundSource.PLAYERS, 1.0F, 0.6F);
+		level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.WARP, SoundSource.PLAYERS, 1.0F, 1.0F);
 		level.sendParticles(ParticleTypes.POOF, player.getX(), player.getY() + 0.5, player.getZ(), 10, 0.3, 0.3, 0.3, 0.02);
 
 		player.teleport(new TeleportTransition(level, destination, Vec3.ZERO, yaw, player.getXRot(), TeleportTransition.DO_NOTHING));
 		player.resetFallDistance();
 
-		level.playSound(null, destination.x, destination.y, destination.z, SoundEvents.PISTON_EXTEND, SoundSource.PLAYERS, 1.0F, 0.6F);
+		level.playSound(null, destination.x, destination.y, destination.z, ModSounds.WARP, SoundSource.PLAYERS, 1.0F, 1.0F);
 		level.sendParticles(ParticleTypes.POOF, destination.x, destination.y + 0.5, destination.z, 10, 0.3, 0.3, 0.3, 0.02);
 	}
 

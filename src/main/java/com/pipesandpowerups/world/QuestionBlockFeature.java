@@ -23,7 +23,7 @@ public record QuestionBlockFeature() implements Feature {
 	public static final MapCodec<QuestionBlockFeature> CODEC = MapCodec.unit(INSTANCE);
 
 	/**
-	 * Q = question block, B = bonk bricks, C = coin block (looks like bricks!), H = hidden block, space = nothing.
+	 * Q = question block, B = bonk bricks, C = coin block (looks like bricks!), H = hidden block, V = beanstalk block (looks like a question block!), space = nothing.
 	 * One pattern is picked at random.
 	 */
 	private static final String[] PATTERNS = {
@@ -37,7 +37,9 @@ public record QuestionBlockFeature() implements Feature {
 			"BBCBB",
 			"Q Q Q",
 			"H",
-			"H"
+			"H",
+			"BVB",
+			"QBVBQ"
 	};
 
 	@Override
@@ -98,6 +100,8 @@ public record QuestionBlockFeature() implements Feature {
 				level.setBlock(pos, ModBlocks.BONK_BRICKS.defaultBlockState(), Block.UPDATE_CLIENTS);
 			} else if (c == 'C') {
 				level.setBlock(pos, ModBlocks.COIN_BLOCK.defaultBlockState(), Block.UPDATE_CLIENTS);
+			} else if (c == 'V') {
+				level.setBlock(pos, ModBlocks.BEANSTALK_BLOCK.defaultBlockState(), Block.UPDATE_CLIENTS);
 			} else if (c == 'H') {
 				level.setBlock(pos, ModBlocks.HIDDEN_BLOCK.defaultBlockState(), Block.UPDATE_CLIENTS);
 			}

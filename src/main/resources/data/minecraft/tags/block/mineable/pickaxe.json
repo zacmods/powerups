@@ -6,6 +6,9 @@
     "pipesandpowerups:warp_pipe_opening",
     "pipesandpowerups:bonk_bricks",
     "pipesandpowerups:coin_block",
-    "pipesandpowerups:springboard"
+    "pipesandpowerups:springboard",
+    "pipesandpowerups:beanstalk_block",
+    "pipesandpowerups:flagpole",
+    "pipesandpowerups:flagpole_top"
   ]
 }

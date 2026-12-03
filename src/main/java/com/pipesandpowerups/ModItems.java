@@ -20,6 +20,7 @@ import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 
 import com.pipesandpowerups.item.FireFlowerItem;
+import com.pipesandpowerups.item.PropellerItem;
 import com.pipesandpowerups.item.StarItem;
 
 public final class ModItems {
@@ -86,6 +87,15 @@ public final class ModItems {
 					.stacksTo(16)
 	);
 
+	/** Right-click for a spinning jump straight up, then float down. */
+	public static final Item PROPELLER = register(
+			"propeller",
+			PropellerItem::new,
+			new Item.Properties()
+					.durability(100)
+					.rarity(Rarity.UNCOMMON)
+	);
+
 	public static final ResourceKey<CreativeModeTab> CREATIVE_TAB_KEY = ResourceKey.create(
 			Registries.CREATIVE_MODE_TAB, PipesAndPowerUps.id("main")
 	);
@@ -100,6 +110,12 @@ public final class ModItems {
 				output.accept(ModBlocks.COIN_BLOCK);
 				output.accept(ModBlocks.HIDDEN_BLOCK);
 				output.accept(ModBlocks.SPRINGBOARD);
+				output.accept(ModBlocks.BEANSTALK_BLOCK);
+				output.accept(ModBlocks.BEANSTALK);
+				output.accept(ModBlocks.CLOUD);
+				output.accept(ModBlocks.FLAGPOLE);
+				output.accept(ModBlocks.FLAGPOLE_TOP);
+				output.accept(ModBlocks.FLAG);
 				output.accept(ModBlocks.WARP_PIPE);
 				output.accept(ModBlocks.WARP_PIPE_OPENING);
 				output.accept(POWER_SHROOM);
@@ -107,6 +123,7 @@ public final class ModItems {
 				output.accept(STAR);
 				output.accept(MEGA_MUSHROOM);
 				output.accept(ONE_UP);
+				output.accept(PROPELLER);
 			})
 			.build();
 

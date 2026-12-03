@@ -5,6 +5,8 @@ A Fabric mod for **Minecraft Java 26.3** that adds some classic platformer ideas
 - **Question Blocks**: glowing blocks float 3 blocks above the ground in the Overworld, alone or in rows with bricks. Jump into one from below, punch it or right-click it and a prize pops out: usually emeralds, sometimes a Power Shroom, a Fire Flower or (rarely) a Star. Then it turns into an Empty Block.
 - **Bonk Bricks**: the bricks in those rows. Jump into them from below to smash them, but only while you're full size. When you're small you just bump your head.
 - **Coin Blocks**: hidden among the bricks and look exactly like them. Every hit pops out an emerald, 8 in total, before it turns into an Empty Block.
+- **Beanstalk Blocks**: look exactly like question blocks. Hit one and a beanstalk drops to the ground and grows about 26 blocks into the sky. Climb it (like a ladder) to a round cloud island with prize blocks floating above it.
+- **Flagpoles**: tall green poles with a flag, standing on an Empty Block out in the world. Jump onto the pole to slide the flag down and win emeralds: the higher you grab it, the more you get (up to 8). Grab the gold ball at the very top for a 1-Up. Each flag can be won once.
 - **Hidden Blocks**: invisible blocks floating in the air that you can walk and fall right through. Jump into one from below and it appears with a prize inside: often a 1-Up, a Star or a Mega Mushroom. The only clue is a tiny sparkle now and then.
 - **Ground Pound**: while in the air (at least a block above the ground), press crouch to slam straight down. It smashes Bonk Bricks under you (when full size), hits question and coin blocks under you, and hurts monsters standing nearby. No fall damage.
 - **Springboards**: step on one to be launched about 6 blocks into the air. Crouch to stand on it without bouncing. You never take fall damage landing on a springboard, or in the 5 seconds after a launch.
@@ -14,6 +16,10 @@ A Fabric mod for **Minecraft Java 26.3** that adds some classic platformer ideas
 - **Fire Flower**: right-click to throw fireballs that bounce along the ground and set monsters on fire. They never set blocks on fire. A Fire Flower wilts after 64 throws.
 - **1-Up Shroom**: keep one anywhere in your inventory. If you would die, one gets used up instead: you're fully healed, keep all your stuff, and get 3 seconds of Star Power to escape. It can't save you from falling into the void.
 - **Mega Mushroom**: eat it to grow to double size for 15 seconds. Nothing can hurt you, you crash through leaves and Bonk Bricks, and monsters you walk into get knocked out.
+- **Propeller**: right-click for a big spinning jump straight up, then float gently down. No fall damage.
+- **Colored pipes**: right-click a warp pipe opening with any dye to color it. A colored pipe takes you to the nearest other pipe of the same color, however far away, so you can build your own fast-travel network. Normal green pipes still go to the other end of the pipe.
+- **Emerald and 1-Up counter**: the top-left corner of the screen shows how many emeralds and 1-Ups (lives) you're carrying.
+- **8-bit sounds**: coins, power-ups, shrinking, pipes, stomps, fireballs, springboards, ground pounds, 1-Ups, beanstalks, flagpoles and more all have their own original sounds, and the Star plays its own 10-second tune.
 - **Star**: right-click for 10 seconds of Star Power. Nothing can hurt you, you run fast and sparkle, and any monster you touch gets knocked out.
 
 ## Getting the .jar file
@@ -58,6 +64,9 @@ Handy commands for testing (cheats on):
 - `/give @s pipesandpowerups:springboard`
 - `/give @s pipesandpowerups:one_up`
 - `/give @s pipesandpowerups:mega_mushroom`
+- `/give @s pipesandpowerups:beanstalk_block`
+- `/give @s pipesandpowerups:propeller`
+- `/give @s pipesandpowerups:flagpole 10` (plus `flagpole_top` and `flag`)
 - `/damage @s 12` (drops you below half health so you shrink)
 
 ## Crafting
@@ -73,10 +82,17 @@ Handy commands for testing (cheats on):
 | 2 Springboards | iron ingots in the top and bottom rows, slimeballs in the middle row |
 | 1-Up Shroom | brown mushroom surrounded by 8 emeralds |
 | Mega Mushroom | Power Shroom surrounded by 8 gold ingots |
+| Propeller | feather, iron ingot, feather on top; a stick under the iron |
+| 6 Flagpoles | 3 iron ingots stacked vertically |
+| Flagpole Top | gold ingot on top of an iron ingot |
+| Flag | stick next to white wool |
+| 3 Clouds | white wool, feather, white wool in a row |
+
+To build your own flagpole: an Empty Block (or anything) at the bottom, flagpoles stacked on it, a Flagpole Top on the pole, and a Flag placed by clicking the side of the pole near the top.
 
 Pipes you build yourself work too: connect two openings with warp pipe blocks in any shape, then crouch on one end. Openings face away from the block you click when you place them.
 
-Question Blocks, Coin Blocks and Hidden Blocks can't be crafted, so they can't be used to make free emeralds. They come only from world generation or creative mode.
+Question Blocks, Coin Blocks, Hidden Blocks and Beanstalk Blocks can't be crafted, so they can't be used to make free emeralds. They come only from world generation or creative mode.
 
 ## Changing things
 
@@ -88,6 +104,10 @@ Question Blocks, Coin Blocks and Hidden Blocks can't be crafted, so they can't b
 - **Ground pound strength and reach**: the numbers at the top of `GroundPoundHandler.java`.
 - **Springboard height**: `LAUNCH_SPEED` in `block/SpringboardBlock.java`.
 - **Mega length**: the `300` in `MEGA_MUSHROOM_CONSUMABLE` in `ModItems.java` (20 ticks = 1 second).
+- **Beanstalk height and island size**: the top of `BeanstalkGrower.java`.
+- **Flagpole prize**: `MAX_EMERALDS` in `FlagpoleHandler.java`.
+- **Propeller lift**: `LIFT` in `item/PropellerItem.java`.
+- **Sounds**: replace any `.ogg` file in `src/main/resources/assets/pipesandpowerups/sounds/` with your own (mono, Ogg Vorbis), keeping the same file name.
 - **Star length**: `DURATION_TICKS` in `item/StarItem.java` (20 ticks = 1 second).
 - **Which patterns of blocks float in the sky**: `PATTERNS` in `world/QuestionBlockFeature.java`.
 - **Names shown in game**: `src/main/resources/assets/pipesandpowerups/lang/en_us.json`.
