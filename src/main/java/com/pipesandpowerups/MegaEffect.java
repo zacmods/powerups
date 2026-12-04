@@ -26,7 +26,8 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 
 /**
  * Mega (from a Mega Mushroom): double size, can't be hurt, crashes through leaves and
- * Bonk Bricks, and knocks out monsters you walk into. Size goes back to normal when it ends.
+ * Bonk Bricks, and knocks out monsters you walk into. Starting it also heals you fully and
+ * undoes shrinking, so you're regular size (not small) when it ends.
  */
 public class MegaEffect extends MobEffect {
 	private static final float TOUCH_DAMAGE = 20.0F;
@@ -41,6 +42,10 @@ public class MegaEffect extends MobEffect {
 				boolean mega = player.hasEffect(ModEffects.MEGA);
 
 				if (mega && MEGA_PLAYERS.add(player.getUUID())) {
+					// Like a Power Shroom: back to full size and full health, so you stay
+					// regular size when Mega wears off.
+					PowerUpHandler.unshrink(player);
+					player.setHealth(player.getMaxHealth());
 					player.level().playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.MEGA, SoundSource.PLAYERS, 1.0F, 1.0F);
 				} else if (!mega && MEGA_PLAYERS.remove(player.getUUID())) {
 					player.level().playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.MEGA_END, SoundSource.PLAYERS, 1.0F, 1.0F);
@@ -65,9 +70,6 @@ public class MegaEffect extends MobEffect {
 	@Override
 	public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
 		if (entity instanceof Player player) {
-			// A small player who goes Mega comes back full size afterwards.
-			PowerUpHandler.unshrink(player);
-
 			// Crash through leaves and bricks in the way.
 			AABB reach = player.getBoundingBox().inflate(0.3, 0.0, 0.3);
 			List<BlockPos> toBreak = new ArrayList<>();

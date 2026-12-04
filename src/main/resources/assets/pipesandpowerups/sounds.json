@@ -2,121 +2,181 @@
   "coin": {
     "subtitle": "subtitles.pipesandpowerups.coin",
     "sounds": [
-      "pipesandpowerups:coin"
+      {
+        "name": "pipesandpowerups:coin",
+        "volume": 0.5
+      }
     ]
   },
   "prize": {
     "subtitle": "subtitles.pipesandpowerups.prize",
     "sounds": [
-      "pipesandpowerups:prize"
+      {
+        "name": "pipesandpowerups:prize",
+        "volume": 0.5
+      }
     ]
   },
   "power_up": {
     "subtitle": "subtitles.pipesandpowerups.power_up",
     "sounds": [
-      "pipesandpowerups:power_up"
+      {
+        "name": "pipesandpowerups:power_up",
+        "volume": 0.5
+      }
     ]
   },
   "shrink": {
     "subtitle": "subtitles.pipesandpowerups.shrink",
     "sounds": [
-      "pipesandpowerups:shrink"
+      {
+        "name": "pipesandpowerups:shrink",
+        "volume": 0.5
+      }
     ]
   },
   "warp": {
     "subtitle": "subtitles.pipesandpowerups.warp",
     "sounds": [
-      "pipesandpowerups:warp"
+      {
+        "name": "pipesandpowerups:warp",
+        "volume": 0.5
+      }
     ]
   },
   "bump": {
     "subtitle": "subtitles.pipesandpowerups.bump",
     "sounds": [
-      "pipesandpowerups:bump"
+      {
+        "name": "pipesandpowerups:bump",
+        "volume": 0.5
+      }
     ]
   },
   "brick_break": {
     "subtitle": "subtitles.pipesandpowerups.brick_break",
     "sounds": [
-      "pipesandpowerups:brick_break"
+      {
+        "name": "pipesandpowerups:brick_break",
+        "volume": 0.5
+      }
     ]
   },
   "stomp": {
     "subtitle": "subtitles.pipesandpowerups.stomp",
     "sounds": [
-      "pipesandpowerups:stomp"
+      {
+        "name": "pipesandpowerups:stomp",
+        "volume": 0.5
+      }
     ]
   },
   "fireball": {
     "subtitle": "subtitles.pipesandpowerups.fireball",
     "sounds": [
-      "pipesandpowerups:fireball"
+      {
+        "name": "pipesandpowerups:fireball",
+        "volume": 0.5
+      }
     ]
   },
   "spring": {
     "subtitle": "subtitles.pipesandpowerups.spring",
     "sounds": [
-      "pipesandpowerups:spring"
+      {
+        "name": "pipesandpowerups:spring",
+        "volume": 0.5
+      }
     ]
   },
   "pound_spin": {
     "subtitle": "subtitles.pipesandpowerups.pound_spin",
     "sounds": [
-      "pipesandpowerups:pound_spin"
+      {
+        "name": "pipesandpowerups:pound_spin",
+        "volume": 0.5
+      }
     ]
   },
   "ground_pound": {
     "subtitle": "subtitles.pipesandpowerups.ground_pound",
     "sounds": [
-      "pipesandpowerups:ground_pound"
+      {
+        "name": "pipesandpowerups:ground_pound",
+        "volume": 0.5
+      }
     ]
   },
   "one_up": {
     "subtitle": "subtitles.pipesandpowerups.one_up",
     "sounds": [
-      "pipesandpowerups:one_up"
+      {
+        "name": "pipesandpowerups:one_up",
+        "volume": 0.5
+      }
     ]
   },
   "reveal": {
     "subtitle": "subtitles.pipesandpowerups.reveal",
     "sounds": [
-      "pipesandpowerups:reveal"
+      {
+        "name": "pipesandpowerups:reveal",
+        "volume": 0.5
+      }
     ]
   },
   "mega": {
     "subtitle": "subtitles.pipesandpowerups.mega",
     "sounds": [
-      "pipesandpowerups:mega"
+      {
+        "name": "pipesandpowerups:mega",
+        "volume": 0.5
+      }
     ]
   },
   "mega_end": {
     "subtitle": "subtitles.pipesandpowerups.mega_end",
     "sounds": [
-      "pipesandpowerups:mega_end"
+      {
+        "name": "pipesandpowerups:mega_end",
+        "volume": 0.5
+      }
     ]
   },
   "beanstalk": {
     "subtitle": "subtitles.pipesandpowerups.beanstalk",
     "sounds": [
-      "pipesandpowerups:beanstalk"
+      {
+        "name": "pipesandpowerups:beanstalk",
+        "volume": 0.5
+      }
     ]
   },
   "flagpole": {
     "subtitle": "subtitles.pipesandpowerups.flagpole",
     "sounds": [
-      "pipesandpowerups:flagpole"
+      {
+        "name": "pipesandpowerups:flagpole",
+        "volume": 0.5
+      }
     ]
   },
   "propeller": {
     "subtitle": "subtitles.pipesandpowerups.propeller",
     "sounds": [
-      "pipesandpowerups:propeller"
+      {
+        "name": "pipesandpowerups:propeller",
+        "volume": 0.5
+      }
     ]
   },
   "star_theme": {
     "subtitle": "subtitles.pipesandpowerups.star_theme",
     "sounds": [
-      "pipesandpowerups:star_theme"
+      {
+        "name": "pipesandpowerups:star_theme",
+        "volume": 0.5
+      }
     ]
   }
 }

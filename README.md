@@ -32,7 +32,7 @@ You need to build the mod once to get the file Minecraft loads. Pick one way.
 2. On the new repository page, click **uploading an existing file**, then drag in **everything** from this folder.
    The `.github` folder is hidden on Mac (press `Cmd + Shift + .` in Finder to show it) and on Windows (View → Show → Hidden items). It has to be uploaded too, because it contains the build instructions.
 3. Click **Commit changes**. Open the **Actions** tab and wait for the "build" run to get a green check (about 5 minutes).
-4. Click the run, scroll down to **Artifacts** and download it. Inside the zip is `pipes-and-powerups-1.0.0.jar`.
+4. Click the run, scroll down to **Artifacts** and download it. Inside the zip is `pipes-and-powerups-1.1.0.jar`.
 
 ### Option B: build it on your computer
 
@@ -40,7 +40,7 @@ You need to build the mod once to get the file Minecraft loads. Pick one way.
 2. Open a terminal in this folder and run:
    - Windows: `gradlew.bat build`
    - Mac/Linux: `./gradlew build`
-3. The mod is at `build/libs/pipes-and-powerups-1.0.0.jar`.
+3. The mod is at `build/libs/pipes-and-powerups-1.1.0.jar`.
 
 `./gradlew runClient` starts Minecraft with the mod already loaded, which is handy for testing.
 
@@ -50,7 +50,7 @@ If the build stops with errors, copy the error text and send it back to Claude t
 
 1. In the Modrinth App, create a new instance: **Minecraft 26.3**, loader **Fabric**.
 2. Open the instance, search for and install **Fabric API**.
-3. Choose **Add content → Add from file** (or drag the .jar into the instance's content list) and pick `pipes-and-powerups-1.0.0.jar`.
+3. Choose **Add content → Add from file** (or drag the .jar into the instance's content list) and pick `pipes-and-powerups-1.1.0.jar`.
 4. Start the game and **create a new world**. Question blocks and pipes only appear in land that is generated after the mod is installed. In an old world, travel to areas you haven't visited yet.
 
 Handy commands for testing (cheats on):
@@ -107,6 +107,7 @@ Question Blocks, Coin Blocks, Hidden Blocks and Beanstalk Blocks can't be crafte
 - **Beanstalk height and island size**: the top of `BeanstalkGrower.java`.
 - **Flagpole prize**: `MAX_EMERALDS` in `FlagpoleHandler.java`.
 - **Propeller lift**: `LIFT` in `item/PropellerItem.java`.
+- **Sound volume**: the `"volume": 0.5` values in `src/main/resources/assets/pipesandpowerups/sounds.json` (1.0 = full, 0.5 = half).
 - **Sounds**: replace any `.ogg` file in `src/main/resources/assets/pipesandpowerups/sounds/` with your own (mono, Ogg Vorbis), keeping the same file name.
 - **Star length**: `DURATION_TICKS` in `item/StarItem.java` (20 ticks = 1 second).
 - **Which patterns of blocks float in the sky**: `PATTERNS` in `world/QuestionBlockFeature.java`.

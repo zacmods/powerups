@@ -32,7 +32,8 @@ public final class PowerUpHandler {
 	public static void register() {
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-				if (!player.isAlive() || player.isSpectator() || isSmall(player)) {
+				if (!player.isAlive() || player.isSpectator() || isSmall(player)
+						|| player.hasEffect(ModEffects.MEGA) || player.hasEffect(ModEffects.STAR_POWER)) {
 					continue;
 				}
 
