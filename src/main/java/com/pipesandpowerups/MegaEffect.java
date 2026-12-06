@@ -25,7 +25,7 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 
 /**
- * Mega (from a Mega Mushroom): double size, can't be hurt, crashes through leaves and
+ * Mega (from a Mega Mushroom): 4 times normal size, can't be hurt, crashes through leaves and
  * Bonk Bricks, and knocks out monsters you walk into. Starting it also heals you fully and
  * undoes shrinking, so you're regular size (not small) when it ends.
  */
@@ -56,10 +56,13 @@ public class MegaEffect extends MobEffect {
 		ServerPlayerEvents.LEAVE.register(player -> MEGA_PLAYERS.remove(player.getUUID()));
 	}
 
+	/** How big Mega makes you: 4.0 = four times normal size (Minecraft allows up to 16). */
+	public static final double MEGA_SIZE = 4.0;
+
 	protected MegaEffect() {
 		super(MobEffectCategory.BENEFICIAL, 0xFF7A1A);
-		// +1.0 on a normal size of 1.0 = double size. Minecraft removes this when the effect ends.
-		addAttributeModifier(Attributes.SCALE, PipesAndPowerUps.id("mega_size"), 1.0, AttributeModifier.Operation.ADD_VALUE);
+		// Adds (MEGA_SIZE - 1) to a normal size of 1.0. Minecraft removes this when the effect ends.
+		addAttributeModifier(Attributes.SCALE, PipesAndPowerUps.id("mega_size"), MEGA_SIZE - 1.0, AttributeModifier.Operation.ADD_VALUE);
 	}
 
 	@Override
