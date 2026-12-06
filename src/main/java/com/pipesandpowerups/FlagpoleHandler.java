@@ -21,7 +21,9 @@ import com.pipesandpowerups.block.FlagBlock;
 /**
  * Jump onto a flagpole (grab it while in the air) to slide the flag down and win emeralds:
  * the higher you grab it, the more you get (up to 8). Grab the gold ball at the very top for a 1-Up!
- * Each flag can only be won once, because afterwards it sits at the bottom of the pole.
+ * Each flag can only be won once: winning it clears the flag's prize, and flags placed by
+ * players never have a prize, so breaking and re-placing a flag doesn't work. Player-built
+ * flagpoles still slide the flag down with the music, just without emeralds.
  */
 public final class FlagpoleHandler {
 	public static final int MAX_EMERALDS = 8;
@@ -87,18 +89,30 @@ public final class FlagpoleHandler {
 			}
 		}
 
-		// No flag, or it's already at the bottom: this pole has been won already.
+		// No flag, or it's already at the bottom: nothing to slide down.
 		if (flagPos == null || flagPos.getY() == bottom.getY()) {
 			return;
 		}
 
-		// Lower the flag to the bottom of the pole.
-		BlockState flag = level.getBlockState(flagPos);
+		// Lower the flag to the bottom of the pole. Its prize is used up from now on.
+		BlockState flagBefore = level.getBlockState(flagPos);
+		boolean hasPrize = flagBefore.getValue(FlagBlock.PRIZE);
+		BlockState flag = flagBefore.setValue(FlagBlock.PRIZE, false);
 		level.setBlock(flagPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
 		BlockPos flagBottom = bottom.relative(flagSide);
 
 		if (level.getBlockState(flagBottom).isAir()) {
 			level.setBlock(flagBottom, flag, Block.UPDATE_ALL);
+		}
+
+		level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.FLAGPOLE, SoundSource.PLAYERS, 1.0F, 1.0F);
+
+		for (int y = bottom.getY(); y <= top.getY(); y += 2) {
+			level.sendParticles(ParticleTypes.HAPPY_VILLAGER, bottom.getX() + 0.5, y + 0.5, bottom.getZ() + 0.5, 3, 0.3, 0.3, 0.3, 0.0);
+		}
+
+		if (!hasPrize) {
+			return;
 		}
 
 		// Prize: more emeralds the higher you grabbed it.
@@ -110,12 +124,6 @@ public final class FlagpoleHandler {
 
 		if (grabbedTop) {
 			give(level, player, new ItemStack(ModItems.ONE_UP));
-		}
-
-		level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.FLAGPOLE, SoundSource.PLAYERS, 1.0F, 1.0F);
-
-		for (int y = bottom.getY(); y <= top.getY(); y += 2) {
-			level.sendParticles(ParticleTypes.HAPPY_VILLAGER, bottom.getX() + 0.5, y + 0.5, bottom.getZ() + 0.5, 3, 0.3, 0.3, 0.3, 0.0);
 		}
 	}
 

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "pipesandpowerups:block/flag"
+    "layer0": "pipesandpowerups:block/flag_emerald"
   }
 }

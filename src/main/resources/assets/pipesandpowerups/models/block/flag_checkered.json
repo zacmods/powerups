@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "flag": "pipesandpowerups:block/flag_checkered",
+    "particle": "pipesandpowerups:block/flag_checkered"
+  },
+  "elements": [
+    {
+      "from": [
+        7.5,
+        -2,
+        3
+      ],
+      "to": [
+        8.5,
+        18,
+        23
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flag"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flag"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            16
+          ],
+          "texture": "#flag"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            16
+          ],
+          "texture": "#flag"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            0.8
+          ],
+          "texture": "#flag"
+        },
+        "down": {
+          "uv": [
+            0,
+            15.2,
+            16,
+            16
+          ],
+          "texture": "#flag"
+        }
+      }
+    }
+  ]
+}

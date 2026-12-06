@@ -14,6 +14,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 
 import com.pipesandpowerups.ModBlocks;
 import com.pipesandpowerups.block.FlagBlock;
+import com.pipesandpowerups.block.FlagDesign;
 
 /**
  * A flagpole standing on an Empty Block: a 10-block pole, a gold ball on top,
@@ -67,7 +68,12 @@ public record FlagpoleFeature() implements Feature {
 		}
 
 		level.setBlock(base.above(POLE_HEIGHT + 1), ModBlocks.FLAGPOLE_TOP.defaultBlockState(), Block.UPDATE_CLIENTS);
-		level.setBlock(flagPos, ModBlocks.FLAG.defaultBlockState().setValue(FlagBlock.FACING, flagSide), Block.UPDATE_CLIENTS);
+		FlagDesign[] designs = FlagDesign.values();
+		BlockState flag = ModBlocks.FLAG.defaultBlockState()
+				.setValue(FlagBlock.FACING, flagSide)
+				.setValue(FlagBlock.DESIGN, designs[random.nextInt(designs.length)])
+				.setValue(FlagBlock.PRIZE, true);
+		level.setBlock(flagPos, flag, Block.UPDATE_CLIENTS);
 		return true;
 	}
 }

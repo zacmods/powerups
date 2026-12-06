@@ -1,18 +1,243 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "pipesandpowerups:block/flag"
+    "design=emerald,facing=north,prize=true": {
+      "model": "pipesandpowerups:block/flag_emerald"
     },
-    "facing=east": {
-      "model": "pipesandpowerups:block/flag",
+    "design=emerald,facing=north,prize=false": {
+      "model": "pipesandpowerups:block/flag_emerald"
+    },
+    "design=star,facing=north,prize=true": {
+      "model": "pipesandpowerups:block/flag_star"
+    },
+    "design=star,facing=north,prize=false": {
+      "model": "pipesandpowerups:block/flag_star"
+    },
+    "design=question,facing=north,prize=true": {
+      "model": "pipesandpowerups:block/flag_question"
+    },
+    "design=question,facing=north,prize=false": {
+      "model": "pipesandpowerups:block/flag_question"
+    },
+    "design=shroom,facing=north,prize=true": {
+      "model": "pipesandpowerups:block/flag_shroom"
+    },
+    "design=shroom,facing=north,prize=false": {
+      "model": "pipesandpowerups:block/flag_shroom"
+    },
+    "design=coin,facing=north,prize=true": {
+      "model": "pipesandpowerups:block/flag_coin"
+    },
+    "design=coin,facing=north,prize=false": {
+      "model": "pipesandpowerups:block/flag_coin"
+    },
+    "design=pipe,facing=north,prize=true": {
+      "model": "pipesandpowerups:block/flag_pipe"
+    },
+    "design=pipe,facing=north,prize=false": {
+      "model": "pipesandpowerups:block/flag_pipe"
+    },
+    "design=checkered,facing=north,prize=true": {
+      "model": "pipesandpowerups:block/flag_checkered"
+    },
+    "design=checkered,facing=north,prize=false": {
+      "model": "pipesandpowerups:block/flag_checkered"
+    },
+    "design=fire,facing=north,prize=true": {
+      "model": "pipesandpowerups:block/flag_fire"
+    },
+    "design=fire,facing=north,prize=false": {
+      "model": "pipesandpowerups:block/flag_fire"
+    },
+    "design=emerald,facing=east,prize=true": {
+      "model": "pipesandpowerups:block/flag_emerald",
       "y": 90
     },
-    "facing=south": {
-      "model": "pipesandpowerups:block/flag",
+    "design=emerald,facing=east,prize=false": {
+      "model": "pipesandpowerups:block/flag_emerald",
+      "y": 90
+    },
+    "design=star,facing=east,prize=true": {
+      "model": "pipesandpowerups:block/flag_star",
+      "y": 90
+    },
+    "design=star,facing=east,prize=false": {
+      "model": "pipesandpowerups:block/flag_star",
+      "y": 90
+    },
+    "design=question,facing=east,prize=true": {
+      "model": "pipesandpowerups:block/flag_question",
+      "y": 90
+    },
+    "design=question,facing=east,prize=false": {
+      "model": "pipesandpowerups:block/flag_question",
+      "y": 90
+    },
+    "design=shroom,facing=east,prize=true": {
+      "model": "pipesandpowerups:block/flag_shroom",
+      "y": 90
+    },
+    "design=shroom,facing=east,prize=false": {
+      "model": "pipesandpowerups:block/flag_shroom",
+      "y": 90
+    },
+    "design=coin,facing=east,prize=true": {
+      "model": "pipesandpowerups:block/flag_coin",
+      "y": 90
+    },
+    "design=coin,facing=east,prize=false": {
+      "model": "pipesandpowerups:block/flag_coin",
+      "y": 90
+    },
+    "design=pipe,facing=east,prize=true": {
+      "model": "pipesandpowerups:block/flag_pipe",
+      "y": 90
+    },
+    "design=pipe,facing=east,prize=false": {
+      "model": "pipesandpowerups:block/flag_pipe",
+      "y": 90
+    },
+    "design=checkered,facing=east,prize=true": {
+      "model": "pipesandpowerups:block/flag_checkered",
+      "y": 90
+    },
+    "design=checkered,facing=east,prize=false": {
+      "model": "pipesandpowerups:block/flag_checkered",
+      "y": 90
+    },
+    "design=fire,facing=east,prize=true": {
+      "model": "pipesandpowerups:block/flag_fire",
+      "y": 90
+    },
+    "design=fire,facing=east,prize=false": {
+      "model": "pipesandpowerups:block/flag_fire",
+      "y": 90
+    },
+    "design=emerald,facing=south,prize=true": {
+      "model": "pipesandpowerups:block/flag_emerald",
       "y": 180
     },
-    "facing=west": {
-      "model": "pipesandpowerups:block/flag",
+    "design=emerald,facing=south,prize=false": {
+      "model": "pipesandpowerups:block/flag_emerald",
+      "y": 180
+    },
+    "design=star,facing=south,prize=true": {
+      "model": "pipesandpowerups:block/flag_star",
+      "y": 180
+    },
+    "design=star,facing=south,prize=false": {
+      "model": "pipesandpowerups:block/flag_star",
+      "y": 180
+    },
+    "design=question,facing=south,prize=true": {
+      "model": "pipesandpowerups:block/flag_question",
+      "y": 180
+    },
+    "design=question,facing=south,prize=false": {
+      "model": "pipesandpowerups:block/flag_question",
+      "y": 180
+    },
+    "design=shroom,facing=south,prize=true": {
+      "model": "pipesandpowerups:block/flag_shroom",
+      "y": 180
+    },
+    "design=shroom,facing=south,prize=false": {
+      "model": "pipesandpowerups:block/flag_shroom",
+      "y": 180
+    },
+    "design=coin,facing=south,prize=true": {
+      "model": "pipesandpowerups:block/flag_coin",
+      "y": 180
+    },
+    "design=coin,facing=south,prize=false": {
+      "model": "pipesandpowerups:block/flag_coin",
+      "y": 180
+    },
+    "design=pipe,facing=south,prize=true": {
+      "model": "pipesandpowerups:block/flag_pipe",
+      "y": 180
+    },
+    "design=pipe,facing=south,prize=false": {
+      "model": "pipesandpowerups:block/flag_pipe",
+      "y": 180
+    },
+    "design=checkered,facing=south,prize=true": {
+      "model": "pipesandpowerups:block/flag_checkered",
+      "y": 180
+    },
+    "design=checkered,facing=south,prize=false": {
+      "model": "pipesandpowerups:block/flag_checkered",
+      "y": 180
+    },
+    "design=fire,facing=south,prize=true": {
+      "model": "pipesandpowerups:block/flag_fire",
+      "y": 180
+    },
+    "design=fire,facing=south,prize=false": {
+      "model": "pipesandpowerups:block/flag_fire",
+      "y": 180
+    },
+    "design=emerald,facing=west,prize=true": {
+      "model": "pipesandpowerups:block/flag_emerald",
+      "y": 270
+    },
+    "design=emerald,facing=west,prize=false": {
+      "model": "pipesandpowerups:block/flag_emerald",
+      "y": 270
+    },
+    "design=star,facing=west,prize=true": {
+      "model": "pipesandpowerups:block/flag_star",
+      "y": 270
+    },
+    "design=star,facing=west,prize=false": {
+      "model": "pipesandpowerups:block/flag_star",
+      "y": 270
+    },
+    "design=question,facing=west,prize=true": {
+      "model": "pipesandpowerups:block/flag_question",
+      "y": 270
+    },
+    "design=question,facing=west,prize=false": {
+      "model": "pipesandpowerups:block/flag_question",
+      "y": 270
+    },
+    "design=shroom,facing=west,prize=true": {
+      "model": "pipesandpowerups:block/flag_shroom",
+      "y": 270
+    },
+    "design=shroom,facing=west,prize=false": {
+      "model": "pipesandpowerups:block/flag_shroom",
+      "y": 270
+    },
+    "design=coin,facing=west,prize=true": {
+      "model": "pipesandpowerups:block/flag_coin",
+      "y": 270
+    },
+    "design=coin,facing=west,prize=false": {
+      "model": "pipesandpowerups:block/flag_coin",
+      "y": 270
+    },
+    "design=pipe,facing=west,prize=true": {
+      "model": "pipesandpowerups:block/flag_pipe",
+      "y": 270
+    },
+    "design=pipe,facing=west,prize=false": {
+      "model": "pipesandpowerups:block/flag_pipe",
+      "y": 270
+    },
+    "design=checkered,facing=west,prize=true": {
+      "model": "pipesandpowerups:block/flag_checkered",
+      "y": 270
+    },
+    "design=checkered,facing=west,prize=false": {
+      "model": "pipesandpowerups:block/flag_checkered",
+      "y": 270
+    },
+    "design=fire,facing=west,prize=true": {
+      "model": "pipesandpowerups:block/flag_fire",
+      "y": 270
+    },
+    "design=fire,facing=west,prize=false": {
+      "model": "pipesandpowerups:block/flag_fire",
       "y": 270
     }
   }

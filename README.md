@@ -6,7 +6,7 @@ A Fabric mod for **Minecraft Java 26.3** that adds some classic platformer ideas
 - **Bonk Bricks**: the bricks in those rows. Jump into them from below to smash them, but only while you're full size. When you're small you just bump your head.
 - **Coin Blocks**: hidden among the bricks and look exactly like them. Every hit pops out an emerald, 8 in total, before it turns into an Empty Block.
 - **Beanstalk Blocks**: look exactly like question blocks. Hit one and a beanstalk drops to the ground and grows about 26 blocks into the sky. Climb it (like a ladder) to a round cloud island with prize blocks floating above it.
-- **Flagpoles**: tall green poles with a flag, standing on an Empty Block out in the world. Jump onto the pole to slide the flag down and win emeralds: the higher you grab it, the more you get (up to 8). Grab the gold ball at the very top for a 1-Up. Each flag can be won once.
+- **Flagpoles**: tall green poles with a flag, standing on an Empty Block out in the world. Jump onto the pole to slide the flag down and win emeralds: the higher you grab it, the more you get (up to 8). Grab the gold ball at the very top for a 1-Up. Each flag can be won once, and only flags that came with the world give prizes, so breaking a flag and putting it back up doesn't work. Flags come in 8 designs; right-click one to change its picture.
 - **Hidden Blocks**: invisible blocks floating in the air that you can walk and fall right through. Jump into one from below and it appears with a prize inside: often a 1-Up, a Star or a Mega Mushroom. The only clue is a tiny sparkle now and then.
 - **Ground Pound**: while in the air (at least a block above the ground), press crouch to slam straight down. It smashes Bonk Bricks under you (when full size), hits question and coin blocks under you, and hurts monsters standing nearby. No fall damage.
 - **Springboards**: step on one to be launched about 6 blocks into the air. Crouch to stand on it without bouncing. You never take fall damage landing on a springboard, or in the 5 seconds after a launch.
@@ -32,7 +32,7 @@ You need to build the mod once to get the file Minecraft loads. Pick one way.
 2. On the new repository page, click **uploading an existing file**, then drag in **everything** from this folder.
    The `.github` folder is hidden on Mac (press `Cmd + Shift + .` in Finder to show it) and on Windows (View → Show → Hidden items). It has to be uploaded too, because it contains the build instructions.
 3. Click **Commit changes**. Open the **Actions** tab and wait for the "build" run to get a green check (about 5 minutes).
-4. Click the run, scroll down to **Artifacts** and download it. Inside the zip is `pipes-and-powerups-1.1.0.jar`.
+4. Click the run, scroll down to **Artifacts** and download it. Inside the zip is `pipes-and-powerups-1.2.0.jar`.
 
 ### Option B: build it on your computer
 
@@ -40,7 +40,7 @@ You need to build the mod once to get the file Minecraft loads. Pick one way.
 2. Open a terminal in this folder and run:
    - Windows: `gradlew.bat build`
    - Mac/Linux: `./gradlew build`
-3. The mod is at `build/libs/pipes-and-powerups-1.1.0.jar`.
+3. The mod is at `build/libs/pipes-and-powerups-1.2.0.jar`.
 
 `./gradlew runClient` starts Minecraft with the mod already loaded, which is handy for testing.
 
@@ -50,7 +50,7 @@ If the build stops with errors, copy the error text and send it back to Claude t
 
 1. In the Modrinth App, create a new instance: **Minecraft 26.3**, loader **Fabric**.
 2. Open the instance, search for and install **Fabric API**.
-3. Choose **Add content → Add from file** (or drag the .jar into the instance's content list) and pick `pipes-and-powerups-1.1.0.jar`.
+3. Choose **Add content → Add from file** (or drag the .jar into the instance's content list) and pick `pipes-and-powerups-1.2.0.jar`.
 4. Start the game and **create a new world**. Question blocks and pipes only appear in land that is generated after the mod is installed. In an old world, travel to areas you haven't visited yet.
 
 Handy commands for testing (cheats on):
@@ -88,7 +88,7 @@ Handy commands for testing (cheats on):
 | Flag | stick next to white wool |
 | 3 Clouds | white wool, feather, white wool in a row |
 
-To build your own flagpole: an Empty Block (or anything) at the bottom, flagpoles stacked on it, a Flagpole Top on the pole, and a Flag placed by clicking the side of the pole near the top.
+To build your own flagpole: an Empty Block (or anything) at the bottom, flagpoles stacked on it, a Flagpole Top on the pole, and a Flag placed by clicking the side of the pole near the top. Your own flagpoles slide the flag down with the music, but don't give emeralds.
 
 Pipes you build yourself work too: connect two openings with warp pipe blocks in any shape, then crouch on one end. Openings face away from the block you click when you place them.
 
