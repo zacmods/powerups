@@ -15,7 +15,15 @@ A Fabric mod for **Minecraft Java 26.3** that adds some classic platformer ideas
 - **Shrinking & Power Shrooms**: when your health drops below half, you shrink to half size. Eat a **Power Shroom** to grow back to full size and get fully healed. Dying also brings you back at full size.
 - **Fire Flower**: right-click to throw fireballs that bounce along the ground and set monsters on fire. They never set blocks on fire. A Fire Flower wilts after 64 throws.
 - **1-Up Shroom**: keep one anywhere in your inventory. If you would die, one gets used up instead: you're fully healed, keep all your stuff, and get 3 seconds of Star Power to escape. It can't save you from falling into the void.
-- **Mega Mushroom**: eat it to grow to 4 times normal size for 15 seconds. Nothing can hurt you, you crash through leaves and Bonk Bricks, and monsters you walk into get knocked out.
+- **Mega Mushroom**: each one doubles your size, up to 3 in a row: 2x, then 4x, then 8x. Each one also resets the timer to 15 seconds. Nothing can hurt you, monsters you walk into get knocked out, and prize blocks you walk into get hit. Bigger means faster, higher steps and jumps, longer reach, and more things you smash just by walking:
+
+  | Mushrooms | Size | Walks up | Jumps | Speed | Smashes |
+  | --- | --- | --- | --- | --- | --- |
+  | 1 | 2x | 1 block | about 2½ blocks | 1.5x | leaves, grass, flowers, Bonk Bricks |
+  | 2 | 4x | 2 blocks | about 4½ blocks | 2x | + logs (trees), cactus, bamboo, ice, giant mushrooms |
+  | 3 | 8x | 4 blocks | about 8 blocks | 3x | + dirt, grass blocks, sand, gravel, snow, clay |
+
+  Crafted blocks (planks, stone, bricks, glass and so on) and anything with an inventory are never smashed, so most builds are safe. Builds made of logs or dirt are not. Logs and bricks drop as items; everything else just disappears. When Mega wears off you go straight back to regular size.
 - **Propeller**: right-click for a big spinning jump straight up, then float gently down. No fall damage.
 - **Colored pipes**: right-click a warp pipe opening with any dye to color it. A colored pipe takes you to the nearest other pipe of the same color, however far away, so you can build your own fast-travel network. Normal green pipes still go to the other end of the pipe.
 - **Emerald and 1-Up counter**: the top-left corner of the screen shows how many emeralds and 1-Ups (lives) you're carrying.
@@ -32,7 +40,7 @@ You need to build the mod once to get the file Minecraft loads. Pick one way.
 2. On the new repository page, click **uploading an existing file**, then drag in **everything** from this folder.
    The `.github` folder is hidden on Mac (press `Cmd + Shift + .` in Finder to show it) and on Windows (View → Show → Hidden items). It has to be uploaded too, because it contains the build instructions.
 3. Click **Commit changes**. Open the **Actions** tab and wait for the "build" run to get a green check (about 5 minutes).
-4. Click the run, scroll down to **Artifacts** and download it. Inside the zip is `pipes-and-powerups-1.2.1.jar`.
+4. Click the run, scroll down to **Artifacts** and download it. Inside the zip is `pipes-and-powerups-1.3.0.jar`.
 
 ### Option B: build it on your computer
 
@@ -103,8 +111,8 @@ Question Blocks, Coin Blocks, Hidden Blocks and Beanstalk Blocks can't be crafte
 - **Fireball damage and bounces**: the top of `entity/FireballEntity.java`. Throws per Fire Flower: `durability(64)` in `ModItems.java`.
 - **Ground pound strength and reach**: the numbers at the top of `GroundPoundHandler.java`.
 - **Springboard height**: `LAUNCH_SPEED` in `block/SpringboardBlock.java`.
-- **Mega size**: `MEGA_SIZE` in `MegaEffect.java` (4.0 = four times normal size).
-- **Mega length**: the `300` in `MEGA_MUSHROOM_CONSUMABLE` in `ModItems.java` (20 ticks = 1 second).
+- **Mega sizes, speed, steps, jumps and what gets smashed**: the tables at the top of `MegaEffect.java`.
+- **Mega length**: `DURATION_TICKS` in `MegaEffect.java` (20 ticks = 1 second).
 - **Beanstalk height and island size**: the top of `BeanstalkGrower.java`.
 - **Flagpole prize**: `MAX_EMERALDS` in `FlagpoleHandler.java`.
 - **Propeller lift**: `LIFT` in `item/PropellerItem.java`.

@@ -16,9 +16,14 @@ public final class ModEffects {
 			BuiltInRegistries.MOB_EFFECT, PipesAndPowerUps.id("star_power"), new StarPowerEffect()
 	);
 
-	/** Given for 15 seconds by a Mega Mushroom: double size and can't be hurt. */
+	/** Mega: 2x, 4x or 8x size (1, 2 or 3 Mega Mushrooms) for 15 seconds, and can't be hurt. */
 	public static final Holder<MobEffect> MEGA = Registry.registerForHolder(
 			BuiltInRegistries.MOB_EFFECT, PipesAndPowerUps.id("mega"), new MegaEffect()
+	);
+
+	/** A one-tick helper from eating a Mega Mushroom: grows you one Mega size step (up to 3). */
+	public static final Holder<MobEffect> MEGA_GROW = Registry.registerForHolder(
+			BuiltInRegistries.MOB_EFFECT, PipesAndPowerUps.id("mega_grow"), new MegaGrowEffect()
 	);
 
 	private ModEffects() {

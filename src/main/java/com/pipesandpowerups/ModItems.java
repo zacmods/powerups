@@ -74,10 +74,10 @@ public final class ModItems {
 	);
 
 	public static final Consumable MEGA_MUSHROOM_CONSUMABLE = Consumables.defaultFood()
-			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.MEGA, 300, 0), 1.0F))
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.MEGA_GROW, 1, 0, false, false, false), 1.0F))
 			.build();
 
-	/** Eat it to become giant and unstoppable for 15 seconds. */
+	/** Eat it to double in size for 15 seconds. Eat up to 3 in a row to go 2x, 4x, then 8x. */
 	public static final Item MEGA_MUSHROOM = register(
 			"mega_mushroom",
 			Item::new,

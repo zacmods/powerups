@@ -62,5 +62,6 @@
   "pipe_color.pipesandpowerups.brown": "brown",
   "pipe_color.pipesandpowerups.green": "green",
   "pipe_color.pipesandpowerups.red": "red",
-  "pipe_color.pipesandpowerups.black": "black"
+  "pipe_color.pipesandpowerups.black": "black",
+  "effect.pipesandpowerups.mega_grow": "Mega Growth"
 }
