@@ -1,6 +1,6 @@
 # Pipes & Power-Ups
 
-A Fabric mod for **Minecraft Java 26.3** that adds some classic platformer ideas:
+A Fabric mod for **Minecraft Java 26.4** that adds some classic platformer ideas:
 
 - **Question Blocks**: glowing blocks float 3 blocks above the ground in the Overworld, alone or in rows with bricks. Jump into one from below, punch it or right-click it and a prize pops out: usually emeralds, sometimes a Power Shroom, a Fire Flower or (rarely) a Star. Then it turns into an Empty Block.
 - **Bonk Bricks**: the bricks in those rows. Jump into them from below to smash them, but only while you're full size. When you're small you just bump your head.
@@ -56,7 +56,7 @@ If the build stops with errors, copy the error text and send it back to Claude t
 
 ## Playing it in the Modrinth App
 
-1. In the Modrinth App, create a new instance: **Minecraft 26.3**, loader **Fabric**.
+1. In the Modrinth App, create a new instance: **Minecraft 26.4**, loader **Fabric**.
 2. Open the instance, search for and install **Fabric API**.
 3. Choose **Add content → Add from file** (or drag the .jar into the instance's content list) and pick `pipes-and-powerups-1.2.0.jar`.
 4. Start the game and **create a new world**. Question blocks and pipes only appear in land that is generated after the mod is installed. In an old world, travel to areas you haven't visited yet.
@@ -128,5 +128,5 @@ Question Blocks, Coin Blocks, Hidden Blocks and Beanstalk Blocks can't be crafte
 You don't need to publish to play. Adding the file to your own instance (above) is enough. To share it:
 
 1. Sign in at modrinth.com → **Create a project** → type **Mod**.
-2. Upload the .jar as a version: loader **Fabric**, game version **26.3**, and add **Fabric API** as a required dependency.
+2. Upload the .jar as a version: loader **Fabric**, game version **26.4**, and add **Fabric API** as a required dependency.
 3. Keep Nintendo's names and characters out of the title, description and images. This mod uses its own names and original textures for that reason.
