@@ -1,6 +1,5 @@
 package com.pipesandpowerups.client;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.entity.player.Inventory;
@@ -27,7 +26,7 @@ public final class PowerUpHud {
 		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, PipesAndPowerUps.id("counter"), PowerUpHud::extract);
 	}
 
-	private static void extract(GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {
+	private static void extract(GuiGraphicsExtractor graphics) {
 		Minecraft minecraft = Minecraft.getInstance();
 		Player player = minecraft.player;
 

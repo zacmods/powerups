@@ -1,5 +1,6 @@
 package com.pipesandpowerups.client;
 
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 
@@ -11,7 +12,7 @@ import com.pipesandpowerups.ModEntities;
 public class PipesAndPowerUpsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		EntityRenderers.register(ModEntities.FIREBALL, ThrownItemRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.FIREBALL, ThrownItemRenderer::new);
 		PowerUpHud.register();
 	}
 }
