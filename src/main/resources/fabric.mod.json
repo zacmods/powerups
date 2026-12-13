@@ -5,17 +5,17 @@
   "name": "Pipes & Power-Ups",
   "description": "Question blocks, coin blocks and breakable bricks, warp pipes down into big caves, stomping, Power Shrooms, Fire Flowers and Stars.",
   "authors": [
-    "You!"
+    "ZacMods"
   ],
   "license": "MIT",
   "icon": "assets/pipesandpowerups/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.pipesandpowerups.PipesAndPowerUps"
+      "com.zacmods.pipesandpowerups.PipesAndPowerUps"
     ],
     "client": [
-      "com.pipesandpowerups.client.PipesAndPowerUpsClient"
+      "com.zacmods.pipesandpowerups.client.PipesAndPowerUpsClient"
     ]
   },
   "depends": {
