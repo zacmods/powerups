@@ -1,4 +1,5 @@
 {
+  "replace": false,
   "values": [
     "pipesandpowerups:question_block",
     "pipesandpowerups:empty_block",
