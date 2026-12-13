@@ -93,7 +93,7 @@ public final class HeadBonkHandler {
 			}
 
 			if (state.is(ModBlocks.BONK_BRICKS)) {
-				if (PowerUpHandler.isSmall(player)) {
+				if (PowerUpHandler.isSmall(player) || !BreakRules.canBreak(level, player, above)) {
 					level.playSound(null, above, ModSounds.BUMP, SoundSource.BLOCKS, 1.0F, 1.0F);
 				} else {
 					level.destroyBlock(above, true);
