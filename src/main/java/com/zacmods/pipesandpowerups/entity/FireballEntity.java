@@ -82,8 +82,11 @@ public class FireballEntity extends ThrowableItemProjectile {
 					? serverLevel.damageSources().playerAttack(player)
 					: serverLevel.damageSources().generic();
 
-			target.hurtServer(serverLevel, source, DAMAGE);
-			target.igniteForSeconds(4);
+			// Only set things on fire that the hit was allowed to hurt (so no burning players when PvP is off).
+			if (target.hurtServer(serverLevel, source, DAMAGE)) {
+				target.igniteForSeconds(4);
+			}
+
 			discard();
 		}
 	}

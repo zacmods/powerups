@@ -246,7 +246,7 @@ public class MegaEffect extends MobEffect {
 
 				if (BlockHits.isPunchable(state) || state.is(ModBlocks.HIDDEN_BLOCK)) {
 					prizeBlocks.add(pos.immutable());
-				} else if (canSmash(state, megaLevel) && toSmash.size() < MAX_BLOCKS_PER_TICK) {
+				} else if (canSmash(state, megaLevel) && toSmash.size() < MAX_BLOCKS_PER_TICK && BreakRules.canBreak(level, player, pos)) {
 					toSmash.add(pos.immutable());
 				}
 			}

@@ -31,7 +31,11 @@ public final class PowerUpHandler {
 
 	public static void register() {
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			SmallPlayers smallPlayers = SmallPlayers.get(server);
+
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+				applySize(player, smallPlayers.contains(player.getUUID()));
+
 				if (!player.isAlive() || player.isSpectator() || isSmall(player)
 						|| player.hasEffect(ModEffects.MEGA) || player.hasEffect(ModEffects.STAR_POWER)) {
 					continue;
@@ -45,40 +49,62 @@ public final class PowerUpHandler {
 
 		// A fresh life starts at full size. ("alive" is true when coming back from the End, not dying.)
 		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
-			AttributeInstance scale = newPlayer.getAttribute(Attributes.SCALE);
-
-			if (!alive && scale != null) {
-				scale.removeModifier(SMALL_MODIFIER_ID);
+			if (!alive) {
+				unshrink(newPlayer);
 			}
 		});
 	}
 
-	public static boolean isSmall(Player player) {
+	/** Whether the player is small is kept in SmallPlayers; this makes their size match it. */
+	private static void applySize(ServerPlayer player, boolean small) {
 		AttributeInstance scale = player.getAttribute(Attributes.SCALE);
-		return scale != null && scale.hasModifier(SMALL_MODIFIER_ID);
+
+		if (scale == null || scale.hasModifier(SMALL_MODIFIER_ID) == small) {
+			return;
+		}
+
+		if (small) {
+			// ADD_VALUE on a base scale of 1.0: 1.0 + (0.5 - 1.0) = 0.5
+			// Transient: never saved on the player, so removing the mod can't leave anyone small.
+			scale.addTransientModifier(new AttributeModifier(SMALL_MODIFIER_ID, SMALL_SIZE - 1.0, AttributeModifier.Operation.ADD_VALUE));
+		} else {
+			scale.removeModifier(SMALL_MODIFIER_ID);
+		}
+	}
+
+	private static SmallPlayers smallPlayers(Player player) {
+		return player.level() instanceof ServerLevel level ? SmallPlayers.get(level.getServer()) : null;
+	}
+
+	public static boolean isSmall(Player player) {
+		SmallPlayers smallPlayers = smallPlayers(player);
+		return smallPlayers != null && smallPlayers.contains(player.getUUID());
 	}
 
 	/** Makes a small player full size again (no healing). Returns true if they were small. */
 	public static boolean unshrink(Player player) {
-		AttributeInstance scale = player.getAttribute(Attributes.SCALE);
+		SmallPlayers smallPlayers = smallPlayers(player);
 
-		if (scale != null && scale.hasModifier(SMALL_MODIFIER_ID)) {
-			scale.removeModifier(SMALL_MODIFIER_ID);
-			return true;
+		if (smallPlayers == null || !smallPlayers.remove(player.getUUID())) {
+			return false;
 		}
 
-		return false;
+		if (player instanceof ServerPlayer serverPlayer) {
+			applySize(serverPlayer, false);
+		}
+
+		return true;
 	}
 
 	private static void shrink(ServerPlayer player) {
-		AttributeInstance scale = player.getAttribute(Attributes.SCALE);
+		SmallPlayers smallPlayers = smallPlayers(player);
 
-		if (scale == null || scale.hasModifier(SMALL_MODIFIER_ID)) {
+		if (smallPlayers == null || smallPlayers.contains(player.getUUID())) {
 			return;
 		}
 
-		// ADD_VALUE on a base scale of 1.0: 1.0 + (0.5 - 1.0) = 0.5
-		scale.addPermanentModifier(new AttributeModifier(SMALL_MODIFIER_ID, SMALL_SIZE - 1.0, AttributeModifier.Operation.ADD_VALUE));
+		smallPlayers.add(player.getUUID());
+		applySize(player, true);
 
 		ServerLevel level = (ServerLevel) player.level();
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.SHRINK, SoundSource.PLAYERS, 1.0F, 1.0F);
@@ -90,10 +116,7 @@ public final class PowerUpHandler {
 	 * Small players grow back and are fully healed; big players get a little healing.
 	 */
 	public static void powerUp(ServerLevel level, Player player) {
-		AttributeInstance scale = player.getAttribute(Attributes.SCALE);
-
-		if (scale != null && scale.hasModifier(SMALL_MODIFIER_ID)) {
-			scale.removeModifier(SMALL_MODIFIER_ID);
+		if (unshrink(player)) {
 			player.setHealth(player.getMaxHealth());
 
 			level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.POWER_UP, SoundSource.PLAYERS, 1.0F, 1.0F);

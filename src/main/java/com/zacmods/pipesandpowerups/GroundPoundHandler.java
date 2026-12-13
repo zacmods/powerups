@@ -123,7 +123,7 @@ public final class GroundPoundHandler {
 				continue;
 			}
 
-			if (state.is(ModBlocks.BONK_BRICKS) && !small) {
+			if (state.is(ModBlocks.BONK_BRICKS) && !small && BreakRules.canBreak(level, player, pos)) {
 				level.destroyBlock(pos, true);
 				level.playSound(null, pos, ModSounds.BRICK_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
 			}

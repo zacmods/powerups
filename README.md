@@ -1,6 +1,6 @@
 # Pipes & Power-Ups
 
-A Fabric mod for **Minecraft Java 26.3** that adds some classic platformer ideas:
+By **ZacMods**. A Fabric mod for **Minecraft Java 26.3** that adds some classic platformer ideas:
 
 - **Question Blocks**: glowing blocks float 3 blocks above the ground in the Overworld, alone or in rows with bricks. Jump into one from below, punch it or right-click it and a prize pops out: usually emeralds, sometimes a Power Shroom, a Fire Flower or (rarely) a Star. Then it turns into an Empty Block.
 - **Bonk Bricks**: the bricks in those rows. Jump into them from below to smash them, but only while you're full size. When you're small you just bump your head.
@@ -36,11 +36,7 @@ You need to build the mod once to get the file Minecraft loads. Pick one way.
 
 ### Option A: let GitHub build it (no software to install)
 
-1. Make a free account at github.com and create a **new repository** (it can be private).
-2. On the new repository page, click **uploading an existing file**, then drag in **everything** from this folder.
-   The `.github` folder is hidden on Mac (press `Cmd + Shift + .` in Finder to show it) and on Windows (View → Show → Hidden items). It has to be uploaded too, because it contains the build instructions.
-3. Click **Commit changes**. Open the **Actions** tab and wait for the "build" run to get a green check (about 5 minutes).
-4. Click the run, scroll down to **Artifacts** and download it. Inside the zip is `pipes-and-powerups-1.3.0.jar`.
+Every push to this repository builds the mod automatically. Open the **Actions** tab, click the newest green "build" run, scroll down to **Artifacts** and download it. Inside the zip is `pipes-and-powerups-1.0.0+26.3.jar`.
 
 ### Option B: build it on your computer
 
@@ -48,17 +44,17 @@ You need to build the mod once to get the file Minecraft loads. Pick one way.
 2. Open a terminal in this folder and run:
    - Windows: `gradlew.bat build`
    - Mac/Linux: `./gradlew build`
-3. The mod is at `build/libs/pipes-and-powerups-1.2.0.jar`.
+3. The mod is at `build/libs/pipes-and-powerups-1.0.0+26.3.jar`.
 
 `./gradlew runClient` starts Minecraft with the mod already loaded, which is handy for testing.
 
 If the build stops with errors, copy the error text and send it back to Claude to fix.
 
-## Playing it in the Modrinth App
+## Playing it
 
-1. In the Modrinth App, create a new instance: **Minecraft 26.3**, loader **Fabric**.
-2. Open the instance, search for and install **Fabric API**.
-3. Choose **Add content → Add from file** (or drag the .jar into the instance's content list) and pick `pipes-and-powerups-1.2.0.jar`.
+1. Make a **Minecraft 26.3** instance with the **Fabric** loader (the CurseForge app, Prism Launcher and the official launcher with the Fabric installer all work).
+2. Add **Fabric API** (https://www.curseforge.com/minecraft/mc-mods/fabric-api) to it.
+3. Add `pipes-and-powerups-1.0.0+26.3.jar` to the instance's `mods` folder.
 4. Start the game and **create a new world**. Question blocks and pipes only appear in land that is generated after the mod is installed. In an old world, travel to areas you haven't visited yet.
 
 Handy commands for testing (cheats on):
@@ -104,7 +100,7 @@ Question Blocks, Coin Blocks, Hidden Blocks and Beanstalk Blocks can't be crafte
 
 ## Changing things
 
-- **Prizes**: `src/main/java/com/pipesandpowerups/QuestionBlockRewards.java`. Add a line with the item, the amount range and how common it is.
+- **Prizes**: `src/main/java/com/zacmods/pipesandpowerups/QuestionBlockRewards.java`. Add a line with the item, the amount range and how common it is.
 - **How often blocks and pipes appear**: `src/main/resources/data/pipesandpowerups/worldgen/placed_feature/*.json`. `"chance": 8` means about once every 8 chunks. Bigger number = rarer.
 - **When you shrink and how small**: the two numbers at the top of `PowerUpHandler.java`.
 - **Stomp damage and bounce height**: the numbers at the top of `StompHandler.java`.
@@ -123,10 +119,23 @@ Question Blocks, Coin Blocks, Hidden Blocks and Beanstalk Blocks can't be crafte
 - **Names shown in game**: `src/main/resources/assets/pipesandpowerups/lang/en_us.json`.
 - **Textures**: the 16x16 PNGs in `src/main/resources/assets/pipesandpowerups/textures/`.
 
-## Publishing on Modrinth
+## Publishing on CurseForge
 
-You don't need to publish to play. Adding the file to your own instance (above) is enough. To share it:
+Upload the jar as a file on the CurseForge project: game version **26.3**, loader **Fabric**, Java **25**, with **Fabric API** as a required dependency. Keep other companies' game names and characters out of the title, summary and images; this mod uses its own names and original art and sounds.
 
-1. Sign in at modrinth.com → **Create a project** → type **Mod**.
-2. Upload the .jar as a version: loader **Fabric**, game version **26.3**, and add **Fabric API** as a required dependency.
-3. Keep Nintendo's names and characters out of the title, description and images. This mod uses its own names and original textures for that reason.
+## Minecraft versions
+
+Each jar works with one Minecraft version (and that version's hotfixes, like 26.4.1). The jar name ends in the version it's for.
+
+| Minecraft | Branch | Jar name ends in |
+|---|---|---|
+| 26.4 | `main` | `+26.4.jar` |
+| 26.3 | `26.3` | `+26.3.jar` |
+
+To build the 26.3 version, run the build on the `26.3` branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
+
+When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge.
+
+## License
+
+MIT, Copyright (c) 2026 ZacMods. See `LICENSE`.

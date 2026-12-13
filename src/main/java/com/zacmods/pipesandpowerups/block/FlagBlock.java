@@ -66,6 +66,10 @@ public class FlagBlock extends Block {
 
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+		if (!player.mayBuild()) {
+			return InteractionResult.PASS;
+		}
+
 		if (!level.isClientSide()) {
 			level.setBlock(pos, state.setValue(DESIGN, state.getValue(DESIGN).next()), Block.UPDATE_ALL);
 		}

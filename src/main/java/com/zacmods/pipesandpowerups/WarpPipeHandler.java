@@ -70,7 +70,7 @@ public final class WarpPipeHandler {
 			ItemStack held = player.getItemInHand(hand);
 			PipeColor color = PipeColor.fromDye(held);
 
-			if (color == null || player.isSpectator() || !state.is(ModBlocks.WARP_PIPE_OPENING)) {
+			if (color == null || player.isSpectator() || !player.mayBuild() || !state.is(ModBlocks.WARP_PIPE_OPENING)) {
 				return InteractionResult.PASS;
 			}
 
