@@ -1,6 +1,6 @@
 # Pipes & Power-Ups
 
-By **ZacMods**. A Fabric mod for **Minecraft Java 26.3** that adds some classic platformer ideas:
+By **ZacMods**. A Fabric mod for **Minecraft Java 26.1** that adds some classic platformer ideas:
 
 - **Question Blocks**: glowing blocks float 3 blocks above the ground in the Overworld, alone or in rows with bricks. Jump into one from below, punch it or right-click it and a prize pops out: usually emeralds, sometimes a Power Shroom, a Fire Flower, a Mini Mushroom, gold nuggets or ingots, lapis lazuli, a random helpful potion, a Golden Apple or (rarely) a Star. Very rarely it's an Enchanted Golden Apple. Then it turns into an Empty Block.
 - **Bonk Bricks**: the bricks in those rows. Jump into them from below to smash them, but only while you're full size. When you're small you just bump your head.
@@ -37,7 +37,7 @@ You need to build the mod once to get the file Minecraft loads. Pick one way.
 
 ### Option A: let GitHub build it (no software to install)
 
-Every push to this repository builds the mod automatically. Open the **Actions** tab, click the newest green "build" run, scroll down to **Artifacts** and download it. Inside the zip is `pipes-and-powerups-1.0.0+26.3.jar`.
+Every push to this repository builds the mod automatically. Open the **Actions** tab, click the newest green "build" run, scroll down to **Artifacts** and download it. Inside the zip is `pipes-and-powerups-1.0.0+26.1.jar`.
 
 ### Option B: build it on your computer
 
@@ -45,7 +45,7 @@ Every push to this repository builds the mod automatically. Open the **Actions**
 2. Open a terminal in this folder and run:
    - Windows: `gradlew.bat build`
    - Mac/Linux: `./gradlew build`
-3. The mod is at `build/libs/pipes-and-powerups-1.0.0+26.3.jar`.
+3. The mod is at `build/libs/pipes-and-powerups-1.0.0+26.1.jar`.
 
 `./gradlew runClient` starts Minecraft with the mod already loaded, which is handy for testing.
 
@@ -53,9 +53,9 @@ If the build stops with errors, copy the error text and send it back to Claude t
 
 ## Playing it
 
-1. Make a **Minecraft 26.3** instance with the **Fabric** loader (the CurseForge app, Prism Launcher and the official launcher with the Fabric installer all work).
+1. Make a **Minecraft 26.1** instance with the **Fabric** loader (the CurseForge app, Prism Launcher and the official launcher with the Fabric installer all work).
 2. Add **Fabric API** (https://www.curseforge.com/minecraft/mc-mods/fabric-api) to it.
-3. Add `pipes-and-powerups-1.0.0+26.3.jar` to the instance's `mods` folder.
+3. Add `pipes-and-powerups-1.0.0+26.1.jar` to the instance's `mods` folder.
 4. Start the game and **create a new world**. Question blocks and pipes only appear in land that is generated after the mod is installed. In an old world, travel to areas you haven't visited yet.
 
 Handy commands for testing (cheats on):
@@ -125,7 +125,7 @@ Question Blocks, Coin Blocks, Hidden Blocks and Beanstalk Blocks can't be crafte
 
 ## Publishing on CurseForge
 
-Upload the jar as a file on the CurseForge project: game version **26.3**, loader **Fabric**, Java **25**, with **Fabric API** as a required dependency. Keep other companies' game names and characters out of the title, summary and images; this mod uses its own names and original art and sounds.
+Upload the jar as a file on the CurseForge project: game version **26.1**, loader **Fabric**, Java **25**, with **Fabric API** as a required dependency. Keep other companies' game names and characters out of the title, summary and images; this mod uses its own names and original art and sounds.
 
 ## Minecraft versions
 
