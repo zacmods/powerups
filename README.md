@@ -37,7 +37,7 @@ You need to build the mod once to get the file Minecraft loads. Pick one way.
 
 ### Option A: let GitHub build it (no software to install)
 
-Every push to this repository builds the mod automatically. Open the **Actions** tab, click the newest green "build" run, scroll down to **Artifacts** and download it. Inside the zip is `pipes-and-powerups-1.0.0+26.1.jar`.
+Every push to this repository builds the mod automatically. Open the **Actions** tab, click the newest green "build" run, scroll down to **Artifacts** and download it. Inside the zip is `pipes-and-powerups-1.1.0+26.1.jar`.
 
 ### Option B: build it on your computer
 
@@ -45,7 +45,7 @@ Every push to this repository builds the mod automatically. Open the **Actions**
 2. Open a terminal in this folder and run:
    - Windows: `gradlew.bat build`
    - Mac/Linux: `./gradlew build`
-3. The mod is at `build/libs/pipes-and-powerups-1.0.0+26.1.jar`.
+3. The mod is at `build/libs/pipes-and-powerups-1.1.0+26.1.jar`.
 
 `./gradlew runClient` starts Minecraft with the mod already loaded, which is handy for testing.
 
@@ -55,7 +55,7 @@ If the build stops with errors, copy the error text and send it back to Claude t
 
 1. Make a **Minecraft 26.1** instance with the **Fabric** loader (the CurseForge app, Prism Launcher and the official launcher with the Fabric installer all work).
 2. Add **Fabric API** (https://www.curseforge.com/minecraft/mc-mods/fabric-api) to it.
-3. Add `pipes-and-powerups-1.0.0+26.1.jar` to the instance's `mods` folder.
+3. Add `pipes-and-powerups-1.1.0+26.1.jar` to the instance's `mods` folder.
 4. Start the game and **create a new world**. Question blocks and pipes only appear in land that is generated after the mod is installed. In an old world, travel to areas you haven't visited yet.
 
 Handy commands for testing (cheats on):
