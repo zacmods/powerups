@@ -114,7 +114,7 @@ public final class GroundPoundHandler {
 		under.add(BlockPos.containing(box.maxX - 0.05, underY, box.minZ + 0.05));
 		under.add(BlockPos.containing(box.maxX - 0.05, underY, box.maxZ - 0.05));
 
-		boolean small = PowerUpHandler.isSmall(player);
+		boolean small = PowerUpHandler.isSmall(player) || MiniEffect.isMini(player);
 
 		for (BlockPos pos : under) {
 			BlockState state = level.getBlockState(pos);

@@ -178,5 +178,23 @@
         "volume": 0.5
       }
     ]
+  },
+  "mini": {
+    "subtitle": "subtitles.pipesandpowerups.mini",
+    "sounds": [
+      {
+        "name": "pipesandpowerups:mini",
+        "volume": 0.5
+      }
+    ]
+  },
+  "mini_end": {
+    "subtitle": "subtitles.pipesandpowerups.mini_end",
+    "sounds": [
+      {
+        "name": "pipesandpowerups:mini_end",
+        "volume": 0.5
+      }
+    ]
   }
 }

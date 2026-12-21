@@ -37,7 +37,7 @@ public final class QuestionBlockRewards {
 			Potions.INVISIBILITY
 	);
 
-	// Weights add up to 131, so a weight of 1 is about 1 block in 131.
+	// Weights add up to 135, so a weight of 1 is about 1 block in 135.
 	private static List<Reward> rewards() {
 		return List.of(
 				new Reward(Items.EMERALD, 1, 3, 34),
@@ -50,6 +50,7 @@ public final class QuestionBlockRewards {
 				new Reward(ModItems.STAR, 1, 1, 6),
 				new Reward(Items.GOLD_INGOT, 1, 2, 6),
 				new Reward(ModItems.MEGA_MUSHROOM, 1, 1, 5),
+				new Reward(ModItems.MINI_MUSHROOM, 1, 1, 4),
 				new Reward(ModItems.ONE_UP, 1, 1, 4),
 				new Reward(Items.GOLDEN_APPLE, 1, 1, 4),
 				new Reward(Items.ENCHANTED_GOLDEN_APPLE, 1, 1, 1) // very rare
@@ -62,6 +63,7 @@ public final class QuestionBlockRewards {
 				new Reward(ModItems.ONE_UP, 1, 1, 40),
 				new Reward(ModItems.STAR, 1, 1, 20),
 				new Reward(ModItems.MEGA_MUSHROOM, 1, 1, 15),
+				new Reward(ModItems.MINI_MUSHROOM, 1, 1, 10),
 				new Reward(Items.EMERALD, 5, 8, 25)
 		);
 	}

@@ -37,7 +37,8 @@ public final class PowerUpHandler {
 				applySize(player, smallPlayers.contains(player.getUUID()));
 
 				if (!player.isAlive() || player.isSpectator() || isSmall(player)
-						|| player.hasEffect(ModEffects.MEGA) || player.hasEffect(ModEffects.STAR_POWER)) {
+						|| player.hasEffect(ModEffects.MEGA) || player.hasEffect(ModEffects.STAR_POWER)
+						|| player.hasEffect(ModEffects.MINI)) {
 					continue;
 				}
 
