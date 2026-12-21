@@ -1,7 +1,5 @@
 {
-  "feature": {
-    "type": "pipesandpowerups:warp_pipe"
-  },
+  "feature": "pipesandpowerups:warp_pipe",
   "placement": [
     {
       "type": "minecraft:rarity_filter",

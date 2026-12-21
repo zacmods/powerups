@@ -36,9 +36,9 @@ public final class ModWorldGen {
 	}
 
 	public static void initialize() {
-		Registry.register(BuiltInRegistries.FEATURE_TYPE, PipesAndPowerUps.id("question_blocks"), QuestionBlockFeature.CODEC);
-		Registry.register(BuiltInRegistries.FEATURE_TYPE, PipesAndPowerUps.id("warp_pipe"), WarpPipeFeature.CODEC);
-		Registry.register(BuiltInRegistries.FEATURE_TYPE, PipesAndPowerUps.id("flagpole"), FlagpoleFeature.CODEC);
+		Registry.register(BuiltInRegistries.FEATURE, PipesAndPowerUps.id("question_blocks"), QuestionBlockFeature.INSTANCE);
+		Registry.register(BuiltInRegistries.FEATURE, PipesAndPowerUps.id("warp_pipe"), WarpPipeFeature.INSTANCE);
+		Registry.register(BuiltInRegistries.FEATURE, PipesAndPowerUps.id("flagpole"), FlagpoleFeature.INSTANCE);
 
 		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.SURFACE_STRUCTURES, QUESTION_BLOCKS);
 		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.SURFACE_STRUCTURES, WARP_PIPE);

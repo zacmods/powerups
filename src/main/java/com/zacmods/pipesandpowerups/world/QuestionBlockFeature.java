@@ -1,7 +1,5 @@
 package com.zacmods.pipesandpowerups.world;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -11,6 +9,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 import com.zacmods.pipesandpowerups.ModBlocks;
 
@@ -18,9 +18,12 @@ import com.zacmods.pipesandpowerups.ModBlocks;
  * Places a floating question block, or a row of question blocks, bricks and coin blocks,
  * three blocks above the ground so you can jump up and hit them.
  */
-public record QuestionBlockFeature() implements Feature {
+public final class QuestionBlockFeature extends Feature<NoneFeatureConfiguration> {
 	public static final QuestionBlockFeature INSTANCE = new QuestionBlockFeature();
-	public static final MapCodec<QuestionBlockFeature> CODEC = MapCodec.unit(INSTANCE);
+
+	private QuestionBlockFeature() {
+		super(NoneFeatureConfiguration.CODEC);
+	}
 
 	/**
 	 * Q = question block, B = bonk bricks, C = coin block (looks like bricks!), H = hidden block, V = beanstalk block (looks like a question block!), space = nothing.
@@ -43,12 +46,11 @@ public record QuestionBlockFeature() implements Feature {
 	};
 
 	@Override
-	public MapCodec<QuestionBlockFeature> codec() {
-		return CODEC;
+	public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+		return place(context.level(), context.chunkGenerator(), context.random(), context.origin());
 	}
 
-	@Override
-	public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+	private boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
 		String pattern = PATTERNS[random.nextInt(PATTERNS.length)];
 		Direction along = random.nextBoolean() ? Direction.EAST : Direction.SOUTH;
 		int start = -(pattern.length() / 2);
