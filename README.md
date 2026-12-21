@@ -2,7 +2,7 @@
 
 By **ZacMods**. A Fabric mod for **Minecraft Java 26.4** that adds some classic platformer ideas:
 
-- **Question Blocks**: glowing blocks float 3 blocks above the ground in the Overworld, alone or in rows with bricks. Jump into one from below, punch it or right-click it and a prize pops out: usually emeralds, sometimes a Power Shroom, a Fire Flower or (rarely) a Star. Then it turns into an Empty Block.
+- **Question Blocks**: glowing blocks float 3 blocks above the ground in the Overworld, alone or in rows with bricks. Jump into one from below, punch it or right-click it and a prize pops out: usually emeralds, sometimes a Power Shroom, a Fire Flower, gold nuggets or ingots, lapis lazuli, a random helpful potion, a Golden Apple or (rarely) a Star. Very rarely it's an Enchanted Golden Apple. Then it turns into an Empty Block.
 - **Bonk Bricks**: the bricks in those rows. Jump into them from below to smash them, but only while you're full size. When you're small you just bump your head.
 - **Coin Blocks**: hidden among the bricks and look exactly like them. Every hit pops out an emerald, 8 in total, before it turns into an Empty Block.
 - **Beanstalk Blocks**: look exactly like question blocks. Hit one and a beanstalk drops to the ground and grows about 26 blocks into the sky. Climb it (like a ladder) to a round cloud island with prize blocks floating above it.
@@ -100,7 +100,7 @@ Question Blocks, Coin Blocks, Hidden Blocks and Beanstalk Blocks can't be crafte
 
 ## Changing things
 
-- **Prizes**: `src/main/java/com/zacmods/pipesandpowerups/QuestionBlockRewards.java`. Add a line with the item, the amount range and how common it is.
+- **Prizes**: `src/main/java/com/zacmods/pipesandpowerups/QuestionBlockRewards.java`. Add a line with the item, the amount range and how common it is. The potions a block can give are in the `POTIONS` list in the same file.
 - **How often blocks and pipes appear**: `src/main/resources/data/pipesandpowerups/worldgen/placed_feature/*.json`. `"chance": 8` means about once every 8 chunks. Bigger number = rarer.
 - **When you shrink and how small**: the two numbers at the top of `PowerUpHandler.java`.
 - **Stomp damage and bounce height**: the numbers at the top of `StompHandler.java`.
