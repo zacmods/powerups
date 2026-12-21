@@ -58,6 +58,7 @@ public class PipesAndPowerUps implements ModInitializer {
 		FallDamageGuard.register();
 		OneUpHandler.register();
 		MegaEffect.register();
+		MiniEffect.register();
 		BeanstalkGrower.register();
 		FlagpoleHandler.register();
 

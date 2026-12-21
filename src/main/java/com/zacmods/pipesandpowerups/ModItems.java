@@ -87,6 +87,20 @@ public final class ModItems {
 					.stacksTo(16)
 	);
 
+	public static final Consumable MINI_MUSHROOM_CONSUMABLE = Consumables.defaultFood()
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.MINI, MiniEffect.DURATION_TICKS, 0), 1.0F))
+			.build();
+
+	/** Eat it to shrink to quarter size for 20 seconds and squeeze through tiny gaps. */
+	public static final Item MINI_MUSHROOM = register(
+			"mini_mushroom",
+			Item::new,
+			new Item.Properties()
+					.food(POWER_SHROOM_FOOD, MINI_MUSHROOM_CONSUMABLE)
+					.rarity(Rarity.RARE)
+					.stacksTo(16)
+	);
+
 	/** Right-click for a spinning jump straight up, then float down. */
 	public static final Item PROPELLER = register(
 			"propeller",
@@ -122,6 +136,7 @@ public final class ModItems {
 				output.accept(FIRE_FLOWER);
 				output.accept(STAR);
 				output.accept(MEGA_MUSHROOM);
+				output.accept(MINI_MUSHROOM);
 				output.accept(ONE_UP);
 				output.accept(PROPELLER);
 			})

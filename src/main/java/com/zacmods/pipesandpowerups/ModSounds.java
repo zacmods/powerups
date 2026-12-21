@@ -30,6 +30,8 @@ public final class ModSounds {
 	public static final SoundEvent FLAGPOLE = register("flagpole");
 	public static final SoundEvent PROPELLER = register("propeller");
 	public static final SoundEvent STAR_THEME = register("star_theme");
+	public static final SoundEvent MINI = register("mini");
+	public static final SoundEvent MINI_END = register("mini_end");
 
 	private ModSounds() {
 	}

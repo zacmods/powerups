@@ -26,6 +26,11 @@ public final class ModEffects {
 			BuiltInRegistries.MOB_EFFECT, PipesAndPowerUps.id("mega_grow"), new MegaGrowEffect()
 	);
 
+	/** Mini: quarter size for 20 seconds, floaty jumps, no fall damage. Ends the first time you're hurt. */
+	public static final Holder<MobEffect> MINI = Registry.registerForHolder(
+			BuiltInRegistries.MOB_EFFECT, PipesAndPowerUps.id("mini"), new MiniEffect()
+	);
+
 	private ModEffects() {
 	}
 

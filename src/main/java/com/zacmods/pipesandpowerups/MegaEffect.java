@@ -105,7 +105,7 @@ public class MegaEffect extends MobEffect {
 
 				if (level > 0) {
 					MEGA_PLAYERS.add(uuid);
-				} else if (MEGA_PLAYERS.remove(uuid)) {
+				} else if (MEGA_PLAYERS.remove(uuid) && !player.hasEffect(ModEffects.MINI)) {
 					player.level().playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.MEGA_END, SoundSource.PLAYERS, 1.0F, 1.0F);
 				}
 			}
@@ -137,6 +137,9 @@ public class MegaEffect extends MobEffect {
 			player.setHealth(player.getMaxHealth());
 		}
 
+		// Only one size power at a time: going Mega ends Mini.
+		player.removeEffect(ModEffects.MINI);
+
 		int next = Math.min(MAX_LEVEL, current + 1);
 		player.removeEffect(ModEffects.MEGA);
 		player.addEffect(new MobEffectInstance(ModEffects.MEGA, DURATION_TICKS, next - 1));
@@ -155,7 +158,7 @@ public class MegaEffect extends MobEffect {
 	}
 
 	/** Adds, changes or (for amount 0) removes one of our modifiers, only when it actually changed. */
-	private static void setModifier(Player player, Holder<Attribute> attribute, Identifier id, double amount, AttributeModifier.Operation operation) {
+	static void setModifier(Player player, Holder<Attribute> attribute, Identifier id, double amount, AttributeModifier.Operation operation) {
 		AttributeInstance instance = player.getAttribute(attribute);
 
 		if (instance == null) {

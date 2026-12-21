@@ -2,12 +2,12 @@
 
 By **ZacMods**. A Fabric mod for **Minecraft Java 26.3** that adds some classic platformer ideas:
 
-- **Question Blocks**: glowing blocks float 3 blocks above the ground in the Overworld, alone or in rows with bricks. Jump into one from below, punch it or right-click it and a prize pops out: usually emeralds, sometimes a Power Shroom, a Fire Flower, gold nuggets or ingots, lapis lazuli, a random helpful potion, a Golden Apple or (rarely) a Star. Very rarely it's an Enchanted Golden Apple. Then it turns into an Empty Block.
+- **Question Blocks**: glowing blocks float 3 blocks above the ground in the Overworld, alone or in rows with bricks. Jump into one from below, punch it or right-click it and a prize pops out: usually emeralds, sometimes a Power Shroom, a Fire Flower, a Mini Mushroom, gold nuggets or ingots, lapis lazuli, a random helpful potion, a Golden Apple or (rarely) a Star. Very rarely it's an Enchanted Golden Apple. Then it turns into an Empty Block.
 - **Bonk Bricks**: the bricks in those rows. Jump into them from below to smash them, but only while you're full size. When you're small you just bump your head.
 - **Coin Blocks**: hidden among the bricks and look exactly like them. Every hit pops out an emerald, 8 in total, before it turns into an Empty Block.
 - **Beanstalk Blocks**: look exactly like question blocks. Hit one and a beanstalk drops to the ground and grows about 26 blocks into the sky. Climb it (like a ladder) to a round cloud island with prize blocks floating above it.
 - **Flagpoles**: tall green poles with a flag, standing on an Empty Block out in the world. Jump onto the pole to slide the flag down and win emeralds: the higher you grab it, the more you get (up to 8). Grab the gold ball at the very top for a 1-Up. Each flag can be won once, and only flags that came with the world give prizes, so breaking a flag and putting it back up doesn't work. Flags come in 8 designs; right-click one to change its picture.
-- **Hidden Blocks**: invisible blocks floating in the air that you can walk and fall right through. Jump into one from below and it appears with a prize inside: often a 1-Up, a Star or a Mega Mushroom. The only clue is a tiny sparkle now and then.
+- **Hidden Blocks**: invisible blocks floating in the air that you can walk and fall right through. Jump into one from below and it appears with a prize inside: often a 1-Up, a Star, a Mega Mushroom or a Mini Mushroom. The only clue is a tiny sparkle now and then.
 - **Ground Pound**: while in the air (at least a block above the ground), press crouch to slam straight down. It smashes Bonk Bricks under you (when full size), hits question and coin blocks under you, and hurts monsters standing nearby. No fall damage.
 - **Springboards**: step on one to be launched about 6 blocks into the air. Crouch to stand on it without bouncing. You never take fall damage landing on a springboard, or in the 5 seconds after a launch.
 - **Stomping**: fall onto a monster's head (zombie, creeper, spider, slime...) and it takes 5 hearts of damage while you bounce back up. It doesn't work on animals or villagers. Tall monsters can't be reached from flat ground with a normal jump, so jump down onto them from a block or ledge.
@@ -24,6 +24,7 @@ By **ZacMods**. A Fabric mod for **Minecraft Java 26.3** that adds some classic 
   | 3 | 8x | 4 blocks | about 8 blocks | 3x | + dirt, grass blocks, sand, gravel, snow, clay |
 
   Crafted blocks (planks, stone, bricks, glass and so on) and anything with an inventory are never smashed, so most builds are safe. Builds made of logs or dirt are not. Logs and bricks drop as items; everything else just disappears. When Mega wears off you go straight back to regular size.
+- **Mini Mushroom**: eat one to shrink to quarter size for 20 seconds. You fit through half-block gaps (under slabs), fall slowly, jump about 2½ blocks (still enough to hit a question block from below) and never take fall damage. The catch: the first hit you take ends it, and you can't smash Bonk Bricks while Mini. Eating one ends Mega, and eating a Mega Mushroom ends Mini.
 - **Propeller**: right-click for a big spinning jump straight up, then float gently down. No fall damage.
 - **Colored pipes**: right-click a warp pipe opening with any dye to color it. A colored pipe takes you to the nearest other pipe of the same color, however far away, so you can build your own fast-travel network. Normal green pipes still go to the other end of the pipe.
 - **Emerald and 1-Up counter**: the top-left corner of the screen shows how many emeralds and 1-Ups (lives) you're carrying.
@@ -68,6 +69,7 @@ Handy commands for testing (cheats on):
 - `/give @s pipesandpowerups:springboard`
 - `/give @s pipesandpowerups:one_up`
 - `/give @s pipesandpowerups:mega_mushroom`
+- `/give @s pipesandpowerups:mini_mushroom`
 - `/give @s pipesandpowerups:beanstalk_block`
 - `/give @s pipesandpowerups:propeller`
 - `/give @s pipesandpowerups:flagpole 10` (plus `flagpole_top` and `flag`)
@@ -86,6 +88,7 @@ Handy commands for testing (cheats on):
 | 2 Springboards | iron ingots in the top and bottom rows, slimeballs in the middle row |
 | 1-Up Shroom | brown mushroom surrounded by 8 emeralds |
 | Mega Mushroom | Power Shroom surrounded by 8 gold ingots |
+| Mini Mushroom | Power Shroom surrounded by 8 lapis lazuli |
 | Propeller | feather, iron ingot, feather on top; a stick under the iron |
 | 6 Flagpoles | 3 iron ingots stacked vertically |
 | Flagpole Top | gold ingot on top of an iron ingot |
@@ -108,6 +111,7 @@ Question Blocks, Coin Blocks, Hidden Blocks and Beanstalk Blocks can't be crafte
 - **Ground pound strength and reach**: the numbers at the top of `GroundPoundHandler.java`.
 - **Springboard height**: `LAUNCH_SPEED` in `block/SpringboardBlock.java`.
 - **Mega sizes, speed, steps, jumps and what gets smashed**: the tables at the top of `MegaEffect.java`.
+- **Mini length, size and floatiness**: `DURATION_TICKS`, `SIZE_ADD` and `GRAVITY_MULTIPLY` at the top of `MiniEffect.java`.
 - **Mega length**: `DURATION_TICKS` in `MegaEffect.java` (20 ticks = 1 second).
 - **Beanstalk height and island size**: the top of `BeanstalkGrower.java`.
 - **Flagpole prize**: `MAX_EMERALDS` in `FlagpoleHandler.java`.

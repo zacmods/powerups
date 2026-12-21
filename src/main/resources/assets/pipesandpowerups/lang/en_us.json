@@ -63,5 +63,9 @@
   "pipe_color.pipesandpowerups.green": "green",
   "pipe_color.pipesandpowerups.red": "red",
   "pipe_color.pipesandpowerups.black": "black",
-  "effect.pipesandpowerups.mega_grow": "Mega Growth"
+  "effect.pipesandpowerups.mega_grow": "Mega Growth",
+  "item.pipesandpowerups.mini_mushroom": "Mini Mushroom",
+  "effect.pipesandpowerups.mini": "Mini",
+  "subtitles.pipesandpowerups.mini": "Player goes Mini",
+  "subtitles.pipesandpowerups.mini_end": "Mini wears off"
 }
