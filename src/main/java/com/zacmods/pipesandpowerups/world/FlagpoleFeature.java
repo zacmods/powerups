@@ -1,7 +1,5 @@
 package com.zacmods.pipesandpowerups.world;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -11,6 +9,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 import com.zacmods.pipesandpowerups.ModBlocks;
 import com.zacmods.pipesandpowerups.block.FlagBlock;
@@ -20,19 +20,21 @@ import com.zacmods.pipesandpowerups.block.FlagDesign;
  * A flagpole standing on an Empty Block: a 10-block pole, a gold ball on top,
  * and a flag just under the ball.
  */
-public record FlagpoleFeature() implements Feature {
+public final class FlagpoleFeature extends Feature<NoneFeatureConfiguration> {
 	public static final FlagpoleFeature INSTANCE = new FlagpoleFeature();
-	public static final MapCodec<FlagpoleFeature> CODEC = MapCodec.unit(INSTANCE);
+
+	private FlagpoleFeature() {
+		super(NoneFeatureConfiguration.CODEC);
+	}
 
 	private static final int POLE_HEIGHT = 10;
 
 	@Override
-	public MapCodec<FlagpoleFeature> codec() {
-		return CODEC;
+	public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+		return place(context.level(), context.chunkGenerator(), context.random(), context.origin());
 	}
 
-	@Override
-	public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+	private boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
 		int ground = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, origin.getX(), origin.getZ());
 
 		if (ground != level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, origin.getX(), origin.getZ())) {

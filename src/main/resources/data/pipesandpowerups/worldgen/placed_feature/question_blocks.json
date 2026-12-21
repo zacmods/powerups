@@ -1,7 +1,5 @@
 {
-  "feature": {
-    "type": "pipesandpowerups:question_blocks"
-  },
+  "feature": "pipesandpowerups:question_blocks",
   "placement": [
     {
       "type": "minecraft:rarity_filter",

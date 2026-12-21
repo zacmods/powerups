@@ -3,8 +3,6 @@ package com.zacmods.pipesandpowerups.world;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -16,6 +14,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 import com.zacmods.pipesandpowerups.ModBlocks;
 import com.zacmods.pipesandpowerups.block.WarpPipeOpeningBlock;
@@ -35,9 +35,12 @@ import com.zacmods.pipesandpowerups.block.WarpPipeOpeningBlock;
  * Each pipe is built using only the blocks of this chunk and its direct neighbours,
  * which is all that world generation is allowed to touch.
  */
-public record WarpPipeFeature() implements Feature {
+public final class WarpPipeFeature extends Feature<NoneFeatureConfiguration> {
 	public static final WarpPipeFeature INSTANCE = new WarpPipeFeature();
-	public static final MapCodec<WarpPipeFeature> CODEC = MapCodec.unit(INSTANCE);
+
+	private WarpPipeFeature() {
+		super(NoneFeatureConfiguration.CODEC);
+	}
 
 	private static final int ATTEMPTS = 6;
 	private static final int MIN_DEPTH_BELOW_SURFACE = 15;
@@ -46,12 +49,11 @@ public record WarpPipeFeature() implements Feature {
 	private static final int TUNNEL_LENGTH = 2;
 
 	@Override
-	public MapCodec<WarpPipeFeature> codec() {
-		return CODEC;
+	public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+		return place(context.level(), context.chunkGenerator(), context.random(), context.origin());
 	}
 
-	@Override
-	public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+	private boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
 		int chunkMinX = (origin.getX() >> 4) << 4;
 		int chunkMinZ = (origin.getZ() >> 4) << 4;
 

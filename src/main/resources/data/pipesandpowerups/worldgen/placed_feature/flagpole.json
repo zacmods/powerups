@@ -1,7 +1,5 @@
 {
-  "feature": {
-    "type": "pipesandpowerups:flagpole"
-  },
+  "feature": "pipesandpowerups:flagpole",
   "placement": [
     {
       "type": "minecraft:rarity_filter",
