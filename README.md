@@ -1,6 +1,10 @@
 # Pipes & Power-Ups
 
-By **ZacMods**. A Fabric mod for **Minecraft Java 26.4** that adds some classic platformer ideas:
+By **ZacMods**. A mod for **Minecraft Java 26.1** that adds some classic platformer ideas.
+
+**This is the NeoForge version** (branch `neoforge/26.1`). The Fabric version lives on the other branches; both have the same features.
+
+What's in it:
 
 - **Question Blocks**: glowing blocks float 3 blocks above the ground in the Overworld, alone or in rows with bricks. Jump into one from below, punch it or right-click it and a prize pops out: usually emeralds, sometimes a Power Shroom, a Fire Flower, a Mini Mushroom, gold nuggets or ingots, lapis lazuli, a random helpful potion, a Golden Apple or (rarely) a Star. Very rarely it's an Enchanted Golden Apple. Then it turns into an Empty Block.
 - **Bonk Bricks**: the bricks in those rows. Jump into them from below to smash them, but only while you're full size. When you're small you just bump your head.
@@ -37,7 +41,7 @@ You need to build the mod once to get the file Minecraft loads. Pick one way.
 
 ### Option A: let GitHub build it (no software to install)
 
-Every push to this repository builds the mod automatically. Open the **Actions** tab, click the newest green "build" run, scroll down to **Artifacts** and download it. Inside the zip is `pipes-and-powerups-1.1.0+26.4.jar`.
+Every push to this repository builds the mod automatically. Open the **Actions** tab, click the newest green "build" run, scroll down to **Artifacts** and download it. Inside the zip is `pipes-and-powerups-1.1.0+26.1-neoforge.jar`.
 
 ### Option B: build it on your computer
 
@@ -45,7 +49,7 @@ Every push to this repository builds the mod automatically. Open the **Actions**
 2. Open a terminal in this folder and run:
    - Windows: `gradlew.bat build`
    - Mac/Linux: `./gradlew build`
-3. The mod is at `build/libs/pipes-and-powerups-1.1.0+26.4.jar`.
+3. The mod is at `build/libs/pipes-and-powerups-1.1.0+26.1-neoforge.jar`.
 
 `./gradlew runClient` starts Minecraft with the mod already loaded, which is handy for testing.
 
@@ -53,10 +57,9 @@ If the build stops with errors, copy the error text and send it back to Claude t
 
 ## Playing it
 
-1. Make a **Minecraft 26.4** instance with the **Fabric** loader (the CurseForge app, Prism Launcher and the official launcher with the Fabric installer all work).
-2. Add **Fabric API** (https://www.curseforge.com/minecraft/mc-mods/fabric-api) to it.
-3. Add `pipes-and-powerups-1.1.0+26.4.jar` to the instance's `mods` folder.
-4. Start the game and **create a new world**. Question blocks and pipes only appear in land that is generated after the mod is installed. In an old world, travel to areas you haven't visited yet.
+1. Make a **Minecraft 26.1.2** instance with the **NeoForge** loader (the CurseForge app, Prism Launcher and the NeoForge installer from neoforged.net all work). No other mods are needed.
+2. Add `pipes-and-powerups-1.1.0+26.1-neoforge.jar` to the instance's `mods` folder.
+3. Start the game and **create a new world**. Question blocks and pipes only appear in land that is generated after the mod is installed. In an old world, travel to areas you haven't visited yet.
 
 Handy commands for testing (cheats on):
 
@@ -125,22 +128,37 @@ Question Blocks, Coin Blocks, Hidden Blocks and Beanstalk Blocks can't be crafte
 
 ## Publishing on CurseForge
 
-Upload the jar as a file on the CurseForge project: game version **26.4**, loader **Fabric**, Java **25**, with **Fabric API** as a required dependency. Keep other companies' game names and characters out of the title, summary and images; this mod uses its own names and original art and sounds.
+Upload the jar as a file on the CurseForge project: game version **26.1.2**, loader **NeoForge**, Java **25**. It has no required dependencies. Keep other companies' game names and characters out of the title, summary and images; this mod uses its own names and original art and sounds.
 
 ## Minecraft versions
 
 Each jar works with one Minecraft version (and that version's hotfixes, like 26.4.1 or 26.1.2). The jar name ends in the version it's for.
 
-| Minecraft | Branch | Jar name ends in |
-|---|---|---|
-| 26.4 | `main` | `+26.4.jar` |
-| 26.3 | `26.3` | `+26.3.jar` |
-| 26.2 | `26.2` | `+26.2.jar` |
-| 26.1 | `26.1` | `+26.1.jar` |
+| Minecraft | Fabric branch | NeoForge branch | Jar name ends in |
+|---|---|---|---|
+| 26.4 | `main` | `neoforge/26.4` | `+26.4.jar` / `+26.4-neoforge.jar` |
+| 26.3 | `26.3` | `neoforge/26.3` | `+26.3.jar` / `+26.3-neoforge.jar` |
+| 26.2 | `26.2` | `neoforge/26.2` | `+26.2.jar` / `+26.2-neoforge.jar` |
+| 26.1 | `26.1` | `neoforge/26.1` | `+26.1.jar` / `+26.1-neoforge.jar` |
+
+NeoForge for the 26.1 line is only made for 26.1.2, so the NeoForge 26.1 jar needs Minecraft 26.1.2.
 
 To build an older version, run the build on that version's branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
 
 When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge.
+
+## How the NeoForge version differs from the Fabric one
+
+The game code (blocks, items, power-ups, handlers, world generation) is the same file for file. Only the parts that talk to the mod loader differ:
+
+- `PipesAndPowerUps.java` and `client/PipesAndPowerUpsClient.java`: the NeoForge entry points. Blocks, items and so on are registered while NeoForge registers everything.
+- `event/`: small stand-ins for the Fabric API events the handlers use (`ServerTickEvents`, `UseBlockCallback`...). `event/NeoForgeEvents.java` fires them from NeoForge's events, so the handlers only differ in their `import` lines.
+- `BreakRules.java`: asks other mods through NeoForge's block-break event.
+- `client/PowerUpHud.java`: registers the counter as a NeoForge HUD layer.
+- `data/pipesandpowerups/neoforge/biome_modifier/`: adds the question blocks, pipes and flagpoles to every Overworld biome (Fabric does this in `ModWorldGen.java`).
+- `src/main/templates/META-INF/neoforge.mods.toml` replaces `fabric.mod.json`, and the build uses NeoForge's ModDevGradle instead of Loom.
+
+To bring a change over from Fabric, copy the changed game files across and keep the files listed above.
 
 ## License
 

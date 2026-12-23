@@ -7,7 +7,7 @@ version = mod_version
 group = mod_group_id
 
 base {
-	archivesName = "pipes-and-powerups-neoforge"
+	archivesName = "pipes-and-powerups"
 }
 
 // Minecraft 26.x runs on Java 25.
