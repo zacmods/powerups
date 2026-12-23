@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[${loader_min},)"
+license="MIT"
+issueTrackerURL="https://github.com/zacmods/powerups/issues"
+
+[[mods]]
+modId="pipesandpowerups"
+version="${version}"
+displayName="Pipes & Power-Ups"
+authors="ZacMods"
+logoFile="assets/pipesandpowerups/icon.png"
+description='''
+Question blocks, coin blocks and breakable bricks, warp pipes down into big caves, stomping, Power Shrooms, Fire Flowers and Stars.
+'''
+
+[[dependencies.pipesandpowerups]]
+modId="forge"
+mandatory=true
+versionRange="[${forge_min},)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.pipesandpowerups]]
+modId="minecraft"
+mandatory=true
+versionRange="${minecraft_range}"
+ordering="NONE"
+side="BOTH"

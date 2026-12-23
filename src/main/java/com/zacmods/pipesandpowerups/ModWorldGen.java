@@ -14,7 +14,7 @@ import com.zacmods.pipesandpowerups.world.WarpPipeFeature;
  * Adds question blocks and warp pipes to Overworld generation.
  * How often they appear is set in data/pipesandpowerups/worldgen/placed_feature/*.json
  * ("chance": 8 means about once every 8 chunks). Which biomes get them is set in
- * data/pipesandpowerups/neoforge/biome_modifier/*.json (every Overworld biome).
+ * data/pipesandpowerups/forge/biome_modifier/*.json (every Overworld biome).
  */
 public final class ModWorldGen {
 	public static final ResourceKey<PlacedFeature> QUESTION_BLOCKS = ResourceKey.create(

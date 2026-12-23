@@ -1,61 +1,62 @@
 plugins {
-	id 'java-library'
-	id 'net.neoforged.moddev' version "${moddev_version}"
+	id 'java'
+	id 'net.minecraftforge.gradle' version '[7.0.17,8)'
 }
 
-version = mod_version
-group = mod_group_id
+version = project.mod_version
+group = project.maven_group
 
 base {
-	archivesName = "pipes-and-powerups"
+	archivesName = project.archives_base_name
 }
 
-// Minecraft 26.x runs on Java 25.
+// Minecraft 26.1 and newer runs on Java 25.
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
-neoForge {
-	version = project.neo_version
-
+minecraft {
 	runs {
-		client {
-			client()
-		}
-
-		server {
-			server()
-			programArgument '--nogui'
-		}
-
 		configureEach {
-			logLevel = org.slf4j.event.Level.INFO
+			workingDir = layout.projectDirectory.dir('run')
 		}
-	}
 
-	mods {
-		"${mod_id}" {
-			sourceSet(sourceSets.main)
+		// ./gradlew runClient starts the game with the mod loaded, ./gradlew runServer a dedicated server.
+		register('client')
+
+		register('server') {
+			args '--nogui'
 		}
 	}
 }
 
-// Fills in the version numbers in META-INF/neoforge.mods.toml.
-var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
-	var replaceProperties = [
-			minecraft_version_range: minecraft_version_range,
-			neo_version            : neo_version,
-			mod_id                 : mod_id,
-			mod_version            : mod_version,
+repositories {
+	minecraft.mavenizer(it)
+	maven fg.forgeMaven
+	maven fg.minecraftLibsMaven
+	mavenCentral()
+}
+
+dependencies {
+	implementation minecraft.dependency("net.minecraftforge:forge:${project.forge_version}")
+}
+
+processResources {
+	def props = [
+		version: project.version,
+		forge_min: project.forge_min,
+		// Forge's mod loader is versioned by Forge's first number (67 for 67.0.8).
+		loader_min: project.forge_min.tokenize('.')[0],
+		minecraft_range: project.minecraft_range
 	]
-	inputs.properties replaceProperties
-	expand replaceProperties
-	from "src/main/templates"
-	into "build/generated/sources/modMetadata"
+	inputs.properties props
+
+	filesMatching("META-INF/mods.toml") {
+		expand props
+	}
 }
-sourceSets.main.resources.srcDir generateModMetadata
-neoForge.ideSyncTask generateModMetadata
 
 tasks.withType(JavaCompile).configureEach {
-	options.encoding = 'UTF-8'
+	it.options.release = 25
+	it.options.encoding = "UTF-8"
 }
 
 jar {
