@@ -8,7 +8,7 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * A player right-clicked a block (on both the client and the server).
- * Return PASS to let the game carry on, anything else to stop it there. Fired by {@link NeoForgeEvents}.
+ * Return PASS to let the game carry on, anything else to stop it there. Fired by {@link ForgeEvents}.
  */
 @FunctionalInterface
 public interface UseBlockCallback {

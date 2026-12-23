@@ -1,10 +1,12 @@
-# Automatically build the project and run any configured tests for every push
-# and submitted pull request. This can help catch issues that only occur on
-# certain platforms or Java versions, and provides a first line of defence
-# against bad commits.
+# Builds the Forge version of the mod on GitHub's computers every time you upload a change,
+# or when you press "Run workflow" on the Actions tab.
+# The finished .jar appears under "Artifacts" on the run's page.
 
 name: build
 on: [pull_request, push, workflow_dispatch]
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -24,13 +26,10 @@ jobs:
       - name: build
         run: |
           set -o pipefail
-          ./gradlew build --console=plain 2>&1 | tee build.log
-      - name: show compile errors
+          ./gradlew build --stacktrace --console=plain 2>&1 | tee build.log
+      - name: show what went wrong
         if: failure()
-        run: |
-          # Puts the compiler errors on the run's summary page as one annotation.
-          MSG=$(grep -E 'error:|warning: \[|FAILURE|What went wrong|^> |Could not' build.log | head -80 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
-          echo "::error title=Build failed::${MSG}"
+        run: bash .github/report.sh build.log
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:

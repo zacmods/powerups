@@ -3,7 +3,7 @@ package com.zacmods.pipesandpowerups.event;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 
-/** Damage callbacks for any living entity, on the server. Fired by {@link NeoForgeEvents}. */
+/** Damage callbacks for any living entity, on the server. Fired by {@link ForgeEvents}. */
 public final class ServerLivingEntityEvents {
 	/** An entity is about to be hurt. Return false to cancel the damage. */
 	public static final Listeners<AllowDamage> ALLOW_DAMAGE = new Listeners<>();

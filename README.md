@@ -2,7 +2,7 @@
 
 By **ZacMods**. A mod for **Minecraft Java 26.1** that adds some classic platformer ideas.
 
-**This is the NeoForge version** (branch `neoforge/26.1`). The Fabric version lives on the other branches; both have the same features.
+**This is the Forge version** (branch `forge/26.1`). The Fabric and NeoForge versions live on the other branches; all of them have the same features.
 
 What's in it:
 
@@ -41,7 +41,7 @@ You need to build the mod once to get the file Minecraft loads. Pick one way.
 
 ### Option A: let GitHub build it (no software to install)
 
-Every push to this repository builds the mod automatically. Open the **Actions** tab, click the newest green "build" run, scroll down to **Artifacts** and download it. Inside the zip is `pipes-and-powerups-1.1.0+26.1-neoforge.jar`.
+Every push to this repository builds the mod automatically. Open the **Actions** tab, click the newest green "build" run, scroll down to **Artifacts** and download it. Inside the zip is `pipes-and-powerups-1.1.0+26.1-forge.jar`.
 
 ### Option B: build it on your computer
 
@@ -49,7 +49,7 @@ Every push to this repository builds the mod automatically. Open the **Actions**
 2. Open a terminal in this folder and run:
    - Windows: `gradlew.bat build`
    - Mac/Linux: `./gradlew build`
-3. The mod is at `build/libs/pipes-and-powerups-1.1.0+26.1-neoforge.jar`.
+3. The mod is at `build/libs/pipes-and-powerups-1.1.0+26.1-forge.jar`.
 
 `./gradlew runClient` starts Minecraft with the mod already loaded, which is handy for testing.
 
@@ -57,8 +57,8 @@ If the build stops with errors, copy the error text and send it back to Claude t
 
 ## Playing it
 
-1. Make a **Minecraft 26.1.2** instance with the **NeoForge** loader (the CurseForge app, Prism Launcher and the NeoForge installer from neoforged.net all work). No other mods are needed.
-2. Add `pipes-and-powerups-1.1.0+26.1-neoforge.jar` to the instance's `mods` folder.
+1. Make a **Minecraft 26.1, 26.1.1 or 26.1.2** instance with the **Forge** loader (the CurseForge app, Prism Launcher and the Forge installer from files.minecraftforge.net all work). Use Forge 62.0.9 or newer for 26.1, 63.0.2 or newer for 26.1.1, or 64.1.8 or newer for 26.1.2. No other mods are needed.
+2. Add `pipes-and-powerups-1.1.0+26.1-forge.jar` to the instance's `mods` folder.
 3. Start the game and **create a new world**. Question blocks and pipes only appear in land that is generated after the mod is installed. In an old world, travel to areas you haven't visited yet.
 
 Handy commands for testing (cheats on):
@@ -128,35 +128,36 @@ Question Blocks, Coin Blocks, Hidden Blocks and Beanstalk Blocks can't be crafte
 
 ## Publishing on CurseForge
 
-Upload the jar as a file on the CurseForge project: game version **26.1.2**, loader **NeoForge**, Java **25**. It has no required dependencies. Keep other companies' game names and characters out of the title, summary and images; this mod uses its own names and original art and sounds.
+Upload the jar as a file on the CurseForge project: game version **26.1**, **26.1.1** and **26.1.2**, loader **Forge**, Java **25**. It has no required dependencies. Keep other companies' game names and characters out of the title, summary and images; this mod uses its own names and original art and sounds.
 
 ## Minecraft versions
 
 Each jar works with one Minecraft version (and that version's hotfixes, like 26.4.1 or 26.1.2). The jar name ends in the version it's for.
 
-| Minecraft | Fabric branch | NeoForge branch | Jar name ends in |
-|---|---|---|---|
-| 26.4 | `main` | `neoforge/26.4` | `+26.4.jar` / `+26.4-neoforge.jar` |
-| 26.3 | `26.3` | `neoforge/26.3` | `+26.3.jar` / `+26.3-neoforge.jar` |
-| 26.2 | `26.2` | `neoforge/26.2` | `+26.2.jar` / `+26.2-neoforge.jar` |
-| 26.1 | `26.1` | `neoforge/26.1` | `+26.1.jar` / `+26.1-neoforge.jar` |
+| Minecraft | Fabric branch | NeoForge branch | Forge branch | Jar name ends in |
+|---|---|---|---|---|
+| 26.4 | `main` | `neoforge/26.4` | `forge/26.4` | `+26.4.jar` / `+26.4-neoforge.jar` / `+26.4-forge.jar` |
+| 26.3 | `26.3` | `neoforge/26.3` | `forge/26.3` | `+26.3.jar` / `+26.3-neoforge.jar` / `+26.3-forge.jar` |
+| 26.2 | `26.2` | `neoforge/26.2` | `forge/26.2` | `+26.2.jar` / `+26.2-neoforge.jar` / `+26.2-forge.jar` |
+| 26.1 | `26.1` | `neoforge/26.1` | `forge/26.1` | `+26.1.jar` / `+26.1-neoforge.jar` / `+26.1-forge.jar` |
 
-NeoForge for the 26.1 line is only made for 26.1.2, so the NeoForge 26.1 jar needs Minecraft 26.1.2.
+NeoForge for the 26.1 line is only made for 26.1.2, so the NeoForge 26.1 jar needs Minecraft 26.1.2. The Forge 26.1 jar works on 26.1, 26.1.1 and 26.1.2.
 
 To build an older version, run the build on that version's branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
 
 When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge.
 
-## How the NeoForge version differs from the Fabric one
+## How the Forge version differs from the Fabric one
 
 The game code (blocks, items, power-ups, handlers, world generation) is the same file for file. Only the parts that talk to the mod loader differ:
 
-- `PipesAndPowerUps.java` and `client/PipesAndPowerUpsClient.java`: the NeoForge entry points. Blocks, items and so on are registered while NeoForge registers everything.
-- `event/`: small stand-ins for the Fabric API events the handlers use (`ServerTickEvents`, `UseBlockCallback`...). `event/NeoForgeEvents.java` fires them from NeoForge's events, so the handlers only differ in their `import` lines.
-- `BreakRules.java`: asks other mods through NeoForge's block-break event.
-- `client/PowerUpHud.java`: registers the counter as a NeoForge HUD layer.
-- `data/pipesandpowerups/neoforge/biome_modifier/`: adds the question blocks, pipes and flagpoles to every Overworld biome (Fabric does this in `ModWorldGen.java`).
-- `src/main/templates/META-INF/neoforge.mods.toml` replaces `fabric.mod.json`, and the build uses NeoForge's ModDevGradle instead of Loom.
+- `PipesAndPowerUps.java`: the Forge entry point. Forge only lets a mod add blocks while it registers blocks, items while it registers items, and so on, so each `Mod*` class is loaded at its own registry's turn. It also starts `client/PipesAndPowerUpsClient.java` on a client.
+- `ModBlocks.java` and `ModItems.java`: the block items are made in `ModBlocks.registerItems()` (Forge registers all blocks before any item), and the creative tab is added in `ModItems.registerCreativeTab()`.
+- `event/`: small stand-ins for the Fabric API events the handlers use (`ServerTickEvents`, `UseBlockCallback`...). `event/ForgeEvents.java` fires them from Forge's events, so the handlers only differ in their `import` lines.
+- `BreakRules.java`: asks other mods through Forge's block-break event.
+- `client/PowerUpHud.java`: adds the counter as a Forge HUD layer.
+- `data/pipesandpowerups/forge/biome_modifier/`: adds the question blocks, pipes and flagpoles to every Overworld biome (Fabric does this in `ModWorldGen.java`).
+- `src/main/resources/META-INF/mods.toml` replaces `fabric.mod.json`, and the build uses ForgeGradle instead of Loom.
 
 To bring a change over from Fabric, copy the changed game files across and keep the files listed above.
 

@@ -9,7 +9,7 @@ import net.minecraft.world.level.Level;
 
 /**
  * A player started punching a block (on both the client and the server).
- * Return PASS to let them mine it, anything else to stop the mining. Fired by {@link NeoForgeEvents}.
+ * Return PASS to let them mine it, anything else to stop the mining. Fired by {@link ForgeEvents}.
  */
 @FunctionalInterface
 public interface AttackBlockCallback {
