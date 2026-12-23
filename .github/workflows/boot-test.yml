@@ -67,6 +67,7 @@ jobs:
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           DISPLAY: ':99'
+          SDL_LOGGING: 'video=debug'
         run: |
           chmod +x gradlew
           ./gradlew classes --console=plain -q
@@ -100,5 +101,5 @@ jobs:
       - name: Show client problems
         if: failure()
         run: |
-          MSG=$( (grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin|at com\.zacmods' client.log | head -60; echo ----; tail -25 client.log) | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          MSG=$( (grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin|at com\.zacmods' client.log | grep -v ParseBox | head -40; echo ---- graphics; grep -iE 'SDL|GLX|visual|backend|opengl|LWJGL' client.log | head -40; echo ---- display; DISPLAY=:99 glxinfo -B 2>&1 | head -15) | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           echo "::error title=Client boot failed::${MSG}"
