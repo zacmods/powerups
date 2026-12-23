@@ -1,10 +1,5 @@
-pluginManagement {
-	repositories {
-		gradlePluginPortal()
-	}
-}
-
 plugins {
+	// Lets Gradle download the Java versions ForgeGradle's tools ask for.
 	id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 

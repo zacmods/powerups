@@ -2,7 +2,7 @@ package com.zacmods.pipesandpowerups.event;
 
 import net.minecraft.server.MinecraftServer;
 
-/** Server start/stop callbacks. Fired by {@link NeoForgeEvents}. */
+/** Server start/stop callbacks. Fired by {@link ForgeEvents}. */
 public final class ServerLifecycleEvents {
 	public static final Listeners<ServerStopped> SERVER_STOPPED = new Listeners<>();
 

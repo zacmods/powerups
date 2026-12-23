@@ -1,5 +1,7 @@
 package com.zacmods.pipesandpowerups;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Function;
 
 import net.minecraft.core.Registry;
@@ -25,6 +27,12 @@ import com.zacmods.pipesandpowerups.block.QuestionBlock;
 import com.zacmods.pipesandpowerups.block.WarpPipeOpeningBlock;
 
 public final class ModBlocks {
+	/**
+	 * Blocks waiting for their item. Forge registers all blocks before any item, so the items are made
+	 * later, in {@link #registerItems()}. (Declared first so it exists before the blocks below are made.)
+	 */
+	private static final List<Block> NEEDS_ITEM = new ArrayList<>();
+
 	/** The glowing "?" block. Hit it (jump into it from below, punch it or right-click it) for a prize. */
 	public static final Block QUESTION_BLOCK = register(
 			"question_block",
@@ -179,15 +187,22 @@ public final class ModBlocks {
 		ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, PipesAndPowerUps.id(name));
 		Block block = factory.apply(properties.setId(blockKey));
 		Registry.register(BuiltInRegistries.BLOCK, blockKey, block);
-
-		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, PipesAndPowerUps.id(name));
-		BlockItem blockItem = new BlockItem(block, new Item.Properties().useBlockDescriptionPrefix().setId(itemKey));
-		Registry.register(BuiltInRegistries.ITEM, itemKey, blockItem);
-
+		NEEDS_ITEM.add(block);
 		return block;
 	}
 
 	public static void initialize() {
 		// Loading this class runs the static registrations above.
+	}
+
+	/** Called while Forge registers items: gives every block above its item. */
+	public static void registerItems() {
+		for (Block block : NEEDS_ITEM) {
+			ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, BuiltInRegistries.BLOCK.getKey(block));
+			BlockItem blockItem = new BlockItem(block, new Item.Properties().useBlockDescriptionPrefix().setId(itemKey));
+			Registry.register(BuiltInRegistries.ITEM, itemKey, blockItem);
+		}
+
+		NEEDS_ITEM.clear();
 	}
 }

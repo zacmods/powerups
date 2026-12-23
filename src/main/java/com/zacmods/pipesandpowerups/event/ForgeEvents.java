@@ -8,35 +8,36 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.server.ServerStoppedEvent;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 
 /**
- * The bridge between NeoForge's events and the mod's own event lists (ServerTickEvents, UseBlockCallback...).
+ * The bridge between Forge's events and the mod's own event lists (ServerTickEvents, UseBlockCallback...).
  * The handlers register to those lists exactly like they would with Fabric API, so their code is the same
- * in the Fabric and NeoForge versions. Only this file knows about NeoForge.
+ * in the Fabric, NeoForge and Forge versions. Only this file knows about Forge's events.
+ *
+ * On Forge a listener of a cancellable event returns true to cancel it.
  */
-public final class NeoForgeEvents {
+public final class ForgeEvents {
 	/** The player object from before a respawn, kept for the moment between Clone and Respawn. */
 	private static final Map<UUID, ServerPlayer> OLD_PLAYERS = new ConcurrentHashMap<>();
 
-	private NeoForgeEvents() {
+	private ForgeEvents() {
 	}
 
-	public static void register(IEventBus gameBus) {
-		gameBus.addListener(ServerTickEvent.Post.class, event -> {
+	public static void register() {
+		TickEvent.ServerTickEvent.Post.BUS.addListener(event -> {
 			for (ServerTickEvents.EndTick listener : ServerTickEvents.END_SERVER_TICK.all()) {
-				listener.onEndTick(event.getServer());
+				listener.onEndTick(event.server());
 			}
 		});
 
-		gameBus.addListener(ServerStoppedEvent.class, event -> {
+		ServerStoppedEvent.BUS.addListener(event -> {
 			OLD_PLAYERS.clear();
 
 			for (ServerLifecycleEvents.ServerStopped listener : ServerLifecycleEvents.SERVER_STOPPED.all()) {
@@ -44,8 +45,8 @@ public final class NeoForgeEvents {
 			}
 		});
 
-		// (Before 26.4 these player events hand out a plain Player, hence the instanceof checks.)
-		gameBus.addListener(PlayerEvent.PlayerLoggedOutEvent.class, event -> {
+		// Forge's player events hand out a plain Player, hence the instanceof checks.
+		PlayerEvent.PlayerLoggedOutEvent.BUS.addListener(event -> {
 			if (!(event.getEntity() instanceof ServerPlayer player)) {
 				return;
 			}
@@ -57,13 +58,13 @@ public final class NeoForgeEvents {
 			}
 		});
 
-		gameBus.addListener(PlayerEvent.Clone.class, event -> {
+		PlayerEvent.Clone.BUS.addListener(event -> {
 			if (event.getOriginal() instanceof ServerPlayer oldPlayer) {
 				OLD_PLAYERS.put(event.getEntity().getUUID(), oldPlayer);
 			}
 		});
 
-		gameBus.addListener(PlayerEvent.PlayerRespawnEvent.class, event -> {
+		PlayerEvent.PlayerRespawnEvent.BUS.addListener(event -> {
 			if (!(event.getEntity() instanceof ServerPlayer newPlayer)) {
 				return;
 			}
@@ -75,50 +76,62 @@ public final class NeoForgeEvents {
 			}
 		});
 
-		gameBus.addListener(LivingDeathEvent.class, event -> {
+		LivingDeathEvent.BUS.addListener(event -> {
 			if (!(event.getEntity() instanceof ServerPlayer player)) {
-				return;
+				return false;
 			}
 
 			for (ServerPlayerEvents.AllowDeath listener : ServerPlayerEvents.ALLOW_DEATH.all()) {
 				if (!listener.allowDeath(player, event.getSource(), 0.0F)) {
-					event.setCanceled(true);
-					return;
+					return true;
 				}
 			}
+
+			return false;
 		});
 
-		gameBus.addListener(LivingIncomingDamageEvent.class, event -> {
+		// Fired at the very start of every hit on the server, for players and all other living things.
+		LivingAttackEvent.BUS.addListener(event -> {
 			for (ServerLivingEntityEvents.AllowDamage listener : ServerLivingEntityEvents.ALLOW_DAMAGE.all()) {
 				if (!listener.allowDamage(event.getEntity(), event.getSource(), event.getAmount())) {
-					event.setCanceled(true);
-					return;
+					return true;
 				}
 			}
+
+			return false;
 		});
 
-		gameBus.addListener(LivingDamageEvent.Post.class, event -> {
+		// Fired just before the health goes down, with the damage left after armor and absorption.
+		// This listener runs after every other one, and only if nothing cancelled the damage.
+		LivingDamageEvent.BUS.addListener((LivingDamageEvent event, boolean cancelled) -> {
+			if (cancelled) {
+				return;
+			}
+
+			float damage = event.getAmount();
+
 			for (ServerLivingEntityEvents.AfterDamage listener : ServerLivingEntityEvents.AFTER_DAMAGE.all()) {
-				listener.afterDamage(event.getEntity(), event.getSource(), event.getOriginalDamage(), event.getInflictedDamage(), event.getBlockedDamage() > 0.0F);
+				listener.afterDamage(event.getEntity(), event.getSource(), damage, damage, false);
 			}
 		});
 
-		gameBus.addListener(PlayerInteractEvent.RightClickBlock.class, event -> {
+		PlayerInteractEvent.RightClickBlock.BUS.addListener(event -> {
 			for (UseBlockCallback listener : UseBlockCallback.EVENT.all()) {
 				InteractionResult result = listener.interact(event.getEntity(), event.getLevel(), event.getHand(), event.getHitVec());
 
 				if (result != InteractionResult.PASS) {
 					event.setCancellationResult(result);
-					event.setCanceled(true);
-					return;
+					return true;
 				}
 			}
+
+			return false;
 		});
 
-		gameBus.addListener(PlayerInteractEvent.LeftClickBlock.class, event -> {
+		PlayerInteractEvent.LeftClickBlock.BUS.addListener(event -> {
 			// Only the first click, like Fabric's AttackBlockCallback (not every tick of holding the button).
 			if (event.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START) {
-				return;
+				return false;
 			}
 
 			Direction face = event.getFace() != null ? event.getFace() : Direction.UP;
@@ -127,10 +140,11 @@ public final class NeoForgeEvents {
 				InteractionResult result = listener.interact(event.getEntity(), event.getLevel(), event.getHand(), event.getPos(), face);
 
 				if (result != InteractionResult.PASS) {
-					event.setCanceled(true);
-					return;
+					return true;
 				}
 			}
+
+			return false;
 		});
 	}
 }
