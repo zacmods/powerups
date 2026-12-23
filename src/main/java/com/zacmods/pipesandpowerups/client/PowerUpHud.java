@@ -1,5 +1,6 @@
 package com.zacmods.pipesandpowerups.client;
 
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.entity.player.Inventory;
@@ -8,8 +9,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
-import net.neoforged.neoforge.client.gui.VanillaHudLayers;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 import com.zacmods.pipesandpowerups.ModItems;
 import com.zacmods.pipesandpowerups.PipesAndPowerUps;
@@ -22,11 +23,11 @@ public final class PowerUpHud {
 	private PowerUpHud() {
 	}
 
-	public static void register(RegisterHudLayersEvent event) {
-		event.registerBelow(VanillaHudLayers.CHAT, PipesAndPowerUps.id("counter"), PowerUpHud::extract);
+	public static void register(RegisterGuiLayersEvent event) {
+		event.registerBelow(VanillaGuiLayers.CHAT, PipesAndPowerUps.id("counter"), PowerUpHud::extract);
 	}
 
-	private static void extract(GuiGraphicsExtractor graphics) {
+	private static void extract(GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {
 		Minecraft minecraft = Minecraft.getInstance();
 		Player player = minecraft.player;
 

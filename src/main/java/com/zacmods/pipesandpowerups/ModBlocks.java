@@ -10,7 +10,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -32,7 +32,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.GOLD)
 					.strength(1.5F)
-					.sound(BlockSoundSets.METAL)
+					.sound(SoundType.METAL)
 					.lightLevel(state -> 6)
 	);
 
@@ -43,7 +43,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.COLOR_BROWN)
 					.strength(1.5F)
-					.sound(BlockSoundSets.METAL)
+					.sound(SoundType.METAL)
 	);
 
 	/** Bricks you can smash by jumping into them from below, but only while you are full size. */
@@ -53,7 +53,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.COLOR_ORANGE)
 					.strength(1.5F)
-					.sound(BlockSoundSets.STONE)
+					.sound(SoundType.STONE)
 	);
 
 	/** Looks like Bonk Bricks, but every hit pops out an emerald (8 in total). */
@@ -63,7 +63,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.COLOR_ORANGE)
 					.strength(1.5F)
-					.sound(BlockSoundSets.STONE)
+					.sound(SoundType.STONE)
 	);
 
 	/** Invisible until you jump into it from below. Holds the best prizes. */
@@ -82,7 +82,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.COLOR_RED)
 					.strength(1.5F)
-					.sound(BlockSoundSets.METAL)
+					.sound(SoundType.METAL)
 	);
 
 	/** Looks exactly like a question block, but grows a beanstalk up to a cloud island when hit. */
@@ -92,7 +92,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.GOLD)
 					.strength(1.5F)
-					.sound(BlockSoundSets.METAL)
+					.sound(SoundType.METAL)
 					.lightLevel(state -> 6)
 	);
 
@@ -105,7 +105,7 @@ public final class ModBlocks {
 					.strength(0.2F)
 					.noCollision()
 					.noOcclusion()
-					.sound(BlockSoundSets.GRASS)
+					.sound(SoundType.GRASS)
 	);
 
 	/** Soft white cloud you can walk on. */
@@ -115,7 +115,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.SNOW)
 					.strength(0.3F)
-					.sound(BlockSoundSets.WOOL)
+					.sound(SoundType.WOOL)
 	);
 
 	/** A thin flagpole. Jump onto it to win emeralds (if it has a flag that's not at the bottom yet). */
@@ -126,7 +126,7 @@ public final class ModBlocks {
 					.mapColor(MapColor.METAL)
 					.strength(2.0F)
 					.noOcclusion()
-					.sound(BlockSoundSets.METAL)
+					.sound(SoundType.METAL)
 	);
 
 	/** The gold ball on top of a flagpole. Grabbing it is worth a 1-Up! */
@@ -137,7 +137,7 @@ public final class ModBlocks {
 					.mapColor(MapColor.GOLD)
 					.strength(2.0F)
 					.noOcclusion()
-					.sound(BlockSoundSets.METAL)
+					.sound(SoundType.METAL)
 	);
 
 	/** The flag. Place it by clicking the side of a flagpole. */
@@ -149,7 +149,7 @@ public final class ModBlocks {
 					.strength(0.5F)
 					.noCollision()
 					.noOcclusion()
-					.sound(BlockSoundSets.WOOL)
+					.sound(SoundType.WOOL)
 	);
 
 	/** The green body of a warp pipe. Works vertically and sideways, like logs. */
@@ -159,7 +159,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.COLOR_GREEN)
 					.strength(2.0F)
-					.sound(BlockSoundSets.METAL)
+					.sound(SoundType.METAL)
 	);
 
 	/** The end of a warp pipe. Crouch on it (or in front of it, for sideways pipes) to travel through the pipe. */
@@ -169,7 +169,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.COLOR_GREEN)
 					.strength(2.0F)
-					.sound(BlockSoundSets.METAL)
+					.sound(SoundType.METAL)
 	);
 
 	private ModBlocks() {
