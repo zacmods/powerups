@@ -21,8 +21,10 @@ public class PipesAndPowerUpsClient {
 	public PipesAndPowerUpsClient(IEventBus modBus) {
 		// Entity renderers are kept in a client registry, under the same name as their entity type.
 		modBus.addListener(RegisterEvent.class, event -> {
-			EntityRendererProvider<FireballEntity> fireball = ThrownItemRenderer::new;
-			event.register(ClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ModEntities.FIREBALL), () -> fireball);
+			if (event.getRegistryKey().equals(ClientRegistries.ENTITY_RENDERER)) {
+				EntityRendererProvider<FireballEntity> fireball = ThrownItemRenderer::new;
+				event.register(ClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ModEntities.FIREBALL), () -> fireball);
+			}
 		});
 
 		modBus.addListener(RegisterHudLayersEvent.class, PowerUpHud::register);
