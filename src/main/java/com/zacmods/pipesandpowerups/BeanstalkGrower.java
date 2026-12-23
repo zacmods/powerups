@@ -11,8 +11,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import com.zacmods.pipesandpowerups.event.ServerLifecycleEvents;
+import com.zacmods.pipesandpowerups.event.ServerTickEvents;
 
 /**
  * Grows beanstalks one block at a time. When a stalk reaches its full height,

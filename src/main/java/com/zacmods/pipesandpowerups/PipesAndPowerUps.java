@@ -3,9 +3,15 @@ package com.zacmods.pipesandpowerups;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 
-import net.fabricmc.api.ModInitializer;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.registries.RegisterEvent;
+
+import com.zacmods.pipesandpowerups.event.NeoForgeEvents;
 
 /**
  * Pipes & Power-Ups: question blocks, warp pipes and power shrooms.
@@ -31,8 +37,10 @@ import net.fabricmc.api.ModInitializer;
  *  - ModSounds                         : the mod's own 8-bit sounds
  *  - client/PowerUpHud                 : emerald and 1-Up counter in the corner of the screen
  *  - ModWorldGen                       : question blocks in the sky and warp pipes down into big caves
+ *  - event/NeoForgeEvents              : passes NeoForge's events on to the handlers above
  */
-public class PipesAndPowerUps implements ModInitializer {
+@Mod(PipesAndPowerUps.MOD_ID)
+public class PipesAndPowerUps {
 	public static final String MOD_ID = "pipesandpowerups";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
@@ -40,14 +48,16 @@ public class PipesAndPowerUps implements ModInitializer {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 
-	@Override
-	public void onInitialize() {
-		ModSounds.initialize();
-		ModBlocks.initialize();
-		ModItems.initialize();
-		ModEffects.initialize();
-		ModEntities.initialize();
-		ModWorldGen.initialize();
+	public PipesAndPowerUps(IEventBus modBus) {
+		// NeoForge only accepts new blocks, items and so on while it is registering everything,
+		// so the Mod* classes are loaded (which registers their contents) at that moment.
+		modBus.addListener(RegisterEvent.class, event -> {
+			if (event.getRegistryKey().equals(Registries.BLOCK)) {
+				registerContent();
+			}
+		});
+
+		NeoForgeEvents.register(NeoForge.EVENT_BUS);
 
 		HeadBonkHandler.register();
 		PowerUpHandler.register();
@@ -63,5 +73,14 @@ public class PipesAndPowerUps implements ModInitializer {
 		FlagpoleHandler.register();
 
 		LOGGER.info("Pipes & Power-Ups loaded!");
+	}
+
+	private static void registerContent() {
+		ModSounds.initialize();
+		ModEffects.initialize();
+		ModBlocks.initialize();
+		ModItems.initialize();
+		ModEntities.initialize();
+		ModWorldGen.initialize();
 	}
 }

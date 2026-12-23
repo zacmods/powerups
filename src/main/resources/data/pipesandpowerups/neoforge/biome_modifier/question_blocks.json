@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "pipesandpowerups:question_blocks",
+  "step": "surface_structures"
+}

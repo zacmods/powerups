@@ -8,8 +8,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import com.zacmods.pipesandpowerups.event.ServerLivingEntityEvents;
+import com.zacmods.pipesandpowerups.event.ServerPlayerEvents;
 
 /** Turns off fall damage for a short time after springboard launches and ground pounds. */
 public final class FallDamageGuard {

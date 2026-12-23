@@ -24,9 +24,9 @@ import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import com.zacmods.pipesandpowerups.event.ServerPlayerEvents;
+import com.zacmods.pipesandpowerups.event.ServerTickEvents;
+import com.zacmods.pipesandpowerups.event.UseBlockCallback;
 
 import com.zacmods.pipesandpowerups.block.WarpPipeOpeningBlock;
 

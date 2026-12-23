@@ -29,13 +29,13 @@ jobs:
           mkdir -p run
           echo "eula=true" > run/eula.txt
           printf 'online-mode=false\n' > run/server.properties
-          (timeout -k 30 600 ./gradlew runServer --args="--nogui" --console=plain > server.log 2>&1; echo "BOOT-TEST EXIT $?" >> server.log) &
+          (timeout -k 30 600 ./gradlew runServer --console=plain > server.log 2>&1; echo "BOOT-TEST EXIT $?" >> server.log) &
           for i in $(seq 1 280); do
             grep -qE 'Done \([0-9.]+s\)|BOOT-TEST EXIT' server.log && break
             sleep 2
           done
           sleep 5
-          pkill -f 'devlaunchinjector|KnotServer|runServer' || true
+          pkill -f 'neoforged|runServer' || true
           sleep 3
           echo "---- errors and warnings ----"
           grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin' server.log | grep -vE 'Could not find a valid server icon|You are running in offline mode' | head -80 || true
@@ -44,6 +44,11 @@ jobs:
           if grep -qE 'InvalidInjectionException|InvalidMixinException|MixinApplyError|MixinTransformerError|Mixin apply.*failed|Minecraft Crash Report' server.log; then echo "Mixin error or crash"; exit 1; fi
           if grep -E '/(ERROR|WARN)\]' server.log | grep -F "$MOD_ID" | grep -qiE "fail|couldn|error|invalid|unknown|missing"; then echo "The game reported a problem with ${MOD_ID}'s data"; exit 1; fi
           echo "Server started cleanly with $MOD_ID"
+      - name: Show server problems
+        if: failure()
+        run: |
+          MSG=$( (grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin|at com\.zacmods' server.log | grep -vE 'Could not find a valid server icon|You are running in offline mode' | head -60; echo ----; tail -25 server.log) | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::error title=Server boot failed::${MSG}"
 
   client:
     runs-on: ubuntu-latest
@@ -78,7 +83,7 @@ jobs:
           # Give the title screen time to finish loading (or to crash).
           for i in $(seq 1 45); do grep -q 'BOOT-TEST EXIT' client.log && break; sleep 2; done
           ALIVE=1; grep -q 'BOOT-TEST EXIT' client.log && ALIVE=0
-          pkill -f 'devlaunchinjector|KnotClient|runClient' || true
+          pkill -f 'neoforged|runClient' || true
           sleep 3
           echo "---- errors and warnings ----"
           grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin' client.log | head -80 || true
@@ -88,3 +93,8 @@ jobs:
           [ "$ALIVE" = 1 ] || { echo "Client exited on its own"; tail -80 client.log; exit 1; }
           if grep -E '/(ERROR|WARN)\]' client.log | grep -F "$MOD_ID" | grep -qiE "fail|couldn|error|invalid|unknown|missing"; then echo "The game reported a problem with ${MOD_ID}'s assets"; exit 1; fi
           echo "Client loaded cleanly with $MOD_ID"
+      - name: Show client problems
+        if: failure()
+        run: |
+          MSG=$( (grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin|at com\.zacmods' client.log | head -60; echo ----; tail -25 client.log) | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::error title=Client boot failed::${MSG}"

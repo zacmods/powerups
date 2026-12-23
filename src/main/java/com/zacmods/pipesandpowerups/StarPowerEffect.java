@@ -11,7 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import com.zacmods.pipesandpowerups.event.ServerLivingEntityEvents;
 
 /**
  * Star Power: you can't be hurt, you sparkle, and any monster you touch takes a big hit.

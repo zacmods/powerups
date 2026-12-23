@@ -8,8 +8,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 
 import com.zacmods.pipesandpowerups.ModItems;
 import com.zacmods.pipesandpowerups.PipesAndPowerUps;
@@ -22,8 +22,8 @@ public final class PowerUpHud {
 	private PowerUpHud() {
 	}
 
-	public static void register() {
-		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, PipesAndPowerUps.id("counter"), PowerUpHud::extract);
+	public static void register(RegisterHudLayersEvent event) {
+		event.registerBelow(VanillaHudLayers.CHAT, PipesAndPowerUps.id("counter"), PowerUpHud::extract);
 	}
 
 	private static void extract(GuiGraphicsExtractor graphics) {

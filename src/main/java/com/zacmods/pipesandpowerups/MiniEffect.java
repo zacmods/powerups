@@ -16,9 +16,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import com.zacmods.pipesandpowerups.event.ServerLivingEntityEvents;
+import com.zacmods.pipesandpowerups.event.ServerPlayerEvents;
+import com.zacmods.pipesandpowerups.event.ServerTickEvents;
 
 /**
  * Mini, from Mini Mushrooms. For 20 seconds you're quarter size: small enough to squeeze through

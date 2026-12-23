@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import com.zacmods.pipesandpowerups.event.ServerTickEvents;
 
 import com.zacmods.pipesandpowerups.block.FlagBlock;
 

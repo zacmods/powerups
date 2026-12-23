@@ -14,8 +14,8 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import com.zacmods.pipesandpowerups.event.ServerPlayerEvents;
+import com.zacmods.pipesandpowerups.event.ServerTickEvents;
 
 /**
  * Stomping: fall onto a monster's head and it takes a big hit while you bounce back up.

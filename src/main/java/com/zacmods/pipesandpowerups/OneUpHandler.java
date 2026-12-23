@@ -9,7 +9,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.ItemStack;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import com.zacmods.pipesandpowerups.event.ServerPlayerEvents;
 
 /**
  * A 1-Up Shroom anywhere in your inventory saves you once from dying: one is used up,

@@ -1,36 +1,61 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'java-library'
+	id 'net.neoforged.moddev' version "${moddev_version}"
 }
+
+version = mod_version
+group = mod_group_id
 
 base {
-	archivesName = "pipes-and-powerups"
+	archivesName = "pipes-and-powerups-neoforge"
 }
 
-repositories {
-}
+// Minecraft 26.x runs on Java 25.
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
-dependencies {
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-}
+neoForge {
+	version = project.neo_version
 
-processResources {
-	def version = project.version
-	inputs.property "version", version
+	runs {
+		client {
+			client()
+		}
 
-	filesMatching("fabric.mod.json") {
-		expand "version": version
+		server {
+			server()
+			programArgument '--nogui'
+		}
+
+		configureEach {
+			logLevel = org.slf4j.event.Level.INFO
+		}
+	}
+
+	mods {
+		"${mod_id}" {
+			sourceSet(sourceSets.main)
+		}
 	}
 }
 
-tasks.withType(JavaCompile).configureEach {
-	it.options.release = 25
+// Fills in the version numbers in META-INF/neoforge.mods.toml.
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+	var replaceProperties = [
+			minecraft_version_range: minecraft_version_range,
+			neo_version            : neo_version,
+			mod_id                 : mod_id,
+			mod_version            : mod_version,
+	]
+	inputs.properties replaceProperties
+	expand replaceProperties
+	from "src/main/templates"
+	into "build/generated/sources/modMetadata"
 }
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
 
-java {
-	sourceCompatibility = JavaVersion.VERSION_25
-	targetCompatibility = JavaVersion.VERSION_25
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
 }
 
 jar {
