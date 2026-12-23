@@ -151,6 +151,11 @@ public final class ModItems {
 	}
 
 	public static void initialize() {
+		// Loading this class runs the static registrations above.
+	}
+
+	/** Called while Forge registers creative tabs, which comes after the items. */
+	public static void registerCreativeTab() {
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, CREATIVE_TAB_KEY, CREATIVE_TAB);
 	}
 }

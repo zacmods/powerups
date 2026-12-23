@@ -9,8 +9,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
+import net.minecraftforge.client.gui.overlay.ForgeLayeredDraw;
 
 import com.zacmods.pipesandpowerups.ModItems;
 import com.zacmods.pipesandpowerups.PipesAndPowerUps;
@@ -23,8 +23,10 @@ public final class PowerUpHud {
 	private PowerUpHud() {
 	}
 
-	public static void register(RegisterGuiLayersEvent event) {
-		event.registerBelow(VanillaGuiLayers.CHAT, PipesAndPowerUps.id("counter"), PowerUpHud::extract);
+	/** Drawn just below the chat. Forge hides this part of the screen along with the rest of the HUD (F1). */
+	public static void register(AddGuiOverlayLayersEvent event) {
+		event.getLayeredDraw().addBelow(ForgeLayeredDraw.POST_SLEEP_STACK, PipesAndPowerUps.id("counter"),
+				ForgeLayeredDraw.CHAT_OVERLAY, PowerUpHud::extract);
 	}
 
 	private static void extract(GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {

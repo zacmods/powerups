@@ -3,15 +3,18 @@ package com.zacmods.pipesandpowerups;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.minecraftforge.registries.RegisterEvent;
 
-import com.zacmods.pipesandpowerups.event.NeoForgeEvents;
+import com.zacmods.pipesandpowerups.event.ForgeEvents;
 
 /**
  * Pipes & Power-Ups: question blocks, warp pipes and power shrooms.
@@ -37,7 +40,7 @@ import com.zacmods.pipesandpowerups.event.NeoForgeEvents;
  *  - ModSounds                         : the mod's own 8-bit sounds
  *  - client/PowerUpHud                 : emerald and 1-Up counter in the corner of the screen
  *  - ModWorldGen                       : question blocks in the sky and warp pipes down into big caves
- *  - event/NeoForgeEvents              : passes NeoForge's events on to the handlers above
+ *  - event/ForgeEvents                 : passes Forge's events on to the handlers above
  */
 @Mod(PipesAndPowerUps.MOD_ID)
 public class PipesAndPowerUps {
@@ -48,16 +51,20 @@ public class PipesAndPowerUps {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 
-	public PipesAndPowerUps(IEventBus modBus) {
-		// NeoForge only accepts new blocks, items and so on while it is registering everything,
-		// so the Mod* classes are loaded (which registers their contents) at that moment.
-		modBus.addListener(RegisterEvent.class, event -> {
-			if (event.getRegistryKey().equals(Registries.BLOCK)) {
-				registerContent();
-			}
-		});
+	public PipesAndPowerUps(FMLJavaModLoadingContext context) {
+		BusGroup modBus = context.getModBusGroup();
 
-		NeoForgeEvents.register(NeoForge.EVENT_BUS);
+		// Forge only accepts new blocks, items and so on while it registers that kind of thing,
+		// so each Mod* class is loaded (which registers its contents) during its own registry's turn.
+		RegisterEvent.getBus(modBus).addListener(PipesAndPowerUps::registerContent);
+
+		ForgeEvents.register();
+
+		// Forge has no client-only entry point, so the client setup is started from here. The client
+		// classes are only loaded inside this branch, so a dedicated server never touches them.
+		if (FMLEnvironment.dist == Dist.CLIENT) {
+			com.zacmods.pipesandpowerups.client.PipesAndPowerUpsClient.initialize(modBus);
+		}
 
 		HeadBonkHandler.register();
 		PowerUpHandler.register();
@@ -75,12 +82,26 @@ public class PipesAndPowerUps {
 		LOGGER.info("Pipes & Power-Ups loaded!");
 	}
 
-	private static void registerContent() {
-		ModSounds.initialize();
-		ModEffects.initialize();
-		ModBlocks.initialize();
-		ModItems.initialize();
-		ModEntities.initialize();
-		ModWorldGen.initialize();
+	private static void registerContent(RegisterEvent event) {
+		if (is(event, BuiltInRegistries.SOUND_EVENT)) {
+			ModSounds.initialize();
+		} else if (is(event, BuiltInRegistries.MOB_EFFECT)) {
+			ModEffects.initialize();
+		} else if (is(event, BuiltInRegistries.BLOCK)) {
+			ModBlocks.initialize();
+		} else if (is(event, BuiltInRegistries.ENTITY_TYPE)) {
+			ModEntities.initialize();
+		} else if (is(event, BuiltInRegistries.ITEM)) {
+			ModBlocks.registerItems();
+			ModItems.initialize();
+		} else if (is(event, BuiltInRegistries.CREATIVE_MODE_TAB)) {
+			ModItems.registerCreativeTab();
+		} else if (is(event, BuiltInRegistries.FEATURE_TYPE)) {
+			ModWorldGen.initialize();
+		}
+	}
+
+	private static boolean is(RegisterEvent event, Registry<?> registry) {
+		return event.getRegistryKey().equals(registry.key());
 	}
 }

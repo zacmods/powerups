@@ -3,7 +3,7 @@ package com.zacmods.pipesandpowerups.event;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 
-/** Player join/leave, respawn and death callbacks. Fired by {@link NeoForgeEvents}. */
+/** Player join/leave, respawn and death callbacks. Fired by {@link ForgeEvents}. */
 public final class ServerPlayerEvents {
 	/** A player left the server. */
 	public static final Listeners<Leave> LEAVE = new Listeners<>();
@@ -29,7 +29,7 @@ public final class ServerPlayerEvents {
 
 	@FunctionalInterface
 	public interface AllowDeath {
-		/** {@code damageAmount} is always 0 on NeoForge, which doesn't report it at this point. */
+		/** {@code damageAmount} is always 0 on Forge, which doesn't report it at this point. */
 		boolean allowDeath(ServerPlayer player, DamageSource damageSource, float damageAmount);
 	}
 }
