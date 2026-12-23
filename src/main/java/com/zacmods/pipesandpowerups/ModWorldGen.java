@@ -33,8 +33,8 @@ public final class ModWorldGen {
 	}
 
 	public static void initialize() {
-		Registry.register(BuiltInRegistries.FEATURE_TYPE, PipesAndPowerUps.id("question_blocks"), QuestionBlockFeature.CODEC);
-		Registry.register(BuiltInRegistries.FEATURE_TYPE, PipesAndPowerUps.id("warp_pipe"), WarpPipeFeature.CODEC);
-		Registry.register(BuiltInRegistries.FEATURE_TYPE, PipesAndPowerUps.id("flagpole"), FlagpoleFeature.CODEC);
+		Registry.register(BuiltInRegistries.FEATURE, PipesAndPowerUps.id("question_blocks"), QuestionBlockFeature.INSTANCE);
+		Registry.register(BuiltInRegistries.FEATURE, PipesAndPowerUps.id("warp_pipe"), WarpPipeFeature.INSTANCE);
+		Registry.register(BuiltInRegistries.FEATURE, PipesAndPowerUps.id("flagpole"), FlagpoleFeature.INSTANCE);
 	}
 }
