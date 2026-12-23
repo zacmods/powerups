@@ -72,6 +72,10 @@ jobs:
           ./gradlew classes --console=plain -q
           mkdir -p run
           printf "onboardAccessibility:false\nnarrator:0\nsoundCategory_master:0.0\npreferredGraphicsBackend:opengl\npauseOnLostFocus:false\ntutorialStep:none\n" > run/options.txt
+          # NeoForge's early loading screen opens the game window itself, which the virtual display can't
+          # provide. Turn it off here so the game makes its own window (players still get the loading screen).
+          mkdir -p run/config
+          echo "earlyWindowControl = false" > run/config/fml.toml
           Xvfb :99 -screen 0 1280x720x24 > xvfb.log 2>&1 &
           sleep 2
           (timeout -k 30 900 ./gradlew runClient --console=plain > client.log 2>&1; echo "BOOT-TEST EXIT $?" >> client.log) &
