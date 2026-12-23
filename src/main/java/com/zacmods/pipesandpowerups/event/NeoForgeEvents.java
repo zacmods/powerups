@@ -44,18 +44,30 @@ public final class NeoForgeEvents {
 			}
 		});
 
+		// (Before 26.4 these player events hand out a plain Player, hence the instanceof checks.)
 		gameBus.addListener(PlayerEvent.PlayerLoggedOutEvent.class, event -> {
-			OLD_PLAYERS.remove(event.getEntity().getUUID());
+			if (!(event.getEntity() instanceof ServerPlayer player)) {
+				return;
+			}
+
+			OLD_PLAYERS.remove(player.getUUID());
 
 			for (ServerPlayerEvents.Leave listener : ServerPlayerEvents.LEAVE.all()) {
-				listener.onLeave(event.getEntity());
+				listener.onLeave(player);
 			}
 		});
 
-		gameBus.addListener(PlayerEvent.Clone.class, event -> OLD_PLAYERS.put(event.getEntity().getUUID(), event.getOriginal()));
+		gameBus.addListener(PlayerEvent.Clone.class, event -> {
+			if (event.getOriginal() instanceof ServerPlayer oldPlayer) {
+				OLD_PLAYERS.put(event.getEntity().getUUID(), oldPlayer);
+			}
+		});
 
 		gameBus.addListener(PlayerEvent.PlayerRespawnEvent.class, event -> {
-			ServerPlayer newPlayer = event.getEntity();
+			if (!(event.getEntity() instanceof ServerPlayer newPlayer)) {
+				return;
+			}
+
 			ServerPlayer oldPlayer = OLD_PLAYERS.remove(newPlayer.getUUID());
 
 			for (ServerPlayerEvents.AfterRespawn listener : ServerPlayerEvents.AFTER_RESPAWN.all()) {
