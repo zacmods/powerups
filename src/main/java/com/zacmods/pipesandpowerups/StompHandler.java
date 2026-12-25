@@ -14,8 +14,8 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import com.zacmods.pipesandpowerups.event.ServerTickEvents;
 import com.zacmods.pipesandpowerups.event.ServerPlayerEvents;
+import com.zacmods.pipesandpowerups.event.ServerTickEvents;
 
 /**
  * Stomping: fall onto a monster's head and it takes a big hit while you bounce back up.
@@ -71,7 +71,7 @@ public final class StompHandler {
 				continue;
 			}
 
-			enemy.hurt(level.damageSources().playerAttack(player), STOMP_DAMAGE);
+			enemy.hurtServer(level, level.damageSources().playerAttack(player), STOMP_DAMAGE);
 
 			player.setDeltaMovement(new Vec3(0.0, BOUNCE, 0.0));
 			player.hurtMarked = true; // send the bounce to the player's game

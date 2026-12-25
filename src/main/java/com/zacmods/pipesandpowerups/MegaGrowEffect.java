@@ -21,15 +21,11 @@ public class MegaGrowEffect extends MobEffect {
 	}
 
 	@Override
-	public boolean applyEffectTick(LivingEntity entity, int amplifier) {
-		if (!(entity.level() instanceof ServerLevel level)) {
-			return true;
-		}
-
+	public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
 		if (entity instanceof Player player) {
 			MegaEffect.requestGrow(player);
 		}
 
-		return super.applyEffectTick(entity, amplifier);
+		return super.applyEffectTick(level, entity, amplifier);
 	}
 }

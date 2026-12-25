@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "L": {
-      "item": "minecraft:lapis_lazuli"
-    },
-    "P": {
-      "item": "pipesandpowerups:power_shroom"
-    }
+    "L": "minecraft:lapis_lazuli",
+    "P": "pipesandpowerups:power_shroom"
   },
   "pattern": [
     "LLL",
