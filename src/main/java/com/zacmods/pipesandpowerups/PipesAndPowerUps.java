@@ -1,11 +1,15 @@
 package com.zacmods.pipesandpowerups;
 
+import java.util.function.Consumer;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 
 /**
  * Pipes & Power-Ups: question blocks, warp pipes and power shrooms.
@@ -38,6 +42,11 @@ public class PipesAndPowerUps implements ModInitializer {
 
 	public static ResourceLocation id(String path) {
 		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+	}
+
+	/** Runs when a player leaves the server (Fabric API for 1.21.2-1.21.4 has no ServerPlayerEvents.LEAVE). */
+	public static void onLeave(Consumer<ServerPlayer> action) {
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> action.accept(handler.getPlayer()));
 	}
 
 	@Override
