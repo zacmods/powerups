@@ -9,11 +9,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 
 import com.zacmods.pipesandpowerups.ModItems;
-import com.zacmods.pipesandpowerups.PipesAndPowerUps;
 
 /** The counter in the top-left corner: emeralds and 1-Ups (lives) in your inventory. */
 public final class PowerUpHud {
@@ -24,7 +22,7 @@ public final class PowerUpHud {
 	}
 
 	public static void register() {
-		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, PipesAndPowerUps.id("counter"), PowerUpHud::render);
+		HudRenderCallback.EVENT.register(PowerUpHud::render);
 	}
 
 	private static void render(GuiGraphics graphics, DeltaTracker tickCounter) {
