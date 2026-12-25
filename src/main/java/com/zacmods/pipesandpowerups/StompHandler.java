@@ -71,7 +71,7 @@ public final class StompHandler {
 				continue;
 			}
 
-			enemy.hurt(level.damageSources().playerAttack(player), STOMP_DAMAGE);
+			enemy.hurtServer(level, level.damageSources().playerAttack(player), STOMP_DAMAGE);
 
 			player.setDeltaMovement(new Vec3(0.0, BOUNCE, 0.0));
 			player.hurtMarked = true; // send the bounce to the player's game
