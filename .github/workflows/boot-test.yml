@@ -4,7 +4,7 @@ name: Boot test
 # either one crashes or reports a data error for this mod. A successful compile can't catch those:
 # registrations, data files and assets are only checked when the game starts.
 # Each Forge build is made for one exact Minecraft version, so this runs once per supported version.
-# On 1.21.1 it runs with the newest Forge and with the oldest one the mod allows (forge_min).
+# On 1.21.5 it runs with the newest Forge and with the oldest one the mod allows (forge_min).
 
 on:
   push:
@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        forge: ['1.21.1-52.1.22', '1.21.1-52.1.2']
+        forge: ['1.21.5-55.1.18', '1.21.5-55.0.24']
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5

@@ -36,11 +36,7 @@ public class StarPowerEffect extends MobEffect {
 	}
 
 	@Override
-	public boolean applyEffectTick(LivingEntity entity, int amplifier) {
-		if (!(entity.level() instanceof ServerLevel level)) {
-			return true;
-		}
-
+	public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
 		level.sendParticles(ParticleTypes.END_ROD, entity.getX(), entity.getY() + 0.9, entity.getZ(), 2, 0.3, 0.5, 0.3, 0.02);
 
 		if (entity instanceof Player player) {
@@ -51,10 +47,10 @@ public class StarPowerEffect extends MobEffect {
 			);
 
 			for (LivingEntity enemy : touching) {
-				enemy.hurt(level.damageSources().playerAttack(player), TOUCH_DAMAGE);
+				enemy.hurtServer(level, level.damageSources().playerAttack(player), TOUCH_DAMAGE);
 			}
 		}
 
-		return super.applyEffectTick(entity, amplifier);
+		return super.applyEffectTick(level, entity, amplifier);
 	}
 }
