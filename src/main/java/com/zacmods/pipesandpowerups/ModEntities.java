@@ -19,7 +19,7 @@ public final class ModEntities {
 					.sized(0.3F, 0.3F)
 					.clientTrackingRange(4)
 					.updateInterval(2)
-					.build(FIREBALL_KEY)
+					.build(FIREBALL_KEY.location().toString())
 	);
 
 	private ModEntities() {

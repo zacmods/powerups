@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "G": "minecraft:gold_nugget",
-    "M": "minecraft:red_mushroom"
+    "G": {
+      "item": "minecraft:gold_nugget"
+    },
+    "M": {
+      "item": "minecraft:red_mushroom"
+    }
   },
   "pattern": [
     "GGG",

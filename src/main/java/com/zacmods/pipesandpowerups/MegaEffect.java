@@ -232,7 +232,11 @@ public class MegaEffect extends MobEffect {
 	}
 
 	@Override
-	public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
+	public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+		if (!(entity.level() instanceof ServerLevel level)) {
+			return true;
+		}
+
 		if (entity instanceof Player player) {
 			int megaLevel = Math.min(MAX_LEVEL, amplifier + 1);
 
@@ -268,10 +272,10 @@ public class MegaEffect extends MobEffect {
 			);
 
 			for (LivingEntity enemy : touching) {
-				enemy.hurtServer(level, level.damageSources().playerAttack(player), TOUCH_DAMAGE);
+				enemy.hurt(level.damageSources().playerAttack(player), TOUCH_DAMAGE);
 			}
 		}
 
-		return super.applyEffectTick(level, entity, amplifier);
+		return super.applyEffectTick(entity, amplifier);
 	}
 }
