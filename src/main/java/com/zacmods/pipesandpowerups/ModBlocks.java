@@ -185,7 +185,7 @@ public final class ModBlocks {
 
 	private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
 		ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, PipesAndPowerUps.id(name));
-		Block block = factory.apply(properties);
+		Block block = factory.apply(properties.setId(blockKey));
 		Registry.register(BuiltInRegistries.BLOCK, blockKey, block);
 		NEEDS_ITEM.add(block);
 		return block;
@@ -199,7 +199,7 @@ public final class ModBlocks {
 	public static void registerItems() {
 		for (Block block : NEEDS_ITEM) {
 			ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, BuiltInRegistries.BLOCK.getKey(block));
-			Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(block, new Item.Properties()));
+			Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(block, new Item.Properties().useBlockDescriptionPrefix().setId(itemKey)));
 		}
 
 		NEEDS_ITEM.clear();
