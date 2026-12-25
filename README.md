@@ -57,7 +57,7 @@ If the build stops with errors, copy the error text and send it back to Claude t
 
 ## Playing it
 
-1. Make a **Minecraft 1.21.1** instance with the **Forge** loader (the CurseForge app, Prism Launcher and the Forge installer from files.minecraftforge.net all work). Use Forge 52.1.0 or newer. No other mods are needed.
+1. Make a **Minecraft 1.21.1** instance with the **Forge** loader (the CurseForge app, Prism Launcher and the Forge installer from files.minecraftforge.net all work). Use Forge 52.1.2 or newer (the first 1.21.1 build that lets mods add to the HUD). No other mods are needed.
 2. Add `pipes-and-powerups-1.1.0+1.21.1-forge.jar` to the instance's `mods` folder.
 3. Start the game and **create a new world**. Question blocks and pipes only appear in land that is generated after the mod is installed. In an old world, travel to areas you haven't visited yet.
 
