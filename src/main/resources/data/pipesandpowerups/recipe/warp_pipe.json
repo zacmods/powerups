@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "C": {
-      "item": "minecraft:copper_ingot"
-    },
-    "G": {
-      "item": "minecraft:green_dye"
-    }
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:green_dye"
   },
   "pattern": [
     "C C",
