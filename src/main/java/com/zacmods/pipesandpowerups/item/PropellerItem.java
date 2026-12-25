@@ -7,7 +7,7 @@ import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -35,18 +35,16 @@ public class PropellerItem extends Item {
 	}
 
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-		ItemStack stack = player.getItemInHand(hand);
-
+	public InteractionResult use(Level level, Player player, InteractionHand hand) {
 		if (!(player instanceof ServerPlayer serverPlayer)) {
-			return InteractionResultHolder.success(stack);
+			return InteractionResult.SUCCESS;
 		}
 
 		long now = level.getGameTime();
 		Long last = LAST_SPIN.get(player.getUUID());
 
 		if (last != null && now - last >= 0 && now - last < COOLDOWN) {
-			return InteractionResultHolder.fail(stack);
+			return InteractionResult.FAIL;
 		}
 
 		LAST_SPIN.put(player.getUUID(), now);
@@ -58,7 +56,8 @@ public class PropellerItem extends Item {
 		FallDamageGuard.protect(serverPlayer, 160);
 
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.PROPELLER, SoundSource.PLAYERS, 1.0F, 1.0F);
+		ItemStack stack = player.getItemInHand(hand);
 		stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
-		return InteractionResultHolder.success(stack);
+		return InteractionResult.SUCCESS;
 	}
 }

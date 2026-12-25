@@ -136,7 +136,7 @@ public final class GroundPoundHandler {
 		);
 
 		for (LivingEntity enemy : nearby) {
-			enemy.hurt(level.damageSources().playerAttack(player), LANDING_DAMAGE);
+			enemy.hurtServer(level, level.damageSources().playerAttack(player), LANDING_DAMAGE);
 		}
 
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.GROUND_POUND, SoundSource.PLAYERS, 1.0F, 1.0F);
