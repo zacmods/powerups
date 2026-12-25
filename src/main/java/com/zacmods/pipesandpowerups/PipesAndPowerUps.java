@@ -5,10 +5,10 @@ import org.slf4j.LoggerFactory;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -47,16 +47,16 @@ public class PipesAndPowerUps {
 	public static final String MOD_ID = "pipesandpowerups";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	public static ResourceLocation id(String path) {
-		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+	public static Identifier id(String path) {
+		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 
 	public PipesAndPowerUps(FMLJavaModLoadingContext context) {
-		IEventBus modBus = context.getModEventBus();
+		BusGroup modBus = context.getModBusGroup();
 
 		// Forge only accepts new blocks, items and so on while it registers that kind of thing,
 		// so each Mod* class is loaded (which registers its contents) during its own registry's turn.
-		modBus.addListener(PipesAndPowerUps::registerContent);
+		RegisterEvent.getBus(modBus).addListener(PipesAndPowerUps::registerContent);
 
 		ForgeEvents.register();
 

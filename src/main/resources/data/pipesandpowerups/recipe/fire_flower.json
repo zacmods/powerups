@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "G": {
-      "item": "minecraft:gold_nugget"
-    },
-    "C": {
-      "item": "minecraft:coal"
-    },
-    "P": {
-      "item": "minecraft:poppy"
-    }
+    "G": "minecraft:gold_nugget",
+    "C": "minecraft:coal",
+    "P": "minecraft:poppy"
   },
   "pattern": [
     "GCG",
