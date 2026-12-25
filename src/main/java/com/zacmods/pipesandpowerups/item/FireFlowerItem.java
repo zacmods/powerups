@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.Item;
@@ -52,7 +53,7 @@ public class FireFlowerItem extends Item {
 					0.5F);
 
 			level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.FIREBALL, SoundSource.PLAYERS, 0.8F, 1.0F);
-			stack.hurtAndBreak(1, player, hand.asEquipmentSlot());
+			stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
 		}
 
 		return InteractionResult.SUCCESS;
