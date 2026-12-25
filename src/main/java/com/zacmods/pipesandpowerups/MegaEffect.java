@@ -10,7 +10,7 @@ import java.util.UUID;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -60,12 +60,12 @@ public class MegaEffect extends MobEffect {
 	private static final double[] SPEED_MULTIPLY = {0.5, 1.0, 2.0};      // +50%, +100%, +200%
 	private static final double[] REACH_ADD = {1.5, 4.5, 11.5};          // block reach 4.5 -> 6, 9, 16
 
-	private static final Identifier SIZE_ID = PipesAndPowerUps.id("mega_size");
-	private static final Identifier STEP_ID = PipesAndPowerUps.id("mega_step");
-	private static final Identifier JUMP_ID = PipesAndPowerUps.id("mega_jump");
-	private static final Identifier SPEED_ID = PipesAndPowerUps.id("mega_speed");
-	private static final Identifier BLOCK_REACH_ID = PipesAndPowerUps.id("mega_block_reach");
-	private static final Identifier ENTITY_REACH_ID = PipesAndPowerUps.id("mega_entity_reach");
+	private static final ResourceLocation SIZE_ID = PipesAndPowerUps.id("mega_size");
+	private static final ResourceLocation STEP_ID = PipesAndPowerUps.id("mega_step");
+	private static final ResourceLocation JUMP_ID = PipesAndPowerUps.id("mega_jump");
+	private static final ResourceLocation SPEED_ID = PipesAndPowerUps.id("mega_speed");
+	private static final ResourceLocation BLOCK_REACH_ID = PipesAndPowerUps.id("mega_block_reach");
+	private static final ResourceLocation ENTITY_REACH_ID = PipesAndPowerUps.id("mega_entity_reach");
 
 	/** Players who are Mega right now, so we can play a sound when it ends. */
 	private static final Set<UUID> MEGA_PLAYERS = new HashSet<>();
@@ -158,7 +158,7 @@ public class MegaEffect extends MobEffect {
 	}
 
 	/** Adds, changes or (for amount 0) removes one of our modifiers, only when it actually changed. */
-	static void setModifier(Player player, Holder<Attribute> attribute, Identifier id, double amount, AttributeModifier.Operation operation) {
+	static void setModifier(Player player, Holder<Attribute> attribute, ResourceLocation id, double amount, AttributeModifier.Operation operation) {
 		AttributeInstance instance = player.getAttribute(attribute);
 
 		if (instance == null) {

@@ -1,7 +1,7 @@
 package com.zacmods.pipesandpowerups;
 
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -24,7 +24,7 @@ public final class PowerUpHandler {
 	/** Size multiplier while small. 0.5 = half size. */
 	public static final double SMALL_SIZE = 0.5;
 
-	private static final Identifier SMALL_MODIFIER_ID = PipesAndPowerUps.id("small_size");
+	private static final ResourceLocation SMALL_MODIFIER_ID = PipesAndPowerUps.id("small_size");
 
 	private PowerUpHandler() {
 	}
