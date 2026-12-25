@@ -2,9 +2,9 @@ package com.zacmods.pipesandpowerups;
 
 import java.util.Locale;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 
 /** The color of a warp pipe opening. NONE = a normal green pipe. The rest match Minecraft's 16 dye colors. */
@@ -34,11 +34,11 @@ public enum PipeColor implements StringRepresentable {
 
 	/** The color a dye item paints, or null if the item isn't a dye. */
 	public static PipeColor fromDye(ItemStack stack) {
-		DyeColor dye = stack.get(DataComponents.DYE);
-
-		if (dye == null) {
+		if (!(stack.getItem() instanceof DyeItem dyeItem)) {
 			return null;
 		}
+
+		DyeColor dye = dyeItem.getDyeColor();
 
 		for (PipeColor color : values()) {
 			if (color.getSerializedName().equals(dye.getSerializedName())) {

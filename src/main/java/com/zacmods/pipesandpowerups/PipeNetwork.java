@@ -22,7 +22,7 @@ public class PipeNetwork extends SavedData {
 			.xmap(PipeNetwork::new, PipeNetwork::toMap);
 
 	private static final SavedDataType<PipeNetwork> TYPE = new SavedDataType<>(
-			PipesAndPowerUps.id("pipe_network"),
+			PipesAndPowerUps.MOD_ID + "_pipe_network",
 			PipeNetwork::new,
 			CODEC,
 			null

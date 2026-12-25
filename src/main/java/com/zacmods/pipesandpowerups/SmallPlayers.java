@@ -22,7 +22,7 @@ public class SmallPlayers extends SavedData {
 			.xmap(SmallPlayers::new, SmallPlayers::toList);
 
 	private static final SavedDataType<SmallPlayers> TYPE = new SavedDataType<>(
-			PipesAndPowerUps.id("small_players"),
+			PipesAndPowerUps.MOD_ID + "_small_players",
 			SmallPlayers::new,
 			CODEC,
 			null
