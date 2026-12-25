@@ -2,6 +2,7 @@
   "pack": {
     "description": "Pipes & Power-Ups resources",
     "min_format": 69,
-    "max_format": 88
+    "max_format": 88,
+    "supported_formats": [69, 81]
   }
 }
