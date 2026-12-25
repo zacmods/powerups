@@ -18,11 +18,15 @@ public class PowerUpEffect extends MobEffect {
 	}
 
 	@Override
-	public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
+	public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+		if (!(entity.level() instanceof ServerLevel level)) {
+			return true;
+		}
+
 		if (entity instanceof Player player) {
 			PowerUpHandler.powerUp(level, player);
 		}
 
-		return super.applyEffectTick(level, entity, amplifier);
+		return super.applyEffectTick(entity, amplifier);
 	}
 }

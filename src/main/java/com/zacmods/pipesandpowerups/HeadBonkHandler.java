@@ -12,9 +12,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.phys.AABB;
 
-import com.zacmods.pipesandpowerups.event.ServerPlayerEvents;
 import com.zacmods.pipesandpowerups.event.ServerTickEvents;
 import com.zacmods.pipesandpowerups.event.AttackBlockCallback;
+import com.zacmods.pipesandpowerups.event.ServerPlayerEvents;
 
 
 /**

@@ -17,8 +17,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import com.zacmods.pipesandpowerups.event.ServerPlayerEvents;
 import com.zacmods.pipesandpowerups.event.ServerTickEvents;
+import com.zacmods.pipesandpowerups.event.ServerPlayerEvents;
 
 
 /**
@@ -81,7 +81,7 @@ public final class GroundPoundHandler {
 			POUNDING.add(uuid);
 			FallDamageGuard.protect(player, 200);
 			player.setDeltaMovement(new Vec3(0.0, -SLAM_SPEED, 0.0));
-			player.needsSync = true; // send the slam to the player's game
+			player.hurtMarked = true; // send the slam to the player's game
 
 			ServerLevel level = (ServerLevel) player.level();
 			level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.POUND_SPIN, SoundSource.PLAYERS, 1.0F, 1.0F);
@@ -136,7 +136,7 @@ public final class GroundPoundHandler {
 		);
 
 		for (LivingEntity enemy : nearby) {
-			enemy.hurtServer(level, level.damageSources().playerAttack(player), LANDING_DAMAGE);
+			enemy.hurt(level.damageSources().playerAttack(player), LANDING_DAMAGE);
 		}
 
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.GROUND_POUND, SoundSource.PLAYERS, 1.0F, 1.0F);

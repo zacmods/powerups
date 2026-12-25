@@ -2,9 +2,15 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    "pipesandpowerups:warp_pipe",
-    "pipesandpowerups:warp_pipe",
-    "minecraft:black_dye"
+    {
+      "item": "pipesandpowerups:warp_pipe"
+    },
+    {
+      "item": "pipesandpowerups:warp_pipe"
+    },
+    {
+      "item": "minecraft:black_dye"
+    }
   ],
   "result": {
     "count": 2,

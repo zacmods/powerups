@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "E": "minecraft:emerald",
-    "M": "minecraft:brown_mushroom"
+    "E": {
+      "item": "minecraft:emerald"
+    },
+    "M": {
+      "item": "minecraft:brown_mushroom"
+    }
   },
   "pattern": [
     "EEE",

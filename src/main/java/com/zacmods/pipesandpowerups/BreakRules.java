@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 
-import net.minecraftforge.common.util.Result;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.level.BlockEvent;
 
 /**
@@ -22,9 +22,6 @@ public final class BreakRules {
 		}
 
 		// Ask other mods (land claims and so on) the same way the game does when a block is mined.
-		// Forge treats a DENY result like a cancel.
-		BlockEvent.BreakEvent event = new BlockEvent.BreakEvent(level, pos, level.getBlockState(pos), player, Result.DEFAULT);
-		boolean cancelled = BlockEvent.BreakEvent.BUS.post(event);
-		return !cancelled && !event.getResult().isDenied();
+		return !MinecraftForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, level.getBlockState(pos), player));
 	}
 }

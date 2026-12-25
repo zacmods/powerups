@@ -2,9 +2,8 @@ package com.zacmods.pipesandpowerups.client;
 
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 
-import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.eventbus.api.IEventBus;
 
 import com.zacmods.pipesandpowerups.ModEntities;
 
@@ -16,10 +15,12 @@ public final class PipesAndPowerUpsClient {
 	private PipesAndPowerUpsClient() {
 	}
 
-	public static void initialize(BusGroup modBus) {
-		EntityRenderersEvent.RegisterRenderers.BUS.addListener(event ->
-				event.registerEntityRenderer(ModEntities.FIREBALL, ThrownItemRenderer::new));
+	public static void initialize(IEventBus modBus) {
+		modBus.addListener(PipesAndPowerUpsClient::registerRenderers);
+		modBus.addListener(PowerUpHud::register);
+	}
 
-		AddGuiOverlayLayersEvent.BUS.addListener(PowerUpHud::register);
+	private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+		event.registerEntityRenderer(ModEntities.FIREBALL, ThrownItemRenderer::new);
 	}
 }

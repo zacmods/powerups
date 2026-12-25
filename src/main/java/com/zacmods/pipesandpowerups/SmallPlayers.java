@@ -8,10 +8,12 @@ import java.util.UUID;
 
 import com.mojang.serialization.Codec;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraft.world.level.saveddata.SavedDataType;
 
 /**
  * Which players are small right now. Saved in its own world file (not on the player), so if the
@@ -21,12 +23,9 @@ public class SmallPlayers extends SavedData {
 	private static final Codec<SmallPlayers> CODEC = UUIDUtil.CODEC.listOf()
 			.xmap(SmallPlayers::new, SmallPlayers::toList);
 
-	private static final SavedDataType<SmallPlayers> TYPE = new SavedDataType<>(
-			PipesAndPowerUps.id("small_players"),
-			SmallPlayers::new,
-			CODEC,
-			null
-	);
+	private static final String NAME = PipesAndPowerUps.MOD_ID + "_small_players";
+
+	private static final SavedData.Factory<SmallPlayers> FACTORY = new SavedData.Factory<>(SmallPlayers::new, SmallPlayers::load, null);
 
 	private final Set<UUID> small = new HashSet<>();
 
@@ -43,7 +42,7 @@ public class SmallPlayers extends SavedData {
 
 	/** One list for the whole server, kept with the Overworld's data. */
 	public static SmallPlayers get(MinecraftServer server) {
-		return server.overworld().getDataStorage().computeIfAbsent(TYPE);
+		return server.overworld().getDataStorage().computeIfAbsent(FACTORY, NAME);
 	}
 
 	public boolean contains(UUID uuid) {
@@ -63,5 +62,19 @@ public class SmallPlayers extends SavedData {
 		}
 
 		return false;
+	}
+
+	private static SmallPlayers load(CompoundTag tag, HolderLookup.Provider registries) {
+		if (!tag.contains("data")) {
+			return new SmallPlayers();
+		}
+
+		return CODEC.parse(NbtOps.INSTANCE, tag.get("data")).result().orElseGet(SmallPlayers::new);
+	}
+
+	@Override
+	public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+		CODEC.encodeStart(NbtOps.INSTANCE, this).result().ifPresent(data -> tag.put("data", data));
+		return tag;
 	}
 }
