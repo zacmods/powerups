@@ -19,6 +19,9 @@ public final class ModEntities {
 					.sized(0.3F, 0.3F)
 					.clientTrackingRange(4)
 					.updateInterval(2)
+					// Fireballs only live a few seconds, so they aren't saved with the world. On 1.21.1 this
+					// also skips the vanilla data fixer lookup, which logs an error for every modded entity.
+					.noSave()
 					.build(FIREBALL_KEY.location().toString())
 	);
 
