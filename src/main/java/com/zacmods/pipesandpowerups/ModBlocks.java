@@ -103,7 +103,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.PLANT)
 					.strength(0.2F)
-					.noCollision()
+					.noCollission()
 					.noOcclusion()
 					.sound(SoundType.GRASS)
 	);
@@ -147,7 +147,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.COLOR_GREEN)
 					.strength(0.5F)
-					.noCollision()
+					.noCollission()
 					.noOcclusion()
 					.sound(SoundType.WOOL)
 	);
