@@ -1,8 +1,8 @@
 # Pipes & Power-Ups
 
-By **ZacMods**. A mod for **Minecraft Java 1.21.1** that adds some classic platformer ideas.
+By **ZacMods**. A mod for **Minecraft Java 1.21.3** that adds some classic platformer ideas.
 
-**This is the NeoForge version** (branch `neoforge/1.21.1`). The Fabric version lives on the other branches; both have the same features.
+**This is the NeoForge version** (branch `neoforge/1.21.3`). The Fabric version lives on the other branches; both have the same features.
 
 What's in it:
 
@@ -41,7 +41,7 @@ You need to build the mod once to get the file Minecraft loads. Pick one way.
 
 ### Option A: let GitHub build it (no software to install)
 
-Every push to this repository builds the mod automatically. Open the **Actions** tab, click the newest green "build" run, scroll down to **Artifacts** and download it. Inside the zip is `pipes-and-powerups-1.1.0+1.21.1-neoforge.jar`.
+Every push to this repository builds the mod automatically. Open the **Actions** tab, click the newest green "build" run, scroll down to **Artifacts** and download it. Inside the zip is `pipes-and-powerups-1.1.0+1.21.3-neoforge.jar`.
 
 ### Option B: build it on your computer
 
@@ -49,7 +49,7 @@ Every push to this repository builds the mod automatically. Open the **Actions**
 2. Open a terminal in this folder and run:
    - Windows: `gradlew.bat build`
    - Mac/Linux: `./gradlew build`
-3. The mod is at `build/libs/pipes-and-powerups-1.1.0+1.21.1-neoforge.jar`.
+3. The mod is at `build/libs/pipes-and-powerups-1.1.0+1.21.3-neoforge.jar`.
 
 `./gradlew runClient` starts Minecraft with the mod already loaded, which is handy for testing.
 
@@ -57,8 +57,8 @@ If the build stops with errors, copy the error text and send it back to Claude t
 
 ## Playing it
 
-1. Make a **Minecraft 1.21.1** instance with the **NeoForge** loader (the CurseForge app, Prism Launcher and the NeoForge installer from neoforged.net all work). No other mods are needed.
-2. Add `pipes-and-powerups-1.1.0+1.21.1-neoforge.jar` to the instance's `mods` folder.
+1. Make a **Minecraft 1.21.3** instance with the **NeoForge** loader (the CurseForge app, Prism Launcher and the NeoForge installer from neoforged.net all work). No other mods are needed.
+2. Add `pipes-and-powerups-1.1.0+1.21.3-neoforge.jar` to the instance's `mods` folder.
 3. Start the game and **create a new world**. Question blocks and pipes only appear in land that is generated after the mod is installed. In an old world, travel to areas you haven't visited yet.
 
 Handy commands for testing (cheats on):
@@ -128,7 +128,7 @@ Question Blocks, Coin Blocks, Hidden Blocks and Beanstalk Blocks can't be crafte
 
 ## Publishing on CurseForge
 
-Upload the jar as a file on the CurseForge project: game version **1.21.1**, loader **NeoForge**, Java **21**. It has no required dependencies. Keep other companies' game names and characters out of the title, summary and images; this mod uses its own names and original art and sounds.
+Upload the jar as a file on the CurseForge project: game version **1.21.3**, loader **NeoForge**, Java **21**. It has no required dependencies. Keep other companies' game names and characters out of the title, summary and images; this mod uses its own names and original art and sounds.
 
 ## Minecraft versions
 
@@ -140,16 +140,19 @@ Each jar works with one Minecraft version (and that version's hotfixes, like 26.
 | 26.3 | `26.3` | `neoforge/26.3` | `+26.3.jar` / `+26.3-neoforge.jar` |
 | 26.2 | `26.2` | `neoforge/26.2` | `+26.2.jar` / `+26.2-neoforge.jar` |
 | 26.1 | `26.1` | `neoforge/26.1` | `+26.1.jar` / `+26.1-neoforge.jar` |
-| 1.21.11 | `1.21.11` | | `+1.21.11.jar` |
-| 1.21.9 and 1.21.10 | `1.21.10` | | `+1.21.10.jar` |
-| 1.21.6, 1.21.7 and 1.21.8 | `1.21.8` | | `+1.21.8.jar` |
-| 1.21.5 | `1.21.5` | | `+1.21.5.jar` |
-| 1.21.4 | `1.21.4` | | `+1.21.4.jar` |
-| 1.21.2 and 1.21.3 | `1.21.3` | | `+1.21.3.jar` |
+| 1.21.11 | `1.21.11` | `neoforge/1.21.11` | `+1.21.11.jar` / `+1.21.11-neoforge.jar` |
+| 1.21.10 | `1.21.10` | `neoforge/1.21.10` | `+1.21.10.jar` / `+1.21.10-neoforge.jar` |
+| 1.21.9 | `1.21.10` | | `+1.21.10.jar` |
+| 1.21.8 | `1.21.8` | `neoforge/1.21.8` | `+1.21.8.jar` / `+1.21.8-neoforge.jar` |
+| 1.21.6 and 1.21.7 | `1.21.8` | | `+1.21.8.jar` |
+| 1.21.5 | `1.21.5` | `neoforge/1.21.5` | `+1.21.5.jar` / `+1.21.5-neoforge.jar` |
+| 1.21.4 | `1.21.4` | `neoforge/1.21.4` | `+1.21.4.jar` / `+1.21.4-neoforge.jar` |
+| 1.21.3 | `1.21.3` | `neoforge/1.21.3` | `+1.21.3.jar` / `+1.21.3-neoforge.jar` |
+| 1.21.2 | `1.21.3` | | `+1.21.3.jar` |
 | 1.21.1 | `1.21.1` | `neoforge/1.21.1` | `+1.21.1.jar` / `+1.21.1-neoforge.jar` |
 | 1.21 | `1.21.1` | | `+1.21.1.jar` |
 
-NeoForge for the 26.1 line is only made for 26.1.2, so the NeoForge 26.1 jar needs Minecraft 26.1.2. Likewise NeoForge 21.1 only runs on 1.21.1, so the NeoForge 1.21.1 jar needs exactly 1.21.1. Some Fabric 1.21 jars cover a few versions that are close enough to share one; the table says which.
+NeoForge for the 26.1 line is only made for 26.1.2, so the NeoForge 26.1 jar needs Minecraft 26.1.2. Every NeoForge and Forge 1.21 jar needs exactly the version in its name: those loaders only made finished releases for 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10 and 1.21.11. Some Fabric 1.21 jars cover a few versions that are close enough to share one; the table says which.
 
 To build an older version, run the build on that version's branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
 

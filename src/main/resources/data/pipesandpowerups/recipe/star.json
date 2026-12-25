@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "Y": {
-      "item": "minecraft:glowstone_dust"
-    },
-    "G": {
-      "item": "minecraft:gold_ingot"
-    },
-    "D": {
-      "item": "minecraft:diamond"
-    }
+    "Y": "minecraft:glowstone_dust",
+    "G": "minecraft:gold_ingot",
+    "D": "minecraft:diamond"
   },
   "pattern": [
     "YGY",
