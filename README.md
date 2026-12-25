@@ -129,7 +129,7 @@ Upload the jar as a file on the CurseForge project: game version **26.4**, loade
 
 ## Minecraft versions
 
-Each jar works with one Minecraft version (and that version's hotfixes, like 26.4.1 or 26.1.2). The jar name ends in the version it's for.
+Each jar works with one Minecraft version (and that version's hotfixes, like 26.4.1 or 26.1.2). Some 1.21 jars cover a few versions that are close enough to share one; the table says which. The jar name ends in the branch it was built from.
 
 | Minecraft | Branch | Jar name ends in |
 |---|---|---|
@@ -137,6 +137,13 @@ Each jar works with one Minecraft version (and that version's hotfixes, like 26.
 | 26.3 | `26.3` | `+26.3.jar` |
 | 26.2 | `26.2` | `+26.2.jar` |
 | 26.1 | `26.1` | `+26.1.jar` |
+| 1.21.11 | `1.21.11` | `+1.21.11.jar` |
+| 1.21.9 and 1.21.10 | `1.21.10` | `+1.21.10.jar` |
+| 1.21.6, 1.21.7 and 1.21.8 | `1.21.8` | `+1.21.8.jar` |
+| 1.21.5 | `1.21.5` | `+1.21.5.jar` |
+| 1.21.4 | `1.21.4` | `+1.21.4.jar` |
+| 1.21.2 and 1.21.3 | `1.21.3` | `+1.21.3.jar` |
+| 1.21 and 1.21.1 | `1.21.1` | `+1.21.1.jar` |
 
 To build an older version, run the build on that version's branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
 
