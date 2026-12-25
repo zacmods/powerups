@@ -140,16 +140,19 @@ Each jar works with one Minecraft version (and that version's hotfixes, like 26.
 | 26.3 | `26.3` | `neoforge/26.3` | `+26.3.jar` / `+26.3-neoforge.jar` |
 | 26.2 | `26.2` | `neoforge/26.2` | `+26.2.jar` / `+26.2-neoforge.jar` |
 | 26.1 | `26.1` | `neoforge/26.1` | `+26.1.jar` / `+26.1-neoforge.jar` |
-| 1.21.11 | `1.21.11` | | `+1.21.11.jar` |
-| 1.21.9 and 1.21.10 | `1.21.10` | | `+1.21.10.jar` |
-| 1.21.6, 1.21.7 and 1.21.8 | `1.21.8` | | `+1.21.8.jar` |
-| 1.21.5 | `1.21.5` | | `+1.21.5.jar` |
-| 1.21.4 | `1.21.4` | | `+1.21.4.jar` |
-| 1.21.2 and 1.21.3 | `1.21.3` | | `+1.21.3.jar` |
+| 1.21.11 | `1.21.11` | `neoforge/1.21.11` | `+1.21.11.jar` / `+1.21.11-neoforge.jar` |
+| 1.21.10 | `1.21.10` | `neoforge/1.21.10` | `+1.21.10.jar` / `+1.21.10-neoforge.jar` |
+| 1.21.9 | `1.21.10` | | `+1.21.10.jar` |
+| 1.21.8 | `1.21.8` | `neoforge/1.21.8` | `+1.21.8.jar` / `+1.21.8-neoforge.jar` |
+| 1.21.6 and 1.21.7 | `1.21.8` | | `+1.21.8.jar` |
+| 1.21.5 | `1.21.5` | `neoforge/1.21.5` | `+1.21.5.jar` / `+1.21.5-neoforge.jar` |
+| 1.21.4 | `1.21.4` | `neoforge/1.21.4` | `+1.21.4.jar` / `+1.21.4-neoforge.jar` |
+| 1.21.3 | `1.21.3` | `neoforge/1.21.3` | `+1.21.3.jar` / `+1.21.3-neoforge.jar` |
+| 1.21.2 | `1.21.3` | | `+1.21.3.jar` |
 | 1.21.1 | `1.21.1` | `neoforge/1.21.1` | `+1.21.1.jar` / `+1.21.1-neoforge.jar` |
 | 1.21 | `1.21.1` | | `+1.21.1.jar` |
 
-NeoForge for the 26.1 line is only made for 26.1.2, so the NeoForge 26.1 jar needs Minecraft 26.1.2. Likewise NeoForge 21.1 only runs on 1.21.1, so the NeoForge 1.21.1 jar needs exactly 1.21.1. Some Fabric 1.21 jars cover a few versions that are close enough to share one; the table says which.
+NeoForge for the 26.1 line is only made for 26.1.2, so the NeoForge 26.1 jar needs Minecraft 26.1.2. Every NeoForge and Forge 1.21 jar needs exactly the version in its name: those loaders only made finished releases for 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10 and 1.21.11. Some Fabric 1.21 jars cover a few versions that are close enough to share one; the table says which.
 
 To build an older version, run the build on that version's branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
 
