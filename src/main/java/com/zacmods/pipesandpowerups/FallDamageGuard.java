@@ -9,7 +9,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 
 /** Turns off fall damage for a short time after springboard launches and ground pounds. */
 public final class FallDamageGuard {
@@ -39,6 +38,6 @@ public final class FallDamageGuard {
 			return until == null || player.level().getGameTime() > until;
 		});
 
-		ServerPlayerEvents.LEAVE.register(player -> PROTECTED_UNTIL.remove(player.getUUID()));
+		PipesAndPowerUps.onLeave(player -> PROTECTED_UNTIL.remove(player.getUUID()));
 	}
 }

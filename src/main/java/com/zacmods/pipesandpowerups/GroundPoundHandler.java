@@ -17,7 +17,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 
 
@@ -49,7 +48,7 @@ public final class GroundPoundHandler {
 			}
 		});
 
-		ServerPlayerEvents.LEAVE.register(player -> {
+		PipesAndPowerUps.onLeave(player -> {
 			WAS_SNEAKING.remove(player.getUUID());
 			POUNDING.remove(player.getUUID());
 		});

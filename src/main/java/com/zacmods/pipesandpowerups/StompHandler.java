@@ -14,7 +14,6 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 
 /**
@@ -41,7 +40,7 @@ public final class StompHandler {
 			}
 		});
 
-		ServerPlayerEvents.LEAVE.register(player -> LAST_FEET_Y.remove(player.getUUID()));
+		PipesAndPowerUps.onLeave(player -> LAST_FEET_Y.remove(player.getUUID()));
 	}
 
 	private static void checkStomp(ServerPlayer player) {
