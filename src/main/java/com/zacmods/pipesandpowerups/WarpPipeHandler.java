@@ -20,13 +20,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import com.zacmods.pipesandpowerups.event.ServerPlayerEvents;
 import com.zacmods.pipesandpowerups.event.ServerTickEvents;
 import com.zacmods.pipesandpowerups.event.UseBlockCallback;
+import com.zacmods.pipesandpowerups.event.ServerPlayerEvents;
 
 import com.zacmods.pipesandpowerups.block.WarpPipeOpeningBlock;
 
@@ -208,7 +207,7 @@ public final class WarpPipeHandler {
 		}
 
 		if (exit == null) {
-			player.sendOverlayMessage(Component.translatable("message.pipesandpowerups.dead_end"));
+			player.displayClientMessage(Component.translatable("message.pipesandpowerups.dead_end"), true);
 			return;
 		}
 
@@ -238,8 +237,8 @@ public final class WarpPipeHandler {
 			network.remove(color, candidate); // broken or recolored since
 		}
 
-		player.sendOverlayMessage(Component.translatable("message.pipesandpowerups.no_color_partner",
-				Component.translatable("pipe_color.pipesandpowerups." + color.getSerializedName())));
+		player.displayClientMessage(Component.translatable("message.pipesandpowerups.no_color_partner",
+				Component.translatable("pipe_color.pipesandpowerups." + color.getSerializedName())), true);
 	}
 
 	/** Moves the player out of the pipe mouth that {@code exit} belongs to. */
@@ -253,7 +252,8 @@ public final class WarpPipeHandler {
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.WARP, SoundSource.PLAYERS, 1.0F, 1.0F);
 		level.sendParticles(ParticleTypes.POOF, player.getX(), player.getY() + 0.5, player.getZ(), 10, 0.3, 0.3, 0.3, 0.02);
 
-		player.teleport(new TeleportTransition(level, destination, Vec3.ZERO, yaw, player.getXRot(), TeleportTransition.DO_NOTHING));
+		player.setDeltaMovement(Vec3.ZERO);
+		player.teleportTo(level, destination.x, destination.y, destination.z, yaw, player.getXRot());
 		player.resetFallDistance();
 
 		level.playSound(null, destination.x, destination.y, destination.z, ModSounds.WARP, SoundSource.PLAYERS, 1.0F, 1.0F);

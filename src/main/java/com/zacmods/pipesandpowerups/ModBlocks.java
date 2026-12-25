@@ -103,7 +103,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.PLANT)
 					.strength(0.2F)
-					.noCollision()
+					.noCollission()
 					.noOcclusion()
 					.sound(SoundType.GRASS)
 	);
@@ -147,7 +147,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.COLOR_GREEN)
 					.strength(0.5F)
-					.noCollision()
+					.noCollission()
 					.noOcclusion()
 					.sound(SoundType.WOOL)
 	);
@@ -177,11 +177,11 @@ public final class ModBlocks {
 
 	private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
 		ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, PipesAndPowerUps.id(name));
-		Block block = factory.apply(properties.setId(blockKey));
+		Block block = factory.apply(properties);
 		Registry.register(BuiltInRegistries.BLOCK, blockKey, block);
 
 		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, PipesAndPowerUps.id(name));
-		BlockItem blockItem = new BlockItem(block, new Item.Properties().useBlockDescriptionPrefix().setId(itemKey));
+		BlockItem blockItem = new BlockItem(block, new Item.Properties());
 		Registry.register(BuiltInRegistries.ITEM, itemKey, blockItem);
 
 		return block;

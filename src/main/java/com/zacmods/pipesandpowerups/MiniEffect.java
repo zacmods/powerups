@@ -5,7 +5,7 @@ import java.util.Set;
 import java.util.UUID;
 
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -39,8 +39,8 @@ public class MiniEffect extends MobEffect {
 	/** Gravity is cut by this much: -0.625 leaves 37.5%, for slow falls and high, floaty jumps. */
 	private static final double GRAVITY_MULTIPLY = -0.625;
 
-	private static final Identifier SIZE_ID = PipesAndPowerUps.id("mini_size");
-	private static final Identifier GRAVITY_ID = PipesAndPowerUps.id("mini_gravity");
+	private static final ResourceLocation SIZE_ID = PipesAndPowerUps.id("mini_size");
+	private static final ResourceLocation GRAVITY_ID = PipesAndPowerUps.id("mini_gravity");
 
 	/** Players who are Mini right now, so we can tell when it starts and ends. */
 	private static final Set<UUID> MINI_PLAYERS = new HashSet<>();

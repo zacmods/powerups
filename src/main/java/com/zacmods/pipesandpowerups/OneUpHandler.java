@@ -35,7 +35,7 @@ public final class OneUpHandler {
 			ServerLevel level = (ServerLevel) player.level();
 			level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.ONE_UP, SoundSource.PLAYERS, 1.0F, 1.0F);
 			level.sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1.0, player.getZ(), 30, 0.5, 0.8, 0.5, 0.0);
-			player.sendOverlayMessage(Component.translatable("message.pipesandpowerups.one_up_used"));
+			player.displayClientMessage(Component.translatable("message.pipesandpowerups.one_up_used"), true);
 			return false;
 		});
 	}

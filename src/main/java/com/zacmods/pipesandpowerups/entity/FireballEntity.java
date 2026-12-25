@@ -10,7 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
+import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -36,7 +36,8 @@ public class FireballEntity extends ThrowableItemProjectile {
 	}
 
 	public FireballEntity(Level level, LivingEntity owner, ItemStack itemStack) {
-		super(ModEntities.FIREBALL, owner, level, itemStack);
+		super(ModEntities.FIREBALL, owner, level);
+		setItem(itemStack);
 	}
 
 	@Override
@@ -83,7 +84,7 @@ public class FireballEntity extends ThrowableItemProjectile {
 					: serverLevel.damageSources().generic();
 
 			// Only set things on fire that the hit was allowed to hurt (so no burning players when PvP is off).
-			if (target.hurtServer(serverLevel, source, DAMAGE)) {
+			if (target.hurt(source, DAMAGE)) {
 				target.igniteForSeconds(4);
 			}
 

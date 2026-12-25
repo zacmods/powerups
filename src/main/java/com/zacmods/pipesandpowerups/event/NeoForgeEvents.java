@@ -99,7 +99,7 @@ public final class NeoForgeEvents {
 
 		gameBus.addListener(LivingDamageEvent.Post.class, event -> {
 			for (ServerLivingEntityEvents.AfterDamage listener : ServerLivingEntityEvents.AFTER_DAMAGE.all()) {
-				listener.afterDamage(event.getEntity(), event.getSource(), event.getOriginalDamage(), event.getInflictedDamage(), event.getBlockedDamage() > 0.0F);
+				listener.afterDamage(event.getEntity(), event.getSource(), event.getOriginalDamage(), event.getNewDamage(), event.getBlockedDamage() > 0.0F);
 			}
 		});
 

@@ -10,8 +10,8 @@ base {
 	archivesName = "pipes-and-powerups"
 }
 
-// Minecraft 26.x runs on Java 25.
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+// Minecraft 1.21.1 runs on Java 21.
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
 	version = project.neo_version

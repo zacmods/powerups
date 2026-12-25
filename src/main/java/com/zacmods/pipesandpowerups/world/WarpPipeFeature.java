@@ -76,7 +76,7 @@ public final class WarpPipeFeature extends Feature<NoneFeatureConfiguration> {
 			return false; // under water
 		}
 
-		int bottom = level.getMinY() + 8;
+		int bottom = level.getMinBuildHeight() + 8;
 
 		for (int y = surface - MIN_DEPTH_BELOW_SURFACE; y > bottom; y--) {
 			BlockPos floorPos = new BlockPos(x, y, z);
