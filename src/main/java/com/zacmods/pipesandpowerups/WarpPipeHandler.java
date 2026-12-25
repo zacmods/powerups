@@ -208,7 +208,7 @@ public final class WarpPipeHandler {
 		}
 
 		if (exit == null) {
-			player.sendOverlayMessage(Component.translatable("message.pipesandpowerups.dead_end"));
+			player.displayClientMessage(Component.translatable("message.pipesandpowerups.dead_end"), true);
 			return;
 		}
 
@@ -238,8 +238,8 @@ public final class WarpPipeHandler {
 			network.remove(color, candidate); // broken or recolored since
 		}
 
-		player.sendOverlayMessage(Component.translatable("message.pipesandpowerups.no_color_partner",
-				Component.translatable("pipe_color.pipesandpowerups." + color.getSerializedName())));
+		player.displayClientMessage(Component.translatable("message.pipesandpowerups.no_color_partner",
+				Component.translatable("pipe_color.pipesandpowerups." + color.getSerializedName())), true);
 	}
 
 	/** Moves the player out of the pipe mouth that {@code exit} belongs to. */

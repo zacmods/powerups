@@ -17,7 +17,7 @@ import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 
 import com.zacmods.pipesandpowerups.item.FireFlowerItem;
 import com.zacmods.pipesandpowerups.item.PropellerItem;
@@ -114,7 +114,7 @@ public final class ModItems {
 			Registries.CREATIVE_MODE_TAB, PipesAndPowerUps.id("main")
 	);
 
-	public static final CreativeModeTab CREATIVE_TAB = FabricCreativeModeTab.builder()
+	public static final CreativeModeTab CREATIVE_TAB = FabricItemGroup.builder()
 			.icon(() -> new ItemStack(ModBlocks.QUESTION_BLOCK))
 			.title(Component.translatable("itemGroup.pipesandpowerups"))
 			.displayItems((params, output) -> {

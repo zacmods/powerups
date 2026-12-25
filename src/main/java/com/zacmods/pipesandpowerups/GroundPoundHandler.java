@@ -81,7 +81,7 @@ public final class GroundPoundHandler {
 			POUNDING.add(uuid);
 			FallDamageGuard.protect(player, 200);
 			player.setDeltaMovement(new Vec3(0.0, -SLAM_SPEED, 0.0));
-			player.needsSync = true; // send the slam to the player's game
+			player.hurtMarked = true; // send the slam to the player's game
 
 			ServerLevel level = (ServerLevel) player.level();
 			level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.POUND_SPIN, SoundSource.PLAYERS, 1.0F, 1.0F);

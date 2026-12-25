@@ -50,7 +50,7 @@ public class PropellerItem extends Item {
 
 		Vec3 motion = player.getDeltaMovement();
 		player.setDeltaMovement(new Vec3(motion.x, LIFT, motion.z));
-		player.needsSync = true; // send the lift to the player's game
+		player.hurtMarked = true; // send the lift to the player's game
 		player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 80, 0));
 		FallDamageGuard.protect(serverPlayer, 160);
 

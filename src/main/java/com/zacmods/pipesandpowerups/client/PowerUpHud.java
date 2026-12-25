@@ -2,7 +2,7 @@ package com.zacmods.pipesandpowerups.client;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -24,10 +24,10 @@ public final class PowerUpHud {
 	}
 
 	public static void register() {
-		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, PipesAndPowerUps.id("counter"), PowerUpHud::extract);
+		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, PipesAndPowerUps.id("counter"), PowerUpHud::render);
 	}
 
-	private static void extract(GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {
+	private static void render(GuiGraphics graphics, DeltaTracker tickCounter) {
 		Minecraft minecraft = Minecraft.getInstance();
 		Player player = minecraft.player;
 
@@ -43,11 +43,11 @@ public final class PowerUpHud {
 		int emeralds = count(player.getInventory(), Items.EMERALD);
 		int lives = count(player.getInventory(), ModItems.ONE_UP);
 
-		graphics.item(emeraldIcon, 4, 4);
-		graphics.text(minecraft.font, "x " + emeralds, 22, 8, 0xFFFFFFFF, true);
+		graphics.renderItem(emeraldIcon, 4, 4);
+		graphics.drawString(minecraft.font, "x " + emeralds, 22, 8, 0xFFFFFFFF, true);
 
-		graphics.item(oneUpIcon, 4, 22);
-		graphics.text(minecraft.font, "x " + lives, 22, 26, 0xFFFFFFFF, true);
+		graphics.renderItem(oneUpIcon, 4, 22);
+		graphics.drawString(minecraft.font, "x " + lives, 22, 26, 0xFFFFFFFF, true);
 	}
 
 	private static int count(Inventory inventory, Item item) {
