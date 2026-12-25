@@ -14,8 +14,8 @@ base {
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 minecraft {
-	// 1.21.1 is still obfuscated, so the game is set up with Mojang's official names.
-	mappings channel: 'official', version: '1.21.1'
+	// 1.21.10 is still obfuscated, so the game is set up with Mojang's official names.
+	mappings channel: 'official', version: '1.21.10'
 
 	runs {
 		configureEach {

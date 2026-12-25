@@ -8,7 +8,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -52,11 +52,11 @@ public class PipesAndPowerUps {
 	}
 
 	public PipesAndPowerUps(FMLJavaModLoadingContext context) {
-		IEventBus modBus = context.getModEventBus();
+		BusGroup modBus = context.getModBusGroup();
 
 		// Forge only accepts new blocks, items and so on while it registers that kind of thing,
 		// so each Mod* class is loaded (which registers its contents) during its own registry's turn.
-		modBus.addListener(PipesAndPowerUps::registerContent);
+		RegisterEvent.getBus(modBus).addListener(PipesAndPowerUps::registerContent);
 
 		ForgeEvents.register();
 

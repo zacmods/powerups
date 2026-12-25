@@ -8,11 +8,9 @@ import java.util.Map;
 import com.mojang.serialization.Codec;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
 
 /**
  * Remembers where every colored pipe opening is, per world (Overworld, Nether, ...), so a pipe
@@ -23,9 +21,12 @@ public class PipeNetwork extends SavedData {
 	private static final Codec<PipeNetwork> CODEC = Codec.unboundedMap(Codec.STRING, BlockPos.CODEC.listOf())
 			.xmap(PipeNetwork::new, PipeNetwork::toMap);
 
-	private static final String NAME = PipesAndPowerUps.MOD_ID + "_pipe_network";
-
-	private static final SavedData.Factory<PipeNetwork> FACTORY = new SavedData.Factory<>(PipeNetwork::new, PipeNetwork::load, null);
+	private static final SavedDataType<PipeNetwork> TYPE = new SavedDataType<>(
+			PipesAndPowerUps.MOD_ID + "_pipe_network",
+			PipeNetwork::new,
+			CODEC,
+			null
+	);
 
 	private final Map<String, List<BlockPos>> pipesByColor = new HashMap<>();
 
@@ -41,7 +42,7 @@ public class PipeNetwork extends SavedData {
 	}
 
 	public static PipeNetwork get(ServerLevel level) {
-		return level.getDataStorage().computeIfAbsent(FACTORY, NAME);
+		return level.getDataStorage().computeIfAbsent(TYPE);
 	}
 
 	public void add(PipeColor color, BlockPos pos) {
@@ -64,19 +65,5 @@ public class PipeNetwork extends SavedData {
 		if (list != null && list.remove(pos)) {
 			setDirty();
 		}
-	}
-
-	private static PipeNetwork load(CompoundTag tag, HolderLookup.Provider registries) {
-		if (!tag.contains("data")) {
-			return new PipeNetwork();
-		}
-
-		return CODEC.parse(NbtOps.INSTANCE, tag.get("data")).result().orElseGet(PipeNetwork::new);
-	}
-
-	@Override
-	public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-		CODEC.encodeStart(NbtOps.INSTANCE, this).result().ifPresent(data -> tag.put("data", data));
-		return tag;
 	}
 }
