@@ -33,7 +33,7 @@ public final class ForgeEvents {
 	public static void register() {
 		TickEvent.ServerTickEvent.Post.BUS.addListener(event -> {
 			for (ServerTickEvents.EndTick listener : ServerTickEvents.END_SERVER_TICK.all()) {
-				listener.onEndTick(event.server());
+				listener.onEndTick(event.getServer());
 			}
 		});
 

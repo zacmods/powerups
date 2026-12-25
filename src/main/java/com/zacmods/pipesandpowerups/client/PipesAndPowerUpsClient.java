@@ -17,9 +17,9 @@ public final class PipesAndPowerUpsClient {
 	}
 
 	public static void initialize(BusGroup modBus) {
-		EntityRenderersEvent.RegisterRenderers.BUS.addListener(event ->
+		EntityRenderersEvent.RegisterRenderers.getBus(modBus).addListener(event ->
 				event.registerEntityRenderer(ModEntities.FIREBALL, ThrownItemRenderer::new));
 
-		AddGuiOverlayLayersEvent.BUS.addListener(PowerUpHud::register);
+		AddGuiOverlayLayersEvent.getBus(modBus).addListener(PowerUpHud::register);
 	}
 }
