@@ -29,7 +29,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 
 /**
@@ -111,7 +110,7 @@ public class MegaEffect extends MobEffect {
 			}
 		});
 
-		ServerPlayerEvents.LEAVE.register(player -> {
+		PipesAndPowerUps.onLeave(player -> {
 			MEGA_PLAYERS.remove(player.getUUID());
 			PENDING_GROW.remove(player.getUUID());
 			LAST_GROW.remove(player.getUUID());

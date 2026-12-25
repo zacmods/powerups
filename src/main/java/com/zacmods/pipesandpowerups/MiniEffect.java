@@ -98,7 +98,7 @@ public class MiniEffect extends MobEffect {
 			END_NEXT_TICK.remove(newPlayer.getUUID());
 		});
 
-		ServerPlayerEvents.LEAVE.register(player -> {
+		PipesAndPowerUps.onLeave(player -> {
 			MINI_PLAYERS.remove(player.getUUID());
 			END_NEXT_TICK.remove(player.getUUID());
 		});

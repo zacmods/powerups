@@ -12,7 +12,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.phys.AABB;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 
@@ -55,7 +54,7 @@ public final class HeadBonkHandler {
 			}
 		});
 
-		ServerPlayerEvents.LEAVE.register(player -> LAST_Y.remove(player.getUUID()));
+		PipesAndPowerUps.onLeave(player -> LAST_Y.remove(player.getUUID()));
 	}
 
 	private static void checkHeadBonk(ServerPlayer player) {
