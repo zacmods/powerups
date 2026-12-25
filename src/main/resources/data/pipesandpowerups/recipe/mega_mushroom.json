@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "G": {
-      "item": "minecraft:gold_ingot"
-    },
-    "P": {
-      "item": "pipesandpowerups:power_shroom"
-    }
+    "G": "minecraft:gold_ingot",
+    "P": "pipesandpowerups:power_shroom"
   },
   "pattern": [
     "GGG",
