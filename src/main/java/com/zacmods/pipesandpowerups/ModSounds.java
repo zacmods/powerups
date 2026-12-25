@@ -2,7 +2,7 @@ package com.zacmods.pipesandpowerups;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 
 /**
@@ -37,7 +37,7 @@ public final class ModSounds {
 	}
 
 	private static SoundEvent register(String name) {
-		ResourceLocation id = PipesAndPowerUps.id(name);
+		Identifier id = PipesAndPowerUps.id(name);
 		return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
 	}
 

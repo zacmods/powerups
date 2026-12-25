@@ -2,7 +2,7 @@ package com.zacmods.pipesandpowerups.item;
 
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
@@ -22,16 +22,16 @@ public class StarItem extends Item {
 	}
 
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+	public InteractionResult use(Level level, Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 
 		if (!level.isClientSide()) {
 			player.addEffect(new MobEffectInstance(ModEffects.STAR_POWER, DURATION_TICKS, 0));
-			player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, DURATION_TICKS, 1));
+			player.addEffect(new MobEffectInstance(MobEffects.SPEED, DURATION_TICKS, 1));
 			level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.STAR_THEME, SoundSource.PLAYERS, 1.0F, 1.0F);
 		}
 
 		stack.consume(1, player);
-		return InteractionResultHolder.success(stack);
+		return InteractionResult.SUCCESS;
 	}
 }
