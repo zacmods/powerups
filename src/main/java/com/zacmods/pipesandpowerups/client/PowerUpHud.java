@@ -22,6 +22,7 @@ public final class PowerUpHud {
 	}
 
 	public static void register() {
+		// HudRenderCallback also runs while F1 hides the HUD, so render() checks for that itself.
 		HudRenderCallback.EVENT.register(PowerUpHud::render);
 	}
 
@@ -29,7 +30,7 @@ public final class PowerUpHud {
 		Minecraft minecraft = Minecraft.getInstance();
 		Player player = minecraft.player;
 
-		if (player == null || player.isSpectator()) {
+		if (player == null || player.isSpectator() || minecraft.options.hideGui) {
 			return;
 		}
 
